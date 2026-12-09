@@ -2,6 +2,15 @@
   <img src="https://raw.githubusercontent.com/flaviomauro/ayvumd/main/docs/logo.png" alt="AyvuMD — Visual Markdown" width="220" />
 </p>
 
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.pt-br.md">Português (BR)</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.it.md">Italiano</a>
+</p>
+
 # AyvuMD — Visual Markdown
 
 ## Why "AyvuMD"?
@@ -10,379 +19,378 @@
 
 ---
 
-## Por que "AyvuMD"?
+Visual Markdown editor and reader for VS Code. The file remains plain Markdown: the extension only
+changes how you view and edit it.
 
-**Ayvu** (pronuncia-se *ai-VÚ*) vem da língua e cosmologia Guarani Mbyá (*Ayvú Rapyta*), povo indígena originário do Brasil. A palavra significa simultaneamente **palavra**, **linguagem** e **alma** — representando o fundamento da expressão humana. Criado no Brasil, o **AyvuMD** traz esse conceito para o Markdown, transformando texto puro em uma experiência de escrita visual, clara e fluida.
+- **Live preview.** Headings, bold, italic, lists, block quotes, links, images, and code blocks appear
+  formatted as you type. Markup characters (`#`, `**`, `[ ]( )`…) disappear and reappear only on the
+  span where the cursor is.
+- **Cell-by-cell editable tables.** Click a cell to edit; `Tab` and `Enter` move across cells; the
+  `⋯` menu inserts, moves, and deletes rows and columns, sorts rows by a column, and changes
+  alignment.
+- **Field-by-field front matter.** The YAML block at the top of the file appears as a property table:
+  click a name or value to change it, toggle booleans with checkboxes, and use the `⋯` menu to
+  insert and delete properties. Anything that doesn't fit in a field remains editable as text.
+- **Alerts and footnotes.** A block quote starting with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`,
+  `[!WARNING]`, or `[!CAUTION]` appears with a colored bar and title matching its type. `[^1]`
+  appears as a footnote number, and clicking it jumps to the note and back to the text. In reading
+  mode, exported pages, and copied formatted text, footnotes are gathered at the end in numerical
+  order.
+- **Common HTML.** `<kbd>`, `<sub>`, `<sup>`, `<br>`, sized images (`<img width>`), centered
+  paragraphs, tables (`<table>`, including cells spanning multiple columns or rows), lists (`<ul>`,
+  `<ol>`), and collapsible sections (`<details>`) are rendered. Inside a Markdown table cell,
+  `<ul><li>…</li></ul>` becomes a list. The supported element list is fixed: everything else appears
+  as written.
+- **Mermaid and PlantUML diagrams.** ` ```mermaid ` and ` ```plantuml ` blocks are rendered inline.
+  Click a diagram to edit its code, with the diagram updating right below as you type. Two buttons
+  over the diagram enlarge it or save it as an image (PNG or SVG).
+- **Formulas.** Inline `$…$`, and `$$…$$` or ` ```math ` blocks on their own lines, are rendered as
+  math formulas following VS Code's Markdown preview rules. Click a formula to edit its source, with
+  the rendered formula updating right next to it as you type.
+- **Also inside lists and block quotes.** A table, diagram, formula, video, HTML block, or
+  collapsible section written inside a list item, block quote, or alert is rendered right there,
+  aligned with the surrounding text, and edited just like top-level blocks.
+- **Links between project documents.** A link to another Markdown file opens that file in the visual
+  editor, jumping straight to the target heading. A command lets you pick the document and heading
+  and writes the link for you.
+- **Suggestions while typing.** Inside a link address, a dropdown lists project files and folders and,
+  after `#`, headings; after `][`, labels defined in the document; after `[^`, footnotes; after a
+  code block fence, languages; and `/` at the start of a line lists what can be inserted there:
+  headings, lists, tables, diagrams, alerts, footnotes.
+- **Drag and drop.** Images insert as images, videos become players, and other documents or web
+  URLs become links.
+- **Paste.** A copied image or screenshot is saved next to the document and inserted into the text;
+  a URL pasted over selected text becomes a link; formatted text copied from a web page or
+  spreadsheet becomes Markdown, preserving tables, lists, and emphasis.
+- **Table of contents.** A command writes the list of the document's headings, each with a link, and
+  keeps it in sync as you type.
+- **Go to heading, warnings, and quick fixes.** `Ctrl/Cmd+Shift+O` lists the document's headings.
+  Issues reported by a spell checker or another extension appear underlined, and `Ctrl/Cmd+.` lists
+  available quick fixes.
+- **Foldable sections by heading.** A triangle in the gutter folds what is under a heading and
+  unfolds it again. Text editor fold/unfold shortcuts do the same, and two commands fold or unfold
+  all headings at once. The file itself is not modified.
+- **Right-click context menu.** Over a link, opens the link or copies its address; in text, gathers
+  format and insert commands and copies as formatted text; anywhere in the editor, jumps to a
+  heading, folds or unfolds all headings, and switches to the text editor.
+- **Copy as formatted text.** A command copies the selection, or the entire document, ready to paste
+  into an email, document, or chat with headings, lists, tables, and links instead of raw Markdown
+  syntax.
+- **Export to HTML.** A command saves the document as a self-contained single-page HTML file that
+  opens directly in any browser, with project images, diagrams, and formulas embedded, and syntax-highlighted
+  code blocks.
+- **Export to PDF.** Another command generates a PDF of the document using a browser already
+  installed on your computer (Chrome, Edge, Chromium, or Brave), headlessly and without installing
+  anything extra.
+- **Document structure in the sidebar.** A view in the Explorer lists the document's headings as a
+  tree, follows the section at the top of the editor, and jumps to any clicked heading.
+- **Word count.** The status bar displays the document's word count and estimated reading time, or
+  the number of words in the current selection.
+- **Synced scrolling.** With the visual editor and text editor open side by side on the same file,
+  scrolling one moves the other to the same line. Two visual editors on the same file also stay in
+  sync.
+- **Text-editor typing feel.** Brackets and parentheses auto-close, typing a markup character over a
+  selection wraps it, and multiple cursors type together.
+- **Default editor, if you want.** One command makes all Markdown files open directly in the visual
+  editor, and another reverts it. When switching between the text and visual editors, your position
+  in the document is preserved.
+- **Reading mode.** A button in the editor toolbar toggles between editing and read-only viewing.
+- **Light and dark theme.** A button switches between your preferred light and dark VS Code themes.
+- **In six languages.** English, Brazilian Portuguese, Spanish (with vocabulary adapted for seven
+  countries), French, German, and Italian, matching your VS Code display language.
+- **Your text is never rewritten.** Only the characters you change are touched. Unsupported HTML and
+  double-bracket links remain untouched as written in the file.
 
----
+The file list, version control, search, and agent chat remain VS Code's own: the extension only adds
+the editor.
 
-Editor e leitor visual de Markdown para o VS Code. O arquivo continua sendo Markdown puro: a
-extensão só muda a forma de vê-lo e de editá-lo.
+## How to use
 
-- **Prévia ao vivo.** Títulos, negrito, itálico, listas, citações, links, imagens e blocos de código
-  aparecem formatados enquanto você digita. Os caracteres de marcação (`#`, `**`, `[ ]( )`…) somem e
-  reaparecem só no trecho em que o cursor está.
-- **Tabelas editáveis célula a célula.** Clique numa célula para editar; `Tab` e `Enter` andam pelas
-  células; o menu `⋯` insere, move e remove linhas e colunas, ordena as linhas por uma coluna e
-  muda o alinhamento.
-- **Front matter campo a campo.** O bloco YAML do começo do arquivo aparece como uma tabela de
-  propriedades: clique num nome ou num valor para mudá-lo, marque o que é verdadeiro ou falso e use
-  o menu `⋯` para inserir e excluir propriedades. O que não cabe num campo continua editável como
-  texto.
-- **Alertas e notas de rodapé.** Uma citação que começa com `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`,
-  `[!WARNING]` ou `[!CAUTION]` aparece com a barra e o título na cor do tipo. `[^1]` aparece como o
-  número da nota, e um clique leva à nota e de volta ao texto. No modo leitura, na página exportada
-  e na cópia como texto formatado, as notas ficam reunidas no fim, na ordem dos números.
-- **O HTML mais comum.** `<kbd>`, `<sub>`, `<sup>`, `<br>`, uma imagem com largura (`<img width>`),
-  um parágrafo centralizado, uma tabela (`<table>`, com células que ocupam várias colunas ou
-  linhas), uma lista (`<ul>`, `<ol>`) e uma seção que abre e fecha (`<details>`) aparecem
-  desenhados. Numa célula de tabela de Markdown, `<ul><li>…</li></ul>` vira uma lista. A lista do
-  que é desenhado é fechada: o resto continua aparecendo como está escrito.
-- **Diagramas Mermaid e PlantUML.** Blocos ` ```mermaid ` e ` ```plantuml ` são desenhados no lugar.
-  Clique no desenho para editar o código, com o diagrama atualizado logo abaixo enquanto você digita.
-  Dois botões sobre o desenho o mostram ampliado e o salvam como imagem (PNG ou SVG).
-- **Fórmulas.** `$…$` no meio do texto, e `$$…$$` ou um bloco ` ```math ` em linhas próprias, são
-  desenhados como fórmula, com as regras da prévia de Markdown do VS Code. Clique na fórmula para
-  editar o texto dela, com o desenho ao lado enquanto você digita.
-- **Também dentro de listas e citações.** Uma tabela, um diagrama, uma fórmula, um vídeo, um bloco de HTML ou
-  uma seção que abre e fecha, escritos num item de lista, numa citação ou num alerta, são desenhados
-  ali mesmo, alinhados com o texto em volta, e editados como os outros.
-- **Links entre documentos do projeto.** Um link para outro arquivo Markdown abre esse arquivo no
-  editor visual, já na seção indicada. Um comando escolhe o documento e a seção e escreve o link.
-- **Sugestões ao digitar.** No endereço de um link, uma lista mostra os arquivos e as pastas do
-  projeto e, depois de `#`, as seções; depois de `][`, os rótulos que o documento define; depois de
-  `[^`, as notas de rodapé; depois da cerca de um bloco de código, as linguagens; e `/` no começo de
-  uma linha lista o que pode ser inserido ali: título, lista, tabela, diagrama, alerta, nota.
-- **Arrastar e soltar.** Uma imagem vira imagem, um vídeo vira um reprodutor, outro documento ou um
-  endereço da web vira link.
-- **Colar.** Uma imagem copiada, ou uma captura de tela, é salva ao lado do documento e entra no
-  texto; um endereço colado sobre um trecho selecionado vira link; texto formatado copiado de uma
-  página ou de uma planilha vira Markdown, com tabelas, listas e ênfase.
-- **Sumário.** Um comando escreve a lista dos títulos do documento, com um link para cada um, e ela
-  acompanha os títulos enquanto você digita.
-- **Ir para um título, avisos e correções.** `Ctrl/Cmd+Shift+O` lista os títulos do documento. O que
-  um corretor ortográfico ou outra extensão apontar aparece sublinhado, e `Ctrl/Cmd+.` lista as
-  correções oferecidas.
-- **Seções recolhidas pelos títulos.** Um triângulo na margem recolhe o que está sob um título e o
-  mostra de novo. As teclas de recolher e expandir do editor de texto fazem o mesmo, e dois comandos
-  recolhem e expandem todos os títulos de uma vez. O arquivo não muda.
-- **Menu do botão direito.** Sobre um link, abre o link ou copia o endereço dele; no texto, reúne os
-  comandos de formatar e de inserir e copia como texto formatado; em qualquer ponto, vai a um título,
-  recolhe ou expande todos e abre o editor de texto.
-- **Copiar como texto formatado.** Um comando copia a seleção, ou o documento inteiro, para ser
-  colado num e-mail, num documento ou numa conversa com os títulos, as listas, as tabelas e os links,
-  em vez das marcas do Markdown.
-- **Exportar para HTML.** Um comando grava o documento como uma página só, que um navegador abre
-  sozinha, com as imagens do projeto, os diagramas e as fórmulas dentro do arquivo e o código com as
-  cores da linguagem.
-- **Exportar para PDF.** Outro comando gera o PDF do documento, usando um navegador que já está no
-  computador (Chrome, Edge, Chromium ou Brave), sem abrir janela e sem instalar nada.
-- **Estrutura do documento na barra lateral.** Uma visão no Explorador lista os títulos do documento
-  como uma árvore, acompanha a seção que está no alto do editor e leva ao título clicado.
-- **Contagem de palavras.** A barra de status mostra quantas palavras o documento tem e o tempo de
-  leitura e, com uma seleção, quantas estão selecionadas.
-- **Rolagem acompanhada.** Com o editor visual e o editor de texto do mesmo arquivo lado a lado,
-  rolar um leva o outro à mesma linha do documento. Dois editores visuais do mesmo arquivo também
-  se acompanham.
-- **Digitação como no editor de texto.** Parênteses e colchetes se fecham sozinhos, um caractere de
-  marcação digitado sobre uma seleção a envolve, e vários cursores digitam juntos.
-- **Editor padrão, se você quiser.** Um comando faz todo arquivo Markdown abrir direto no editor
-  visual, e outro desfaz. Ao passar do editor de texto para o visual, ou de volta, você continua no
-  mesmo lugar do documento.
-- **Modo leitura.** Um botão na barra do editor alterna entre editar e apenas ler.
-- **Tema claro e escuro.** Um botão alterna entre os dois temas que você escolheu no VS Code.
-- **Em seis idiomas.** Inglês, português do Brasil, espanhol (com o vocabulário de sete países),
-  francês, alemão e italiano, conforme o idioma do VS Code.
-- **O texto não é reescrito.** Só mudam os caracteres que você alterou. O HTML que não está na
-  lista e links entre colchetes duplos aparecem como estão no arquivo.
+Open a `.md` file and use any of these options:
 
-A lista de arquivos, o controle de versões, a busca e a conversa com agentes são os do próprio
-VS Code: a extensão acrescenta só o editor.
+- the **Open in Visual Editor** button in the text editor title bar: it has the Markdown icon, an `M`
+  with a downward arrow. The page-with-magnifying-glass button next to it is VS Code's built-in
+  **Open Preview to the Side**, which opens VS Code's standard preview, not this editor;
+- the file's context menu in the Explorer: **Open in Visual Editor**;
+- the Command Palette: **AyvuMD: Open in Visual Editor**;
+- **Open With…** → **AyvuMD — Visual Markdown**.
 
-## Como usar
+The **Open in Text Editor** button takes you back to the plain text editor. Both can be open side
+by side for the same file: changes in one immediately appear in the other.
 
-Abra um arquivo `.md` e use uma destas formas:
+When switching between editors using these buttons, your place is preserved: the same selection, in
+the same direction, and the same top visible line. In the text editor, that line is the first line of
+the editor viewport; when sticky scroll (`editor.stickyScroll.enabled`) is enabled, VS Code draws
+the sticky headers over the top lines just as it does when you scroll manually. Switching back and
+forth without scrolling returns each editor to where it was.
 
-- o botão **Abrir no Editor Visual** na barra de título do editor de texto: é o que tem o ícone do
-  Markdown, um `M` com uma seta para baixo. O botão da página com a lupa, que fica perto dele, é
-  **Abrir Prévia ao Lado**, do próprio VS Code: mostra a prévia do VS Code, e não este editor;
-- o menu de contexto do arquivo no Explorador, **Abrir no Editor Visual**;
-- a Paleta de Comandos, **AyvuMD: Abrir no Editor Visual**;
-- **Abrir Com…** → **Editor Visual de Markdown**.
+### Default editor for Markdown files
 
-O botão **Abrir no Editor de Texto** leva de volta ao editor comum. Os dois podem ficar lado a lado
-no mesmo arquivo: o que muda em um aparece no outro.
+Once installed, the extension only offers itself as an option: Markdown files continue opening in
+the text editor. To make them open directly in the visual editor, run **AyvuMD: Open Markdown Files
+in the Visual Editor by Default** from the Command Palette or from the `…` menu in the visual
+editor toolbar. **Open Markdown Files in the Text Editor by Default** reverts this.
 
-Ao passar de um editor para o outro por esses botões, você continua no mesmo lugar: a mesma seleção,
-feita no mesmo sentido, e a mesma linha no alto. No editor de texto, essa linha é a primeira da área
-do editor; com os cabeçalhos fixos (`editor.stickyScroll.enabled`) ligados, o VS Code os desenha por
-cima das primeiras linhas, como faz quando é você quem rola. Ir e voltar sem rolar devolve cada
-editor ao ponto em que estava.
-
-### Editor padrão dos arquivos Markdown
-
-Instalada, a extensão só se oferece: os arquivos Markdown continuam abrindo no editor de texto. Para
-que abram direto no editor visual, execute **AyvuMD: Abrir Arquivos Markdown no Editor
-Visual por Padrão**, na Paleta de Comandos ou no menu `…` da barra do editor visual. **Abrir
-Arquivos Markdown no Editor de Texto por Padrão** desfaz.
-
-Os dois comandos escrevem a configuração `workbench.editorAssociations` do usuário, e só quando você
-os executa. O primeiro associa ao editor visual os nomes de arquivo que a extensão reconhece
-(`*.md`, `*.markdown`, `*.mdown`, `*.mkd`, `*.mkdn` e `*.mdwn`); o segundo tira só essas associações.
-O que você escolheu para outros arquivos fica como está. O mesmo efeito, à mão:
+Both commands write to your user `workbench.editorAssociations` setting, and only when you run them.
+The first associates the filename patterns recognized by the extension (`*.md`, `*.markdown`,
+`*.mdown`, `*.mkd`, `*.mkdn`, and `*.mdwn`) with the visual editor; the second removes only those
+associations. Associations you configured for other file types remain untouched. Manually, it looks
+like this:
 
 ```json
 "workbench.editorAssociations": {
-  "*.md": "markdownVisual.editor"
+  "*.md": "ayvumd.editor"
 }
 ```
 
-Com o editor visual como padrão:
+With the visual editor set as default:
 
-- Um arquivo aberto pelo Explorador, pela busca de arquivos ou por um link abre no editor visual.
-- Uma comparação de duas versões, como as do controle de versões, continua sendo de texto.
-- Outra extensão que pede o editor de texto de um arquivo continua recebendo o editor de texto.
-- Um pedido para abrir o arquivo numa linha abre o editor visual no começo do documento: o VS Code
-  não repassa a linha a editores como este.
-- Se a área de trabalho tem a própria `workbench.editorAssociations` (em `.vscode/settings.json`),
-  ela vem antes da sua. Os comandos avisam quando é esse o caso e não mexem nela.
-- Se a extensão for desinstalada, a associação fica nas suas configurações e o VS Code volta a abrir
-  os arquivos no editor de texto. Para não deixá-la, execute o segundo comando antes de desinstalar.
+- Files opened from the Explorer, Quick Open, or a link open in the visual editor.
+- Diff views comparing two versions, such as in Source Control, remain plain text.
+- Another extension requesting the text editor for a file still receives the text editor.
+- A request to open a file at a specific line opens the visual editor at the top of the document: VS
+  Code does not pass line numbers to custom editors like this one.
+- If the workspace has its own `workbench.editorAssociations` (in `.vscode/settings.json`), it
+  takes precedence over your user setting. The commands warn you when this happens and do not modify
+  workspace settings.
+- If the extension is uninstalled, the association remains in your settings and VS Code falls back to
+  opening files in the text editor. To avoid leaving it behind, run the second command before
+  uninstalling.
 
-### Tabelas
+### Tables
 
-Uma tabela é desenhada como tabela. Clique numa célula para editá-la: ao sair dela, só o texto dessa
-célula muda no arquivo. O menu `⋯`, no canto da tabela (`Shift+F10` ou a tecla de menu, com uma
-célula aberta), age sobre a linha e a coluna da célula em que o cursor está:
+Tables are rendered visually as tables. Click a cell to edit it: when you leave the cell, only that
+cell's text changes in the file. The `⋯` menu in the corner of the table (`Shift+F10` or the menu
+key while editing a cell) acts on the row and column of the active cell:
 
-| Entradas | O que fazem |
+| Entry | What it does |
 |---|---|
-| **Inserir linha acima**, **abaixo**; **Inserir coluna à esquerda**, **à direita** | Abrem uma linha ou uma coluna vazia, com a célula nova pronta para ser preenchida |
-| **Mover linha para cima**, **para baixo** | Trocam a linha de lugar com a vizinha, como `Alt+↑` e `Alt+↓` numa célula |
-| **Mover coluna para a esquerda**, **para a direita** | Trocam a coluna de lugar com a vizinha em todas as linhas; o alinhamento vai com ela |
-| **Ordenar linhas por esta coluna**, em ordem crescente ou decrescente | Escrevem as linhas na ordem dos valores da coluna |
-| **Excluir linha**, **Excluir coluna** | Removem a linha ou a coluna |
-| **Alinhar coluna à esquerda**, **Centralizar coluna**, **Alinhar coluna à direita** | Mudam o alinhamento; escolher o que a coluna já tem o remove |
-| **Editar tabela como texto** | Mostra o Markdown da tabela, até o cursor sair dela |
+| **Insert row above**, **below**; **Insert column to the left**, **to the right** | Inserts an empty row or column, with the new cell ready to type in |
+| **Move row up**, **down** | Swaps the row with its neighbor, like `Alt+↑` and `Alt+↓` inside a cell |
+| **Move column to the left**, **to the right** | Swaps the column with its neighbor across all rows; alignment moves with it |
+| **Sort rows by this column, ascending**, **descending** | Reorders rows by the values in that column |
+| **Delete row**, **Delete column** | Removes the row or column |
+| **Align column to the left**, **Center column**, **Align column to the right** | Changes alignment; picking the current alignment clears it |
+| **Edit table as text** | Shows the raw Markdown of the table until the cursor leaves it |
 
-- **Nada é reformatado.** Mover e ordenar levam cada linha e cada célula como estão escritas, com os
-  espaços que alinham as colunas no arquivo. Cada operação é um passo de desfazer.
-- **A célula aberta vai junto** com a linha ou a coluna movida, para você continuar movendo ou
-  digitando. O cabeçalho não muda de lugar nem entra na ordenação.
-- **Como a ordenação compara.** Números vêm antes de textos e valem pelo valor: com vírgula ou ponto
-  nos decimais, separador de milhar, sinal, moeda, porcentagem ou unidade (`1,5`, `-3`,
-  `R$ 1.200,00`, `40 %`, `1.5 GB`). Textos seguem a ordem alfabética do idioma do VS Code, e os
-  números dentro deles valem como números (`item 2` antes de `item 10`). Células vazias ficam por
-  último nos dois sentidos, e linhas de mesmo valor continuam na ordem em que estavam.
-- **O que vale é o que a célula mostra**, não as marcas: `**10**` é o número 10, e um link é
-  ordenado pelo texto dele.
-- **Uma tabela larga rola para o lado.** Nenhuma palavra é cortada no meio para a tabela caber: as
-  colunas se estreitam enquanto há espaços onde quebrar a linha e, daí em diante, a tabela rola para
-  o lado dentro da própria moldura, como na página exportada. Vale também para as tabelas escritas
-  em HTML. Com uma célula aberta, o que está escrito nela (o endereço de um link, por exemplo)
-  quebra em qualquer ponto e as colunas ficam onde estavam.
+- **Nothing is reformatted.** Moving and sorting keep every row and cell exactly as written,
+  including the spacing that aligns columns in the source file. Each operation is a single undo
+  step.
+- **The active cell moves along** with the moved row or column, so you can keep moving or typing.
+  The header row does not move and is not included in sorting.
+- **How sorting compares values.** Numbers come before text and are sorted numerically: with either
+  a comma or a dot for decimals, thousands separators, signs, currency, percentages, or units
+  (`1.5`, `-3`, `$1,200.00`, `40%`, `1.5 GB`). Text follows the alphabetical order of VS Code's
+  display language, with embedded numbers compared numerically (`item 2` before `item 10`). Empty
+  cells always sort last in both directions, and rows with equal values keep their original relative
+  order.
+- **Sorting compares what the cell displays**, not its markup: `**10**` is treated as the number
+  10, and a link is sorted by its link text.
+- **Wide tables scroll horizontally.** No word is broken mid-word to force a table to fit: columns
+  narrow as long as there are spaces to wrap at, and beyond that the table scrolls horizontally
+  inside its own frame, just like in exported HTML. This also applies to HTML tables. While editing
+  a cell, its raw content (such as a long link URL) wraps anywhere and columns stay fixed.
 
 ### Front matter
 
-O front matter é o bloco YAML entre duas linhas `---`, no começo do arquivo:
+Front matter is the YAML block between two `---` lines at the very top of the file:
 
 ```markdown
 ---
-title: Guia de instalação
+title: Installation guide
 draft: false
-tags: [guia, instalação]
+tags: [guide, setup]
 description: >
-  Um texto longo,
-  em mais de uma linha.
+  A longer text,
+  spanning multiple lines.
 author:
   name: Ana
 aliases:
-  - Instalação
-  - Como instalar
+  - Setup
+  - How to install
 ---
 ```
 
-O editor o mostra como uma tabela de propriedades, com o nome à esquerda e o valor à direita:
+The editor displays it as a property table, with property names on the left and values on the right:
 
-| No arquivo | Na tabela | Como se edita |
+| In the file | In the table | How to edit |
 |---|---|---|
-| `title: Guia de instalação` | O valor | Clique no valor e digite |
-| `draft: true` ou `false` | Uma caixa de seleção | Clique na caixa, ou `Espaço` com o foco nela |
-| `tags: [guia, instalação]` | Uma etiqueta por item | Clique e digite os itens separados por vírgula |
-| `description: >` ou `\|`, com o texto nas linhas seguintes | O texto | Clique e digite; `Enter` quebra a linha |
-| `author:` com propriedades nas linhas seguintes | As propriedades, recuadas sob o nome | Cada uma como acima |
-| `aliases:` com um item por linha (`- item`) | Os itens, recuados sob o nome | Cada item como um valor |
-| Referências (`&a`, `*a`), tipos (`!!str`), `{a: 1}`, listas de grupos, listas entre colchetes em várias linhas | O YAML como está escrito | Um clique abre o front matter como texto, naquele ponto |
+| `title: Installation guide` | The value | Click the value and type |
+| `draft: true` or `false` | A checkbox | Click the checkbox, or press `Space` when focused |
+| `tags: [guide, setup]` | One tag pill per item | Click and type comma-separated items |
+| `description: >` or `\|`, with text on following lines | The text | Click and type; `Enter` inserts a line break |
+| `author:` with nested properties below | Nested properties, indented under the name | Same as above for each property |
+| `aliases:` with one item per line (`- item`) | The items, indented under the name | Each item edited like a value |
+| Anchors/aliases (`&a`, `*a`), tags (`!!str`), `{a: 1}`, arrays of maps, multiline bracketed arrays | Raw YAML as written | Clicking opens the front matter as text at that spot |
 
-- Um clique num nome o renomeia. Um nome vazio ou igual ao de outra propriedade do mesmo grupo não é
-  aceito: o nome anterior volta.
-- `Tab` e `Shift+Tab` passam de um campo ao outro; `Enter` e as setas para cima e para baixo andam
-  pela coluna; `Esc` desiste do que foi digitado e volta ao texto. Num texto de várias linhas, `Enter`
-  e as setas são do texto. Nada é escrito no documento enquanto o campo está aberto: ele é escrito
-  quando o foco sai dele.
-- O menu `⋯`, ao lado da tabela (`Shift+F10` ou a tecla de menu, com o foco num campo), insere uma
-  propriedade abaixo da que tem o foco e exclui a propriedade com tudo o que está sob ela. Numa lista
-  com um item por linha, insere e exclui itens. **Editar front matter como texto** mostra o YAML até
-  o cursor sair dele.
-- **Inserir Front Matter** (menu `…` da barra do editor e Paleta de Comandos) cria o bloco num
-  documento que não o tem, com uma primeira propriedade cujo nome já está selecionado para ser
-  trocado. Num documento que já tem front matter, leva o foco ao primeiro campo.
-- Seta para cima, na linha logo abaixo do front matter, entra no último campo. `Backspace` nessa
-  linha seleciona o front matter; pressionar de novo o apaga.
-- No modo leitura a tabela aparece, sem edição.
+- Clicking a property name renames it. An empty name or one that duplicates another property in the
+  same group is rejected and the previous name is restored.
+- `Tab` and `Shift+Tab` move between fields; `Enter` and up/down arrow keys move down/up the
+  column; `Esc` discards your edits and returns to the text. Inside multiline text, `Enter` and
+  arrow keys behave as normal text editing. Nothing is written to the document while a field is open:
+  changes are written when focus leaves the field.
+- The `⋯` menu next to the table (`Shift+F10` or the menu key while focused on a field) inserts a
+  property below the focused one or deletes the property along with everything nested under it. In a
+  one-item-per-line list, it inserts and deletes items. **Edit front matter as text** shows the raw
+  YAML until the cursor leaves it.
+- **Insert Front Matter** (in the editor toolbar `…` menu and Command Palette) creates the block in
+  a document that doesn't have one, with a first property whose name is pre-selected for you to type
+  over. In a document that already has front matter, it moves focus to the first field.
+- Pressing Up Arrow on the line right below the front matter enters the last field. Pressing
+  `Backspace` on that line selects the front matter; pressing it again deletes it.
+- In reading mode, the property table is displayed without editing controls.
 
-O YAML não é reescrito: só mudam os caracteres do campo alterado. Comentários, aspas, ordem e recuo
-ficam como estão no arquivo.
+The YAML is never rewritten: only the characters of the modified field change. Comments, quotes, key
+order, and indentation remain untouched in the file.
 
-O que mais vale saber:
+Good to know:
 
-- O que você digita num valor é escrito sem aspas sempre que o YAML o lê de volta como o mesmo texto,
-  e entre aspas quando elas são necessárias (`a: b`, um valor que começa com `#` ou `[`). Um valor que
-  já estava entre aspas continua entre aspas. Por isso `true`, `12` ou `2024-01-01` digitados num
-  valor sem aspas passam a ser, para quem lê o YAML, um booleano, um número e uma data.
-- Comentários (`# …`) são mantidos, mas não aparecem na tabela. Um front matter que só tem
-  comentários aparece como texto, para que nada fique escondido.
-- Só `true` e `false`, em minúsculas, com inicial maiúscula ou em maiúsculas, viram caixa de seleção.
-  `yes`, `no`, `on` e `off` aparecem como texto.
-- Um front matter com YAML inválido, ou que não é uma lista de nomes e valores (uma lista ou um valor
-  solto no topo, um nome que é uma lista ou uma referência, mais de um documento YAML), aparece como
-  texto, para ser corrigido ali mesmo.
-- O front matter só existe quando a primeira linha do arquivo é exatamente `---` e outra linha `---`
-  o fecha. Enquanto a linha de fechamento não existe, tudo o que vem depois da primeira é lido como
-  YAML e aparece como texto.
-- Enquanto a tabela está desenhada, o cursor do texto fica abaixo dela. Para mexer no YAML
-  diretamente, use **Editar front matter como texto** ou o editor de texto.
+- What you type in a value is written unquoted whenever YAML parses it back as the same string, and
+  quoted when quotes are needed (such as `a: b`, or a value starting with `#` or `[`). A value
+  that was already quoted stays quoted. Therefore, typing `true`, `12`, or `2024-01-01` into an
+  unquoted value makes it a boolean, number, or date to YAML parsers.
+- Comments (`# …`) are preserved, though not shown in the table. A front matter block containing only
+  comments is shown as plain text so nothing is hidden.
+- Only `true` and `false` (lowercase, capitalized, or uppercase) become checkboxes. `yes`, `no`, `on`,
+  and `off` appear as text.
+- Front matter with invalid YAML, or that isn't a key-value mapping (a top-level list or scalar, a
+  key that is a list or alias, or multiple YAML documents), appears as text so it can be fixed in
+  place.
+- Front matter only exists when the first line of the file is `---` and another `---` line closes
+  it. Until the closing line exists, everything after the opening line is treated as YAML and shown
+  as text.
+- While the property table is rendered, the text cursor sits below it. To edit the YAML directly, use
+  **Edit front matter as text** or open the text editor.
 
-### Alertas
+### Alerts
 
-Uma citação cuja primeira linha é só uma destas marcas é um alerta, escrito como no GitHub:
+A block quote whose first line is solely one of these markers becomes a GitHub-style alert:
 
 ```markdown
 > [!NOTE]
-> Informação que vale saber, mesmo numa leitura rápida.
+> Useful information that users should know, even when skimming content.
 
 > [!WARNING]
-> Algo que pede atenção imediata.
+> Urgent info that needs immediate user attention.
 ```
 
-O editor mostra um título no lugar da marca e pinta o título e a barra da citação com a cor do tipo:
+The editor replaces the marker with a localized title and colors both the title and quote bar
+according to the alert type:
 
-| Marca | Título | Cor |
+| Marker | Title | Color |
 |---|---|---|
-| `[!NOTE]` | Nota | Azul |
-| `[!TIP]` | Dica | Verde |
-| `[!IMPORTANT]` | Importante | Roxo |
-| `[!WARNING]` | Aviso | Amarelo |
-| `[!CAUTION]` | Cuidado | Vermelho |
+| `[!NOTE]` | Note | Blue |
+| `[!TIP]` | Tip | Green |
+| `[!IMPORTANT]` | Important | Purple |
+| `[!WARNING]` | Warning | Yellow |
+| `[!CAUTION]` | Caution | Red |
 
-- A marca pode estar em maiúsculas ou em minúsculas e precisa estar sozinha na primeira linha da
-  citação. Com outra palavra entre os colchetes, ou com mais texto nessa linha, a citação é uma
-  citação comum.
-- O título aparece no idioma do VS Code; no arquivo fica a marca. Com o cursor na primeira linha, a
-  marca aparece como está escrita, para ser trocada ou apagada.
-- As cores são as que o tema do VS Code dá aos gráficos (`charts.blue`, `charts.green`,
-  `charts.purple`, `charts.yellow` e `charts.red`), então acompanham o tema claro, o escuro e os de
-  alto contraste. Não há ícone: o título e a cor distinguem os tipos.
-- Um alerta dentro de uma lista ou de outra citação é desenhado do mesmo modo. A documentação do
-  GitHub diz que lá os alertas não podem ficar dentro de outros elementos.
-- Para escrever um alerta, digite `/` no começo de uma linha e escolha o tipo (veja
-  [Sugestões ao digitar](#sugestões-ao-digitar)), ou faça uma citação e digite a marca na primeira
-  linha. Não há comando na Paleta de Comandos.
+- Markers are case-insensitive and must appear alone on the first line of the block quote. Any other
+  word inside the brackets, or extra text on that line, makes it a regular block quote.
+- The title is displayed in VS Code's language; the marker itself remains in the file. When the
+  cursor is on the first line, the raw marker is shown so you can change or delete it.
+- Colors use VS Code's theme chart colors (`charts.blue`, `charts.green`, `charts.purple`,
+  `charts.yellow`, and `charts.red`), so they automatically adapt to light, dark, and high-contrast
+  themes. There are no icons: the title and color distinguish the alert types.
+- An alert inside a list or another block quote renders the same way (note that GitHub's own
+  documentation states alerts cannot be nested inside other elements on GitHub).
+- To insert an alert, type `/` at the start of a line and pick the type (see
+  [Suggestions while typing](#suggestions-while-typing)), or start a block quote and type the marker
+  on its first line. There is no separate Command Palette entry for alerts.
 
-### Notas de rodapé
+### Footnotes
 
 ```markdown
-O prazo é de trinta dias[^prazo], contados da entrega[^1].
+The deadline is thirty days[^term], counting from delivery[^1].
 
-[^1]: Dias corridos.
+[^1]: Calendar days.
 
-[^prazo]: Conforme a cláusula 4,
-que trata dos prazos.
+[^term]: According to clause 4,
+which covers deadlines.
 
-    Um segundo parágrafo da mesma nota, recuado quatro espaços.
+    A second paragraph in the same footnote, indented four spaces.
 ```
 
-- `[^rótulo]` no texto aparece como o número da nota, sobrescrito. A nota começa com `[^rótulo]:`,
-  em qualquer ponto do documento. Enquanto você edita, ela aparece onde está escrita, com o número
-  na frente.
-- **No modo leitura, as notas ficam reunidas no fim do documento**, abaixo de uma linha, na ordem
-  dos números, cada uma com tudo o que tem (os parágrafos, as listas, o código), e não aparecem
-  onde estão escritas. É como uma página as mostra, e como elas saem na
-  [página exportada](#exportar-para-html), no [PDF](#exportar-para-pdf) e na
-  [cópia como texto formatado](#copiar-como-texto-formatado). Ao voltar a editar, cada nota está de
-  novo onde foi escrita, que é onde ela se edita.
-- A nota continua no que vem depois dela recuado quatro espaços (ou um tab), como no GitHub: outros
-  parágrafos, listas, blocos de código. Depois de uma linha em branco, a primeira linha sem esse
-  recuo já não é da nota. O rótulo pode ficar sozinho na linha, com o texto na linha de baixo,
-  recuado. Dentro de uma nota não se começa outra: ali, `[^outra]:` é texto.
-- Os números seguem a ordem em que o texto se refere às notas pela primeira vez, como no GitHub, e
-  não a ordem em que elas estão escritas nem o rótulo: no exemplo, `[^prazo]` é a nota 1 e `[^1]` é a
-  nota 2. Uma referência digitada antes das outras renumera as demais.
-- `Ctrl/Cmd+clique` no número leva à nota. No número que fica à frente da nota, leva de volta ao
-  primeiro ponto do texto que se refere a ela. No modo leitura basta clicar, e o clique leva à nota
-  no fim do documento. A linha de chegada fica destacada por um instante (ou a célula, quando esse
-  ponto está numa tabela; ou a nota, no fim do documento), e o cursor continua onde estava.
-- **Ir para a Nota de Rodapé** (`F12`, ou pela Paleta de Comandos) faz o mesmo pelo teclado, e leva
-  o cursor junto: com o cursor numa referência, vai ao começo do texto da nota; com o cursor em
-  qualquer linha da nota, volta à referência de onde ele veio ou, se não veio de nenhuma, ao primeiro
-  ponto do texto que se refere a ela. Quando não há para onde ir (uma referência sem nota, uma nota a que nada se refere,
-  o cursor fora de uma nota), um aviso no alto do editor diz por quê.
-- Parar o mouse sobre o número mostra o começo da nota.
-- Com o cursor encostado no número, a referência (ou o rótulo da nota) aparece como está escrita.
-- Uma nota a que o texto não se refere fica com o rótulo como está escrito, sem número, e continua
-  onde está escrita também no modo leitura. Uma referência a uma nota que não existe fica como
-  texto.
-- O rótulo não tem espaços nem colchetes, e maiúsculas e minúsculas não fazem diferença: `[^Prazo]` e
-  `[^prazo]` são a mesma nota. Quando duas notas têm o mesmo rótulo, vale a primeira; a segunda fica
-  onde está escrita, também no modo leitura.
-- A referência numa célula de tabela também aparece como número e leva à nota. A nota pode estar
-  dentro de uma citação ou de um item de lista, também de um item aninhado, onde ela fica com quatro
-  espaços ou mais de recuo.
-- `[^texto](endereço)` e `[^texto][ref]` continuam sendo links, como eram.
-- Depois de `[^`, uma lista mostra as notas que o documento tem e oferece começar uma nova; `/` no
-  começo de uma linha também oferece **Nota de rodapé** (veja
-  [Sugestões ao digitar](#sugestões-ao-digitar)).
+- `[^label]` in the text renders as a superscript footnote number. The footnote definition starts
+  with `[^label]:` anywhere in the document. While editing, each definition appears where it is
+  written, prefixed with its number.
+- **In reading mode, footnotes are gathered at the end of the document**, below a horizontal rule, in
+  numerical order, each with all of its content (paragraphs, lists, code blocks), and are hidden from
+  where they were written. This matches how web pages display them, and how they appear in
+  [exported HTML](#export-to-html), [PDF](#export-to-pdf), and
+  [copied formatted text](#copy-as-formatted-text). When you switch back to editing mode, each
+  footnote returns to its original position in the file, where it can be edited.
+- Continuation lines indented by four spaces (or a tab) belong to the footnote, just like on GitHub:
+  additional paragraphs, lists, or code blocks. After a blank line, the first unindented line ends the
+  footnote. A label may appear alone on its line with the content indented on the next line. You
+  cannot start another footnote inside a footnote: `[^other]:` inside one is plain text.
+- Footnote numbers follow the order of first reference in the text, just like on GitHub, rather than
+  the order of definitions or label names: in the example above, `[^term]` is note 1 and `[^1]` is
+  note 2. Adding an earlier reference automatically renumbers subsequent notes.
+- `Ctrl/Cmd+click` on a footnote number jumps to its definition. `Ctrl/Cmd+click` on the number in
+  front of a footnote jumps back to its first reference in the text. In reading mode, a plain click
+  jumps to the footnote at the end of the document. The target line (or table cell, or endnote) is
+  briefly highlighted, and the cursor stays where it was.
+- **Go to Footnote** (`F12`, or via the Command Palette) does the same via keyboard and moves the
+  cursor: with the cursor on a reference, it jumps to the start of the footnote text; with the cursor
+  on any line of a footnote, it jumps back to the reference you came from (or the first reference if
+  you didn't jump from one). If there is nowhere to go (a reference with no definition, an unused
+  footnote, or the cursor outside a footnote), a banner at the top of the editor explains why.
+- Hovering over a footnote number shows the beginning of the footnote text.
+- Placing the cursor next to a number reveals the raw reference (or footnote label) as written.
+- An unreferenced footnote keeps its raw label without a number and stays in place even in reading
+  mode. A reference to a nonexistent footnote remains plain text.
+- Labels cannot contain spaces or brackets, and are case-insensitive: `[^Term]` and `[^term]` refer
+  to the same footnote. If two definitions share a label, the first wins; the second remains in
+  place even in reading mode.
+- References inside table cells also render as numbers and jump to their definitions. Definitions may
+  also live inside block quotes or list items, including nested list items, where continuation lines
+  use four or more spaces of indentation.
+- `[^text](url)` and `[^text][ref]` remain normal links, as expected.
+- After typing `[^`, a dropdown lists existing footnotes in the document plus an option to start a
+  new one; `/` at the start of a line also offers **Footnote** (see
+  [Suggestions while typing](#suggestions-while-typing)).
 
-### Diagramas
+### Diagrams
 
-Um bloco de código marcado como `mermaid`, ou como `plantuml` (ou `puml`), é desenhado no lugar:
+A code block marked as `mermaid`, or as `plantuml` (or `puml`), is rendered inline:
 
 ````markdown
 ```plantuml
 @startuml
-Alice -> Bob: olá
+Alice -> Bob: hello
 @enduml
 ```
 ````
 
-O comando **Inserir Diagrama…** oferece modelos prontos das duas linguagens (fluxograma, sequência,
-classes, estados, casos de uso, Gantt, mapa mental e outros). Quando o código tem um erro, o lugar do
-desenho mostra a mensagem do motor de diagramas; no PlantUML, com o número da linha.
+The **Insert Diagram…** command provides ready-to-use templates for both languages (flowchart,
+sequence, class, state, use case, Gantt, mind map, and more). If the code has a syntax error, the
+diagram area displays the engine's error message—for PlantUML, including the line number.
 
-Os dois motores vão dentro da extensão. O PlantUML é o motor oficial compilado para JavaScript: não
-precisa de Java, de Graphviz nem de servidor, e nada do diagrama sai da sua máquina.
+Both engines are bundled inside the extension. PlantUML uses the official engine compiled to
+JavaScript: it requires no Java, Graphviz, or external server, and nothing about your diagram ever
+leaves your machine.
 
-Com o ponteiro sobre um diagrama desenhado, dois botões aparecem no canto dele. Os mesmos dois
-comandos estão no menu do botão direito sobre o diagrama e, na Paleta de Comandos, valem para o
-diagrama em cujo código o cursor está. Funcionam também no modo leitura, e não mudam o documento.
+When hovering over a rendered diagram, two buttons appear in its corner. The same two commands are
+in the right-click menu on the diagram, and in the Command Palette when the cursor is inside a
+diagram's code block. They also work in reading mode and never modify the document.
 
-- **Ampliar Diagrama** mostra o desenho sobre o editor inteiro, primeiro do tamanho que cabe na
-  janela. Os botões do alto, ou as teclas `+` e `-`, aumentam e diminuem; `0` volta ao tamanho que
-  cabe; `Ctrl/Cmd` com a roda do mouse, ou o gesto de pinça, aumenta e diminui em torno do ponteiro.
-  Arrastar o desenho, a roda do mouse ou as setas o movem. `Tab` anda pelos botões, e `Esc` ou o
-  botão **Fechar** volta ao editor.
-- **Salvar Diagrama como Imagem…** pergunta onde salvar e grava um PNG ou, se o nome terminar em
-  `.svg`, um SVG. O nome sugerido é o do documento com o número do diagrama
-  (`notas-diagrama-2.png`). A imagem é o diagrama desenhado em cores claras, com as fontes que todo
-  sistema tem: o PNG tem fundo branco e o dobro do tamanho do desenho, para ficar nítido num slide
-  ou num documento; o SVG pode ser aberto e ampliado sem perda em qualquer programa que leia SVG.
+- **Enlarge Diagram** shows the diagram filling the editor viewport, initially scaled to fit. The
+  top buttons, or the `+` and `-` keys, zoom in and out; `0` resets to fit; `Ctrl/Cmd` + mouse wheel,
+  or pinch gestures, zoom around the pointer. Dragging, mouse wheel, or arrow keys pan the view.
+  `Tab` cycles through the buttons, and `Esc` or the **Close** button returns to the editor.
+- **Save Diagram as Picture…** prompts where to save and writes a PNG or, if the filename ends in
+  `.svg`, an SVG. The suggested filename is based on the document name and diagram index
+  (`notes-diagram-2.png`). The exported diagram uses light colors and standard system fonts: PNG
+  has a white background at 2× resolution for crisp display in slides or documents; SVG can be opened
+  and scaled losslessly in any SVG-capable app.
 
-### Fórmulas
+### Formulas
 
-As fórmulas são escritas em LaTeX, entre cifrões, e desenhadas pelo KaTeX:
+Formulas are written in LaTeX between dollar signs and rendered using KaTeX:
 
 ````markdown
-A área do círculo é $\pi r^2$, e $$e^{i\pi} + 1 = 0$$ fica numa linha só dela.
+The area of a circle is $\pi r^2$, and $$e^{i\pi} + 1 = 0$$ sits on its own line.
 
 $$
 \int_0^1 x^2 \, dx = \frac{1}{3}
@@ -393,646 +401,639 @@ $$
 ```
 ````
 
-- `$…$` é desenhada no meio do texto. `$$…$$` escrita no meio do texto é desenhada numa linha
-  própria, centralizada.
-- Em linhas próprias, a fórmula começa na linha que abre com `$$` e vai até a linha que termina
-  com `$$`; pode caber numa linha só (`$$E = mc^2$$`). Um bloco de código marcado como `math` é
-  desenhado do mesmo jeito.
-- Com o cursor numa fórmula do texto, ela aparece como está escrita, com o desenho logo depois.
-  Um clique numa fórmula de linhas próprias abre o texto dela, com o desenho logo abaixo,
-  refeito enquanto você digita. No modo leitura as fórmulas ficam sempre desenhadas.
-- Dinheiro não vira fórmula: em `custa $5, e não $10` nada muda. As regras dos cifrões são as da
-  prévia de Markdown do VS Code: o que abre não vem logo depois de uma letra, de um número, de
-  `\` ou de outro cifrão; o que fecha não vem logo antes de uma letra ou de um número; e `\$` é
-  sempre um cifrão comum.
-- Também nas células de tabela e dentro de listas, de citações e de alertas.
-- Uma fórmula que o KaTeX não consegue ler aparece como foi escrita, na cor de erro do tema, com
-  a mensagem dele ao parar o mouse em cima. Um comando que ele não conhece aparece nessa cor, e o
-  resto da fórmula é desenhado.
-- **Inserir Fórmula** (no menu `…` da barra do editor e na Paleta de Comandos) escreve as duas
-  linhas de `$$` abaixo da linha do cursor e deixa o cursor entre elas. `/` no começo de uma linha
-  também oferece **Fórmula**, e `$` digitado com um trecho selecionado envolve a seleção. Com
-  `markdown.math.enabled` desligada, o comando não é oferecido: nem no menu `…`, nem no menu do
-  botão direito, nem na Paleta, nem na lista de `/`.
+- `$…$` renders inline within text. `$$…$$` written inline renders on its own centered line.
+- Block formulas start on a line opening with `$$` and run until a line ending with `$$`; single-line
+  blocks (`$$E = mc^2$$`) work too. A code block with language `math` renders the same way.
+- When the cursor is inside an inline formula, its raw source is shown with the rendered math right
+  next to it. Clicking a block formula opens its source with the live-rendered preview right below
+  as you type. In reading mode, formulas always stay rendered.
+- Currency amounts don't accidentally become formulas: `costs $5, not $10` stays plain text. The
+  dollar-sign rules match VS Code's Markdown preview: an opening `$` cannot immediately follow a
+  letter, digit, `\`, or another `$`; a closing `$` cannot immediately precede a letter or digit; and
+  `\$` is always a literal dollar sign.
+- Also works inside table cells, lists, block quotes, and alerts.
+- A formula that KaTeX cannot parse appears as written in the theme's error color, with the KaTeX
+  error message on hover. Unknown commands appear in the error color while the rest of the formula
+  still renders.
+- **Insert Formula** (in the editor toolbar `…` menu and Command Palette) inserts two `$$` lines
+  below the cursor line and places the cursor between them. `/` at the start of a line also offers
+  **Formula**, and typing `$` with text selected wraps the selection. When `markdown.math.enabled` is
+  disabled, the command is hidden from the `…` menu, context menu, Command Palette, and `/` menu.
 
-A extensão segue as duas configurações que o VS Code tem para fórmulas: `markdown.math.enabled`
-(desligada, os cifrões são texto e um bloco `math` é um bloco de código como os outros) e
-`markdown.math.macros`, as macros que valem em todas as fórmulas:
+The extension honors both of VS Code's built-in math settings: `markdown.math.enabled` (when off,
+dollar signs are plain text and `math` blocks are ordinary code blocks) and `markdown.math.macros`,
+defining global macros available in every formula:
 
 ```json
 "markdown.math.macros": { "\\RR": "\\mathbb{R}" }
 ```
 
-O KaTeX vai dentro da extensão, com a folha de estilo e as fontes dele, e só é carregado quando o
-documento tem uma fórmula. Nada é buscado na internet.
+KaTeX, along with its stylesheet and fonts, is bundled inside the extension and loaded only when the
+document contains a formula. Nothing is fetched from the internet.
 
-### Links entre documentos
+### Links between documents
 
-Os links são Markdown padrão, com o caminho a partir do documento em que estão:
-
-```markdown
-Veja a [instalação](guia/instalacao.md#requisitos), a [seção abaixo](#detalhes)
-e a [linha 12 do script](scripts/build.sh#L12).
-```
-
-- Um link para outro arquivo Markdown abre esse arquivo no editor visual. Com `#secao`, o editor já
-  mostra a seção; se ela não existe, um aviso diz qual não foi encontrada.
-- `#secao` sozinho leva à seção do próprio documento.
-- A seção é o título em minúsculas, com hífens no lugar dos espaços e sem pontuação, como no GitHub:
-  `## Como usar` é `#como-usar`. Títulos repetidos recebem `-1`, `-2`…
-- Um link para outro tipo de arquivo abre no editor do VS Code; `#L12` abre na linha 12.
-- Links por referência (`[texto][ref]`, `[texto][]` e `[ref]`, com `[ref]: endereço` em outro ponto do
-  documento) são mostrados e abrem como os demais. O mesmo vale para imagens por referência. A
-  definição é lida como o Markdown manda: começa um parágrafo (vem depois de uma linha em branco, de
-  um título ou de outra definição) e tem só o endereço e, se houver, um título entre aspas. Uma linha
-  como `[Nota]: isto é importante` é texto, e `[Nota]` não vira link.
-
-**Inserir Link para Documento…** (no menu `…` da barra do editor e na Paleta de Comandos) lista os
-documentos Markdown do projeto e, depois, as seções do documento escolhido. O texto selecionado vira o texto do link; sem seleção, o link mostra o título do documento
-ou da seção. O documento precisa estar salvo, porque o caminho é escrito a partir dele.
-
-No modo edição um link abre com `Ctrl/Cmd+clique`; no modo leitura basta clicar.
-
-### Sugestões ao digitar
-
-Enquanto você digita, o editor oferece o que cabe naquele ponto, numa lista abaixo do cursor, como o
-editor de texto do VS Code faz. `↑` e `↓` andam pela lista, `Tab` ou `Enter` escolhem e `Esc` fecha.
-Continuar digitando reduz a lista ao que combina com o que foi digitado.
-
-**No endereço de um link ou de uma imagem**, depois de `](`:
+Links use standard Markdown syntax with paths relative to the current document:
 
 ```markdown
-Veja a [instalação](gu
+See [installation](guide/install.md#requirements), the [section below](#details),
+and [line 12 of the script](scripts/build.sh#L12).
 ```
 
-- A lista mostra o que há na pasta do documento: primeiro as pastas, depois os documentos Markdown
-  (numa imagem, as figuras) e por fim os outros arquivos.
-- Escolher uma pasta escreve o nome dela com `/` e mostra o que há dentro. `../` sobe uma pasta, e um
-  endereço que começa com `/` parte da pasta do projeto.
-- Depois de `#`, a lista mostra as seções do arquivo escrito antes dele, cada uma com o título ao
-  lado. `#` sozinho mostra as seções do próprio documento.
-- O nome é escrito como o endereço precisa, do mesmo modo que nas sugestões do editor de texto: o
-  espaço vira `%20`, e parênteses, `#`, `?` e `%` também são codificados; os acentos ficam como são.
-  Num endereço entre `<` e `>` (`[guia](<meu guia.md>)`), espaços e parênteses ficam como estão.
-- O mesmo vale para o endereço de uma definição de link (`[ref]: `).
-- Nomes que começam com ponto e a pasta `node_modules` não aparecem, e de cada pasta são mostradas
-  até 500 entradas. Num endereço da web nada é sugerido.
+- A link to another Markdown file opens it in the visual editor. With `#section`, the editor jumps
+  straight to that heading; if it does not exist, a banner notifies you which heading wasn't found.
+- `#section` alone jumps to a heading in the current document.
+- Heading anchors are lowercase, with spaces replaced by hyphens and punctuation stripped, matching
+  GitHub: `## How to use` becomes `#how-to-use`. Duplicate headings get `-1`, `-2`, and so on.
+- A link to any other file type opens in VS Code's standard editor; `#L12` jumps to line 12.
+- Reference-style links (`[text][ref]`, `[text][]`, and `[ref]`, with `[ref]: url` elsewhere in the
+  document) work and open just like inline links. The same applies to reference images. Definitions
+  follow Markdown rules: they must start a paragraph (preceded by a blank line, heading, or another
+  definition) and contain only the URL and optional quoted title. A line like `[Note]: this is
+  important` is plain text, and `[Note]` won't become a link.
 
-**Depois de `[^`**, a lista mostra as notas de rodapé do documento, cada uma com o começo do seu
-texto, e por último uma nota nova: com o rótulo que você digitou, se nenhuma nota o tem, ou com o
-primeiro número livre. Escolher uma nota escreve a referência. Escolher a nota nova escreve a
-referência e começa a nota no fim do documento (`[^2]: `), com o cursor nela, para você digitar o
-texto.
+**Insert Link to Document…** (in the editor toolbar `…` menu and Command Palette) lists Markdown
+documents in the project and then the headings of the chosen document. Any selected text becomes the
+link label; with no selection, the link uses the document or heading title. The current document
+must be saved first, because the relative path is computed from its location.
 
-**Depois de `][`**, num link ou numa imagem por referência (`[texto][` e `![texto][`), a lista
-mostra os rótulos a que o documento dá um endereço (`[rótulo]: endereço`), cada um com o endereço ao
-lado. Maiúsculas e minúsculas não fazem diferença, e os rótulos que começam com o que foi digitado
-vêm antes dos que só o contêm. Escolher escreve o rótulo e fecha o colchete.
+In editing mode, links open on `Ctrl/Cmd+click`; in reading mode, a plain click opens them.
 
-**Depois da cerca que abre um bloco de código** (` ``` ` ou `~~~`), a lista mostra as linguagens
-que começam com o que você digitou: na frente, o que o editor desenha (`mermaid`, `plantuml` e, com
-as fórmulas ligadas, `math`); depois, as linguagens que ele realça, em ordem alfabética.
+### Suggestions while typing
 
-- A lista aparece depois da primeira letra, e some quando o que está escrito já é um nome conhecido
-  (`js`, `py`, `python`), para que `Enter` quebre a linha. `Ctrl+Espaço` a pede em qualquer caso,
-  também logo depois da cerca, quando ela mostra tudo.
-- O nome sugerido é o mais usado para a linguagem (`cpp` para C++, `csharp` para C#), a não ser que
-  você esteja digitando outro: `ba` sugere `bash`, e `she`, `shell`.
-- Além dos nomes das linguagens, o editor entende os nomes curtos mais comuns (`py`, `rs`, `kt`,
-  `md`, `golang`, `docker`, `ps1`, `patch` e outros) e dá ao bloco as cores da linguagem. Um bloco
-  marcado como `text` ou `plaintext` fica sem cores.
+As you type, the editor offers contextual completions in a dropdown below the cursor, just like VS
+Code's text editor. Use `↑` and `↓` to navigate, `Tab` or `Enter` to accept, and `Esc` to dismiss.
+Continuing to type filters the list.
 
-**Depois de `/` no começo de uma linha**, a lista mostra o que pode ser inserido ali, com o Markdown
-que cada entrada escreve:
+**In the address of a link or image**, right after `](`:
 
-| Entrada | O que faz |
+```markdown
+See [installation](gu
+```
+
+- The list shows the contents of the document's folder: folders first, then Markdown documents (or
+  image files for an image), and finally other files.
+- Choosing a folder inserts its name with `/` and shows what's inside it. `../` goes up one folder,
+  and a path starting with `/` resolves from the workspace root.
+- After `#`, the list shows the headings of the file written before `#`, each alongside its heading
+  text. `#` alone lists headings in the current document.
+- Paths are encoded as link destinations require, matching VS Code's text editor suggestions: spaces
+  become `%20`, and parentheses, `#`, `?`, and `%` are percent-encoded, while accented characters stay
+  as-is. Inside angle brackets (`[guide](<my guide.md>)`), spaces and parentheses stay unencoded.
+- The same completions work for link reference definitions (`[ref]: `).
+- Dotfiles/dotfolders and `node_modules` are excluded, and up to 500 entries are shown per folder.
+  Nothing is suggested inside web URLs.
+
+**After `[^`**, the list shows existing footnotes in the document, each with the start of its text,
+plus an option for a new footnote: using the label you typed if unused, or the next available number.
+Picking an existing note inserts the reference. Picking the new footnote option inserts the
+reference and starts the definition at the end of the document (`[^2]: `), moving the cursor there so
+you can start typing.
+
+**After `][`**, in a reference link or image (`[text][` or `![text][`), the list shows the labels
+defined in the document (`[label]: url`), each next to its destination. Matching is case-insensitive,
+with prefix matches listed before substring matches. Accepting inserts the label and closes the
+bracket.
+
+**After an opening code block fence** (` ``` ` or `~~~`), the list shows languages starting with
+what you typed: rendered blocks first (`mermaid`, `plantuml`, and `math` when formulas are enabled),
+followed by syntax-highlighted languages in alphabetical order.
+
+- The list appears after the first letter and hides once the typed text is already a recognized name
+  (`js`, `py`, `python`) so `Enter` inserts a newline. `Ctrl+Space` opens it anytime, including
+  right after the fence to show all languages.
+- Preferred canonical names are suggested (`cpp` for C++, `csharp` for C#), unless you're typing a
+  different alias: `ba` suggests `bash`, while `she` suggests `shell`.
+- Beyond full language names, the editor recognizes common short aliases (`py`, `rs`, `kt`, `md`,
+  `golang`, `docker`, `ps1`, `patch`, etc.) and highlights the block accordingly. Blocks tagged
+  `text` or `plaintext` stay unhighlighted.
+
+**After `/` at the start of a line**, the list shows what can be inserted there, along with the
+Markdown each entry writes:
+
+| Entry | What it does |
 |---|---|
-| **Título 1**, **Título 2**, **Título 3** | Faz da linha um título |
-| **Lista com marcadores**, **Lista numerada**, **Lista de tarefas** | Começa a lista |
-| **Citação** | Começa a citação |
-| **Bloco de código** | Escreve as duas cercas e deixa o cursor depois da primeira, onde vai a linguagem |
-| **Tabela** | Insere uma tabela, com a primeira célula aberta |
-| **Diagrama…** | Mostra os modelos de diagrama e insere o escolhido |
-| **Fórmula** | Escreve as duas linhas de `$$` e deixa o cursor entre elas (só com `markdown.math.enabled` ligada) |
-| **Alerta: Nota**, **Dica**, **Importante**, **Aviso**, **Cuidado** | Escreve a marca do alerta e deixa o cursor na linha do texto |
-| **Nota de rodapé** | Escreve a referência, com o primeiro número livre, e começa a nota no fim do documento |
-| **Link para documento…** | Mostra os documentos do projeto e as seções do escolhido, e escreve o link |
-| **Linha horizontal** | Escreve a linha e deixa o cursor abaixo dela |
-| **Sumário** | Escreve o [sumário](#sumário) dos títulos que vêm depois do cursor |
-| **Front matter** | Cria o front matter no começo do documento, ou vai para o que já existe |
+| **Heading 1**, **Heading 2**, **Heading 3** | Turns the line into a heading |
+| **Bullet list**, **Numbered list**, **Task list** | Starts a list |
+| **Block quote** | Starts a block quote |
+| **Code block** | Writes the opening and closing fences and leaves the cursor after the opening fence for the language |
+| **Table** | Inserts a table with the first cell open for editing |
+| **Diagram…** | Shows diagram templates and inserts the selected one |
+| **Formula** | Writes two `$$` lines and places the cursor between them (only when `markdown.math.enabled` is on) |
+| **Alert: Note**, **Tip**, **Important**, **Warning**, **Caution** | Inserts the alert marker and places the cursor on the text line |
+| **Footnote** | Inserts a reference with the next available number and starts the footnote at the end of the document |
+| **Link to document…** | Lets you pick a workspace document and heading and inserts the link |
+| **Horizontal rule** | Inserts a rule and places the cursor below it |
+| **Table of contents** | Writes a [table of contents](#table-of-contents) of headings following the cursor |
+| **Front matter** | Creates front matter at the top of the document, or jumps to the existing one |
 
-- Digite depois da barra para achar uma entrada: `/tab`, `/alerta`, `/h2`. Vale o começo de qualquer
-  palavra do nome, no idioma do VS Code ou em inglês, com ou sem acento. A fórmula também atende por
-  `/math` e `/latex`.
-- Ao escolher, a barra e o que foi digitado depois dela saem do texto. `Esc` fecha a lista e deixa a
-  barra onde está.
-- A lista aparece quando a barra é a primeira coisa da linha e o cursor está no fim dela. Antes da
-  barra só pode haver o recuo e as marcas da citação ou do item de lista em que a linha está (`> /`,
-  `- /`, `1. /`). Em qualquer outro ponto, `/` é só uma barra.
-- Numa citação e num item de lista, a lista mostra o que cabe ali, e o que você escolhe é escrito
-  depois das marcas, dentro da citação ou do item:
-  - Numa citação (`> /`), tudo menos o sumário e o front matter. As outras linhas do que é inserido
-    levam a marca da citação. Um alerta só é oferecido na primeira linha da citação, que é onde a
-    marca dele vale.
-  - Depois do marcador de um item (`- /`, `1. /`), o que pode começar naquela linha: citação, bloco
-    de código, alerta, nota de rodapé e link para documento.
-  - Depois da caixa de uma tarefa (`- [ ] /`), o que vai no texto: nota de rodapé e link para
-    documento.
-- Tabela, diagrama e fórmula são desenhados no lugar das suas linhas, e por isso precisam de linhas
-  só deles. Para ter um deles dentro de um item de lista, peça a lista numa linha do item recuada
-  como o texto dele: depois de `Enter` no fim do item, `Backspace` troca o marcador novo por esse
-  recuo. O bloco é escrito ali, com o mesmo recuo em todas as linhas.
-- `markdownVisual.slashCommands` desliga essa lista.
+- Type after the slash to filter entries: `/tab`, `/alert`, `/h2`. Matches the start of any word in
+  the entry's name in VS Code's language or in English, with or without accents. Formula also matches
+  `/math` and `/latex`.
+- Accepting removes the slash and any filter text. `Esc` closes the menu and leaves the slash in
+  place.
+- The menu opens only when `/` is the first character on the line and the cursor is right after it.
+  Only indentation and block quote or list markers may precede it (`> /`, `- /`, `1. /`). Anywhere
+  else, `/` is just a slash.
+- Inside a block quote or list item, the list shows only what fits there, and the inserted Markdown
+  is prefixed properly:
+  - Inside a block quote (`> /`), everything except table of contents and front matter. Subsequent
+    lines of the inserted block automatically get the `> ` prefix. Alerts are only offered on the
+    first line of a quote, where their marker applies.
+  - After a list marker (`- /`, `1. /`), items that can begin on that line: block quote, code block,
+    alert, footnote, and link to document.
+  - After a task checkbox (`- [ ] /`), inline items: footnote and link to document.
+- Tables, diagrams, and formulas render in place of their lines and therefore need lines of their own.
+  To insert one inside a list item, trigger the menu on an indented continuation line inside the item:
+  after pressing `Enter` at the end of a list item, press `Backspace` to replace the new list marker
+  with indentation. The block is inserted there with matching indentation on every line.
+- `ayvumd.slashCommands` disables this automatic `/` menu.
 
-`Ctrl+Espaço` pede a lista quando ela não está aberta (no macOS, `Alt+Esc` também). Numa linha vazia,
-mostra o que pode ser inserido, sem a barra, e o que você digitar em seguida reduz a lista. Isso vale
-mesmo com `markdownVisual.slashCommands` desligada.
+`Ctrl+Space` opens suggestions manually when closed (on macOS, `Alt+Esc` also works). On an empty
+line, it lists insertable blocks without needing a slash, and typing filters the list. This works
+even when `ayvumd.slashCommands` is off.
 
-Nada é sugerido dentro de código, de HTML e do front matter, nas células de uma tabela, no modo
-leitura nem num documento somente leitura. A lista segue três configurações do VS Code:
-`editor.suggestOnTriggerCharacters` (desligada, a lista só aparece com `Ctrl+Espaço`),
-`editor.acceptSuggestionOnEnter` (em `off`, só `Tab` escolhe, e `Enter` quebra a linha) e
-`markdown.suggest.paths.enabled` (desligada, arquivos e seções não são sugeridos).
+No suggestions appear inside code, HTML, front matter, table cells, reading mode, or read-only
+documents. Suggestions obey three built-in VS Code settings: `editor.suggestOnTriggerCharacters`
+(when off, suggestions only open via `Ctrl+Space`), `editor.acceptSuggestionOnEnter` (when `off`,
+only `Tab` accepts and `Enter` inserts a newline), and `markdown.suggest.paths.enabled` (when off,
+file and heading path completions are disabled).
 
-### Arrastar e soltar
+### Drag and drop
 
-Solte sobre o texto, no ponto em que o resultado deve entrar:
+Drop over the text at the exact spot where the result should be inserted:
 
-| O que é arrastado | O que entra no documento |
+| What is dragged | What gets inserted |
 |---|---|
-| Imagem do projeto | A imagem, na largura do documento: `![nome](caminho)` |
-| Vídeo do projeto | Um reprodutor, numa linha própria: `<video src="caminho" controls title="nome"></video>` |
-| Outro documento Markdown | Um link com o título do documento: `[Título](caminho)` |
-| Outro arquivo ou uma pasta | Um link com o nome: `[nome.ext](caminho)` |
-| Link de uma página da web | Um link com o texto que a página mostrava: `[Título](https://…)` |
-| Endereço da web sem título | O endereço como link: `<https://…>` |
-| Endereço de uma imagem na web | A imagem: `![nome](https://…)`, que só aparece com as imagens da internet ligadas |
+| Workspace image | The image, sized to fit: `![name](path)` |
+| Workspace video | A video player on its own line: `<video src="path" controls title="name"></video>` |
+| Another Markdown document | A link with the document's title: `[Title](path)` |
+| Another file or folder | A link with its name: `[name.ext](path)` |
+| Web link from a browser | A link with the page's link text: `[Title](https://…)` |
+| Web URL without title | An autolink: `<https://…>` |
+| Web image URL | The image: `![name](https://…)`, shown only when remote images are enabled |
 
-- **Do Explorador do VS Code, segure `Shift` ao soltar.** Sem `Shift`, o VS Code abre o arquivo
-  arrastado, como sempre faz.
-- Quando o endereço da web aponta para uma seção da página, ela aparece no texto do link:
-  `[Título (#secao)](https://…#secao)`.
-- O título de um link da web é o que o navegador coloca no arrasto. A extensão não acessa a página:
-  arrastado da barra de endereços, um endereço chega sem título e entra como endereço.
-- Nada é copiado para o projeto. Um arquivo de fora dele (do Finder, do Explorador de Arquivos) não é
-  aceito, e um aviso diz como proceder: copie o arquivo para o projeto e arraste-o do Explorador.
-- No modo leitura e em documentos somente leitura, nada é solto.
+- **From VS Code's Explorer, hold `Shift` while dropping.** Without `Shift`, VS Code opens the
+  dragged file as usual.
+- When a web URL includes a fragment pointing to a section, it appears in the link text:
+  `[Title (#section)](https://…#section)`.
+- A web link's title comes from what the browser puts in the drag payload. The extension never
+  fetches the web page: a URL dragged from the address bar arrives without a title and inserts as a
+  bare URL.
+- Nothing is copied into the workspace. Files dragged from outside the workspace (Finder, File
+  Explorer) are not accepted, and a banner explains how to proceed: copy the file into the project
+  first and drag it from VS Code's Explorer.
+- Nothing can be dropped in reading mode or read-only documents.
 
-### Colar
+### Paste
 
-O que está na área de transferência decide o que a colagem faz:
+Clipboard contents determine what pasting does:
 
-| O que foi copiado | O que entra no documento |
+| What was copied | What gets inserted |
 |---|---|
-| Uma imagem: captura de tela, imagem copiada de um programa, arquivo de imagem copiado no gerenciador de arquivos | O arquivo é salvo e a imagem entra: `![image](image.png)` |
-| Um arquivo de vídeo | O arquivo é salvo e entra um reprodutor, numa linha própria |
-| Um arquivo de som | O arquivo é salvo e entra um link: `[voz.mp3](voz.mp3)` |
-| Um endereço da web, com um trecho selecionado | O trecho vira link: `[trecho](https://…)` |
-| Um endereço da web, sem seleção | O endereço, como texto |
-| Texto formatado, de uma página, de um editor de textos ou de uma planilha | Markdown: títulos, negrito, itálico, tachado, código, links, listas, citações e tabelas |
-| Qualquer outra coisa | O texto, como sempre |
+| An image: screenshot, image copied from an app, or image file copied in a file manager | The file is saved and the image is inserted: `![image](image.png)` |
+| A video file | The file is saved and a video player is inserted on its own line |
+| An audio file | The file is saved and a link is inserted: `[voice.mp3](voice.mp3)` |
+| A web URL, with text selected | The selection becomes a link: `[selection](https://…)` |
+| A web URL, with no selection | The URL as plain text |
+| Formatted text from a web page, word processor, or spreadsheet | Markdown: headings, bold, italic, strikethrough, code, links, lists, block quotes, and tables |
+| Anything else | Plain text, as usual |
 
-O lugar e o nome do arquivo salvo seguem as configurações do editor de Markdown do próprio VS Code,
-para que colar aqui deixe o arquivo onde colar no editor de texto deixaria:
+Where and how pasted files are saved follows VS Code's built-in Markdown paste settings, so pasting
+here puts files in the same place as pasting in the text editor:
 
-- Sem configuração, o arquivo fica ao lado do documento, com o nome que tinha (`image.png` para uma
-  captura de tela). Se já existe um arquivo com esse nome, o novo recebe um número: `image-1.png`.
-- `markdown.copyFiles.destination` escolhe a pasta, por padrão de nome do documento. Por exemplo,
-  uma pasta de imagens por documento:
+- With default settings, the file is saved next to the document with its original name (`image.png`
+  for screenshots). If a file with that name already exists, a number suffix is added: `image-1.png`.
+- `markdown.copyFiles.destination` controls the destination folder, matched by document path
+  pattern. For example, a per-document images folder:
 
   ```json
   "markdown.copyFiles.destination": {
-    "**/*.md": "imagens/${documentBaseName}/"
+    "**/*.md": "images/${documentBaseName}/"
   }
   ```
 
-- `markdown.copyFiles.overwriteBehavior` em `overwrite` substitui o arquivo de mesmo nome em vez de
-  numerar o novo.
-- `markdown.editor.filePaste.enabled` em `never` desliga a colagem de arquivos, e
-  `markdown.editor.filePaste.copyIntoWorkspace` em `never` impede que sejam copiados para o projeto.
-- `markdown.editor.pasteUrlAsFormattedLink.enabled` decide quando um endereço vira link: só sobre uma
-  seleção (o padrão), sempre que possível, sempre ou nunca.
+- Setting `markdown.copyFiles.overwriteBehavior` to `overwrite` replaces an existing file of the
+  same name instead of numbering the new one.
+- Setting `markdown.editor.filePaste.enabled` to `never` disables pasting files, and
+  `markdown.editor.filePaste.copyIntoWorkspace` to `never` prevents copying them into the workspace.
+- `markdown.editor.pasteUrlAsFormattedLink.enabled` controls when a pasted URL becomes a link: only
+  over a selection (default), whenever possible, always, or never.
 
-O que mais vale saber:
+Good to know:
 
-- Só imagens, vídeos e sons são salvos, até 20 arquivos e 64 MB por colagem, e sempre com extensão
-  de imagem, de vídeo ou de som: um arquivo que se diz imagem e se chama `build.sh` é salvo como
-  `build.sh.png`. O resto da colagem é recusado, com um aviso.
-- O documento precisa estar salvo: sem isso não há pasta ao lado dele.
-- Dentro de um bloco de código, de HTML, de um link, de uma referência a uma nota de rodapé ou do
-  front matter, o que é colado entra como texto. O mesmo vale para texto copiado de um editor do
-  VS Code, que é código.
-- **Colar como Texto Simples** (Paleta de Comandos e menu `…` da barra do editor) cola só o texto.
-  Para nunca converter texto formatado, desligue `markdownVisual.pasteAsMarkdown`.
-- Desfazer a colagem retira do documento o que foi escrito, mas o arquivo salvo continua na pasta.
-- No modo leitura e em documentos somente leitura, nada é colado.
+- Only images, videos, and audio files are saved, up to 20 files and 64 MB per paste, and always
+  with an image, video, or audio file extension: a file claiming to be an image named `build.sh` is
+  saved as `build.sh.png`. Anything else is rejected with a notification.
+- The document must be saved first: otherwise there is no folder next to it.
+- Inside a code block, HTML block, link, footnote reference, or front matter, pasted content goes in
+  as plain text. The same applies when pasting text copied from a VS Code code editor.
+- **Paste as Plain Text** (Command Palette and editor toolbar `…` menu) pastes unformatted text only.
+  To disable formatted-text conversion altogether, turn off `ayvumd.pasteAsMarkdown`.
+- Undoing a paste removes the inserted Markdown from the document, while the saved media file
+  remains in the folder.
+- Nothing can be pasted in reading mode or read-only documents.
 
-### Copiar como texto formatado
+### Copy as formatted text
 
-**Copiar como Texto Formatado**, na Paleta de Comandos, no menu `…` da barra do editor e no menu do
-botão direito, põe na área de transferência o que está selecionado ou, sem nada selecionado, o
-documento inteiro, sem o front matter. Colado num e-mail, num editor de documentos ou numa conversa,
-o texto chega com os títulos, as listas, as tabelas, o negrito e os links, em vez das marcas do
-Markdown. Funciona também no modo leitura.
+**Copy as Formatted Text**, in the Command Palette, editor toolbar `…` menu, and right-click menu,
+copies the current selection—or, if nothing is selected, the entire document without front matter—to
+the clipboard. When pasted into an email, word processor, or chat app, the text arrives with
+headings, lists, tables, bold styling, and links instead of raw Markdown characters. Also works in
+reading mode.
 
-- **O que vai.** Títulos, parágrafos, ênfase, código, listas (as de tarefas com ☐ e ☑), citações,
-  alertas com o título, tabelas com o alinhamento, linhas horizontais, blocos de código, notas de
-  rodapé com o número, reunidas no fim, abaixo de uma linha e na ordem dos números, e o HTML da
-  [lista](#html), com as tabelas e as listas escritas em HTML. Um
-  link por referência (`[texto][rótulo]`) leva o endereço definido no documento, mesmo com a
-  definição fora da seleção.
-- **O que só faz sentido no projeto vira texto.** Um link para outro arquivo ou para uma seção do
-  documento fica só com o texto dele, e uma imagem do projeto, com a descrição (ou o nome do
-  arquivo). Links e imagens da web (`http`, `https` e `mailto`) continuam links e imagens.
-- **Nada é desenhado.** Uma fórmula vai como está escrita (`$x^2$`), um diagrama como o código dele
-  e um vídeo como o HTML que o escreve.
-- **Como texto simples** vai o próprio Markdown, que é o que um programa sem formatação recebe.
-  Colada de volta neste editor, a cópia é esse Markdown, e não o texto formatado lido de novo.
-- **Várias seleções** são copiadas uma depois da outra, na ordem do documento.
-- **Sem atalho de fábrica.** `Ctrl/Cmd+C` continua copiando o Markdown da seleção. Para dar uma
-  tecla a este comando, use os **Atalhos de Teclado** do VS Code
-  (`markdownVisual.copyAsFormattedText`).
-- **Pelo menu `…` ou pela Paleta**, a cópia é feita quando o editor volta a ter o foco, um instante
-  depois; o comando leva o foco para ele. Se a área de transferência não aceitar a cópia, um aviso
-  aparece no alto do editor.
+- **What is included.** Headings, paragraphs, emphasis, code, lists (task lists with ☐ and ☑), block
+  quotes, alerts with their title, tables with alignment, horizontal rules, code blocks, numbered
+  footnotes gathered at the end below a rule in numerical order, and supported [HTML](#html),
+  including HTML tables and lists. A reference link (`[text][label]`) carries its resolved URL even
+  if the definition is outside the selection.
+- **Workspace-only items become plain text.** Links to other workspace files or headings within the
+  document keep only their link text, and workspace images become their alt text (or filename). Web
+  links and images (`http`, `https`, and `mailto`) remain links and images.
+- **Nothing is rendered.** Formulas are copied as written (`$x^2$`), diagrams as their source code,
+  and videos as their HTML markup.
+- **As plain text**, the clipboard also carries the raw Markdown for apps that only accept plain
+  text. Pasting back into this editor uses that Markdown rather than re-converting the rich HTML.
+- **Multiple selections** are copied sequentially in document order.
+- **No default shortcut.** `Ctrl/Cmd+C` continues copying raw Markdown. To bind a shortcut to this
+  command, configure it in VS Code's **Keyboard Shortcuts** (`ayvumd.copyAsFormattedText`).
+- **From the `…` menu or Command Palette**, the copy happens a moment later once focus returns to
+  the editor; the command refocuses the editor automatically. If the clipboard denies the write, a
+  banner appears at the top of the editor.
 
-### Exportar para HTML
+### Export to HTML
 
-**Exportar para HTML…**, na Paleta de Comandos e no menu `…` da barra do editor, grava o documento
-como uma página só, que um navegador abre sozinha: o texto formatado, a folha de estilos, as imagens
-do projeto, os diagramas e as fórmulas vão dentro do arquivo. O comando pergunta onde salvar (por
-padrão, ao lado do documento, com o mesmo nome e `.html`) e, depois de salvar, oferece abrir a página
-no navegador. O documento não muda, e o comando funciona também no modo leitura.
+**Export to HTML…**, in the Command Palette and editor toolbar `…` menu, saves the document as a
+standalone single-page HTML file that opens cleanly in any browser: formatted text, stylesheet,
+workspace images, diagrams, and formulas are all bundled inside the file. The command asks where to
+save (defaulting to the same folder and filename with `.html`) and offers to open the page in your
+browser afterward. The document is not modified, and the command works in reading mode too.
 
-- **O que a página tem.** O que a [cópia como texto formatado](#copiar-como-texto-formatado) leva e
-  mais o que só uma página pode ter: títulos com âncora, links para as seções do documento e para
-  arquivos ao lado dele, tarefas como caixas marcadas, alertas com a cor do tipo, notas de rodapé
-  reunidas no fim da página, com link de ida e de volta, seções que abrem e fecham (`<details>`) e
-  vídeos com reprodutor.
-- **Imagens.** Uma imagem do projeto vai dentro da página, até 8 MB cada uma e 48 MB ao todo. Acima
-  disso fica o caminho escrito no documento, que vale enquanto a página estiver ao lado dele. Imagens
-  da web continuam com o endereço delas: o navegador as busca quando a página é aberta.
-- **Diagramas e fórmulas.** Cada diagrama é desenhado em cores claras e vai como uma imagem (SVG),
-  com os rótulos como texto do próprio desenho. Cada fórmula vai desenhada como no editor, e a
-  página leva junto a folha de estilos e as fontes do KaTeX, escritas dentro dela (cerca de 0,4 MB a
-  mais, só quando há fórmula desenhada). O que não pôde ser desenhado (um diagrama ou uma fórmula
-  com erro) vai como o código.
-- **Código.** Um bloco de código que diz a linguagem (` ```js `, ` ```python `) vai com as cores
-  dela: palavras-chave, textos, números, comentários, tipos, funções e propriedades, nas mesmas
-  categorias que o editor colore e com os mesmos nomes de linguagem que ele aceita (`py`, `jsonc`,
-  `sh`). As cores são da página, uma paleta para o claro e outra para o escuro, e não as do tema do
-  VS Code. Um bloco sem linguagem, ou de uma linguagem desconhecida, vai sem cores. Ficam também sem
-  cores um bloco com mais de 100 mil caracteres e o que passar de 1 milhão de caracteres de código
-  na mesma página.
-- **Título e idioma.** O nome da página é o `title` do front matter; sem ele, o primeiro título de
-  nível 1, depois o primeiro título, depois o nome do arquivo. Com `lang` (ou `language`) no front
-  matter, a página diz o idioma dela. O front matter não aparece na página.
-- **Claro, escuro e papel.** A página segue o tema do sistema de quem a lê. Impressa pelo navegador,
-  sai em preto sobre branco (o código mantém as cores do claro), quebra as linhas de código que não
-  cabem na folha e evita cortar no meio uma tabela, um bloco de código ou um diagrama. Para ter um
-  PDF sem passar pelo navegador, use [**Exportar para PDF…**](#exportar-para-pdf).
-- **Nada na página roda.** Ela não tem nenhum script e diz ao navegador, numa política de segurança
-  de conteúdo, que não aceita nenhum. O HTML do documento que não está na [lista](#html) vai como
-  texto, e só viram link os endereços da web, de e-mail e os caminhos do projeto.
-- **Links para outros documentos** ficam como estão escritos (`guia/instalar.md`): levam ao arquivo
-  Markdown, não a uma página exportada dele.
+- **What the page includes.** Everything [Copy as Formatted Text](#copy-as-formatted-text) produces,
+  plus features only a full web page supports: anchored headings, working links to document headings
+  and sibling files, task checkboxes, colored alerts, footnotes gathered at the bottom with
+  round-trip links, collapsible sections (`<details>`), and playable `<video>` elements.
+- **Images.** Workspace images are embedded directly inside the HTML page, up to 8 MB each and 48 MB
+  total. Above those limits, the relative path is kept, which works as long as the HTML file stays
+  next to the document. Web images keep their URLs and are fetched by the reader's browser when
+  opened.
+- **Diagrams and formulas.** Each diagram is rendered in light colors and embedded as an SVG image
+  with labels preserved as SVG text. Each formula is rendered just like in the editor, with KaTeX's
+  stylesheet and fonts bundled directly inside the HTML file (about 0.4 MB extra, only when the
+  document has rendered formulas). Any diagram or formula with an error falls back to its source
+  code.
+- **Code.** Fenced code blocks with a language tag (` ```js `, ` ```python `) get syntax
+  highlighting—keywords, strings, numbers, comments, types, functions, and properties—using the same
+  token categories and language aliases (`py`, `jsonc`, `sh`) as the editor. Colors come from
+  built-in light and dark page palettes rather than your VS Code theme. Blocks without a language,
+  with an unknown language, over 100,000 characters, or beyond 1,000,000 characters of code on the
+  page are left unhighlighted.
+- **Title and language.** The page title comes from front matter `title`, falling back to the first
+  level-1 heading, the first heading, or the filename. Setting `lang` (or `language`) in front
+  matter sets the HTML document language. Front matter itself is omitted from the exported page.
+- **Light, dark, and print.** The page adapts to the viewer's OS color scheme. When printed from a
+  browser, it switches to black-on-white (keeping light-mode code colors), wraps long code lines to
+  fit the page, and avoids splitting tables, code blocks, or diagrams across page breaks. To produce
+  a PDF directly without going through a browser, use [**Export to PDF…**](#export-to-pdf).
+- **Nothing executes on the page.** It contains no scripts and declares a strict Content Security
+  Policy forbidding scripts. Any HTML outside the [supported list](#html) is escaped as text, and
+  only `http`/`https`/`mailto` URLs and workspace paths become clickable links.
+- **Links to other documents** stay as written (`guide/install.md`): they point to the Markdown file,
+  not to an exported HTML copy.
 
-### Exportar para PDF
+### Export to PDF
 
-**Exportar para PDF…**, na Paleta de Comandos e no menu `…` da barra do editor, gera o PDF do
-documento. O comando pergunta onde salvar (por padrão, ao lado do documento, com o mesmo nome e
-`.pdf`), mostra um aviso de andamento que pode ser cancelado e, no fim, oferece abrir o PDF. O
-documento não muda, e o comando funciona também no modo leitura.
+**Export to PDF…**, in the Command Palette and editor toolbar `…` menu, generates a PDF of the
+document. The command asks where to save (defaulting to the same folder and filename with `.pdf`),
+shows a cancellable progress notification, and offers to open the resulting PDF. The document is not
+modified, and the command works in reading mode too.
 
-Quem desenha o PDF é um navegador que já está no computador: o VS Code não imprime, e a extensão não
-instala nada. Ela procura, nesta ordem, o **Google Chrome**, o **Microsoft Edge**, o **Chromium** e o
-**Brave** nos lugares onde costumam ser instalados, e usa o primeiro que achar.
+PDF rendering uses a browser already installed on your machine: VS Code does not print, and the
+extension installs nothing extra. It searches standard install locations in order for **Google
+Chrome**, **Microsoft Edge**, **Chromium**, and **Brave**, and uses the first one found.
 
-- **Como o navegador é usado.** Ele roda sem janela, só durante a exportação (um ou dois segundos
-  num documento comum), com um perfil próprio e vazio: não usa o seu perfil, os seus favoritos, as
-  suas senhas nem as suas extensões, e não aparece no Dock nem na barra de tarefas. A página, o
-  perfil e o PDF ficam numa pasta temporária criada para isso, que é apagada no fim, tenha dado
-  certo ou não; o PDF pronto é copiado de lá para o lugar que você escolheu.
-- **Sem navegador.** Se nenhum dos quatro for encontrado, o comando avisa e oferece **Exportar para
-  HTML** (a página pode ser impressa em PDF por qualquer navegador) ou abrir as configurações.
-  `markdownVisual.pdfBrowserPath` aponta outro navegador feito a partir do Chromium, ou um dos
-  quatro instalado em outro lugar; no macOS pode ser o caminho do aplicativo (`…/Vivaldi.app`).
-  Essa configuração só é lida das suas configurações de usuário, nunca das de um workspace.
-- **O que o PDF tem.** O mesmo que a página exportada, na aparência do tema claro: links e alertas
-  com cor, código com as cores da linguagem e fundo, diagramas e fórmulas desenhados. O título do
-  PDF é o da página (o `title` do front matter, o primeiro título ou o nome do arquivo).
-- **Papel.** A4 por padrão; `markdownVisual.pdfPaperSize` troca para Carta (`Letter`). As margens são
-  fixas, e o rodapé de cada folha traz o número dela e o total (`2 / 5`). Uma linha de código
-  comprida é quebrada, uma tabela ocupa no máximo a largura da folha, e uma tabela, um bloco de
-  código ou um diagrama só é cortado entre folhas se não couber numa.
-- **O que muda em relação à página.** Um PDF não fica ao lado dos arquivos do documento. Por isso
-  um link para outro arquivo do projeto vira só o texto dele (os links da web, de e-mail e para as
-  seções do próprio documento continuam funcionando), as seções que abrem e fecham vão todas
-  abertas, e um vídeo vira um link para ele (da web) ou o caminho dele (do projeto).
-- **Imagens.** As do projeto vão dentro do PDF, com os mesmos limites da página (8 MB cada, 48 MB ao
-  todo); a que passar do limite, ou não for encontrada, aparece pelo texto alternativo dela. As da
-  web só são buscadas se `markdownVisual.allowRemoteImages` estiver ligada, num workspace confiável,
-  e só por `https`, como no editor; sem isso, aparecem pelo texto alternativo e o navegador roda sem
-  acesso à rede.
-- **Se der errado.** Um navegador que não gera o PDF em 90 segundos é encerrado. Nesse caso, ou se
-  ele terminar sem gerar o PDF, uma mensagem avisa e oferece **Exportar para HTML**; o motivo fica
-  no painel **Saída**, em **AyvuMD**.
+- **How the browser runs.** It runs headlessly just for the export (1–2 seconds for a typical
+  document) using a fresh, empty temporary profile: it never touches your personal profile,
+  bookmarks, passwords, or extensions, and doesn't appear in the Dock or taskbar. The temporary HTML
+  page, profile, and PDF are stored in a dedicated temp folder that is deleted afterward whether
+  export succeeds or fails; the finished PDF is copied to your chosen destination.
+- **No browser found.** If none of the four browsers is found, a prompt offers **Export to HTML**
+  (which any browser can print to PDF) or opens settings. `ayvumd.pdfBrowserPath` lets you point to
+  any Chromium-based browser or a custom install path; on macOS, this can be an `.app` bundle
+  (`…/Vivaldi.app`). This setting is read exclusively from your user settings, never from workspace
+  settings.
+- **What the PDF includes.** The same content as exported HTML, rendered in light theme: colored
+  links and alerts, syntax-highlighted code blocks with background, and rendered diagrams and
+  formulas. The PDF title uses the same fallback order as HTML (front matter `title`, first heading,
+  or filename).
+- **Paper size.** A4 by default; `ayvumd.pdfPaperSize` switches to `Letter`. Margins are fixed, and
+  each page footer displays the page number and total (`2 / 5`). Long code lines wrap, tables are
+  constrained to page width, and tables, code blocks, and diagrams only split across pages if taller
+  than a single page.
+- **Differences from HTML export.** A PDF doesn't live alongside project files. Therefore, links to
+  other workspace files become plain text (while web, email, and in-document section links stay
+  clickable), all `<details>` sections are expanded, and videos become links to their web URL or
+  their workspace path.
+- **Images.** Workspace images are embedded with the same limits as HTML (8 MB each, 48 MB total);
+  any image exceeding the limit or missing falls back to its alt text. Remote images are only fetched
+  if `ayvumd.allowRemoteImages` is enabled in a trusted workspace and only over `https`, matching the
+  editor; otherwise, they fall back to alt text and the browser runs with network access disabled.
+- **If something fails.** A browser that doesn't finish within 90 seconds is terminated. In that
+  case, or if it exits without producing a PDF, an error notification offers **Export to HTML** and
+  logs details in the **Output** panel under **AyvuMD**.
 
-### Ir para um título
+### Go to a heading
 
-**Ir para Título…** (`Ctrl/Cmd+Shift+O`, o atalho que no editor de texto lista os símbolos do arquivo)
-mostra os títulos do documento, recuados conforme o nível e com o número da linha. O escolhido vai
-para o alto do editor, com o cursor no fim dele. Funciona também no modo leitura.
+**Go to Heading…** (`Ctrl/Cmd+Shift+O`, the same shortcut that lists file symbols in the text
+editor) displays the document's headings, indented by level and annotated with line numbers. The
+selected heading scrolls to the top of the editor with the cursor at its end. Also works in reading
+mode.
 
-### Estrutura do documento na barra lateral
+### Document structure in the sidebar
 
-Enquanto há um editor visual aberto, o Explorador do VS Code ganha a visão **Estrutura do
-Documento**, que começa recolhida, no fim da barra lateral. Ela faz pelo editor visual o que a
-**Estrutura de Tópicos** do VS Code faz pelo editor de texto, e que ela não consegue fazer por um
-editor como este.
+Whenever a visual editor is open, VS Code's Explorer gains the **Document Structure** view,
+initially collapsed at the bottom of the sidebar. It provides for the visual editor what VS Code's
+built-in **Outline** view does for the text editor (which cannot inspect custom editors).
 
-- **O que mostra.** Os títulos do documento que está no editor visual da frente, como uma árvore:
-  cada título fica dentro do título maior que vem antes dele. Parar o mouse sobre um título mostra a
-  linha dele. O botão do cabeçalho da visão recolhe todos os níveis.
-- **Clique.** Um clique num título leva o editor até ele: o título vai para o alto, com o cursor no
-  fim dele, como em **Ir para Título…**. O foco continua na visão, para seguir navegando pelas setas.
-- **Acompanha o editor.** Ao rolar o editor, a visão seleciona o título da seção que está no alto
-  dele. Ao digitar, a árvore é atualizada um instante depois de você parar.
-- **Como abrir.** **Mostrar Estrutura do Documento**, na Paleta de Comandos, no menu `…` da barra do
-  editor e no menu do botão direito, abre a visão e a deixa à vista. Como qualquer visão do VS Code,
-  ela pode ser arrastada para outro lugar: a barra lateral secundária, o painel de baixo.
-- **Sem editor visual na frente** (um editor de texto, um terminal em foco no lugar do editor), a
-  visão diz para que serve e não lista nada. Fechado o último editor visual, ela sai do Explorador.
-- **Documentos grandes.** A visão lista até 5.000 títulos e avisa quando há mais. Num documento com
-  mais de 2 MB ela não lista nada, e diz por quê.
+- **What it displays.** Headings of the active visual editor as a tree: each heading nests under the
+  nearest preceding higher-level heading. Hovering over a heading shows its line number. The button
+  in the view header collapses all tree levels.
+- **Clicking.** Clicking a heading scrolls the editor to it—placing the heading at the top with the
+  cursor at its end, just like **Go to Heading…**. Focus stays in the sidebar view so you can keep
+  navigating with arrow keys.
+- **Follows the editor.** Scrolling the editor highlights the heading currently at the top of the
+  viewport. While typing, the tree updates shortly after you pause.
+- **How to open.** **Show Document Structure**, in the Command Palette, editor toolbar `…` menu, and
+  right-click menu, opens and reveals the view. Like any VS Code view, you can drag it to the
+  secondary sidebar or bottom panel.
+- **When no visual editor is active** (e.g., a text editor or terminal is focused), the view explains
+  its purpose and shows no headings. Once the last visual editor closes, it disappears from the
+  Explorer.
+- **Large documents.** The view lists up to 5,000 headings and notes when more exist. For documents
+  over 2 MB, it skips outlining and explains why.
 
-### Recolher seções pelos títulos
+### Fold sections by headings
 
-Com o mouse sobre o editor, cada título que tem alguma coisa abaixo dele ganha um triângulo na
-margem esquerda. Um clique no triângulo recolhe a seção: o título fica, seguido de `…`, e o que
-está sob ele sai da tela. Outro clique no triângulo, ou um clique no `…`, mostra tudo de novo. O
-triângulo de um título recolhido fica à vista mesmo com o mouse longe.
+Hovering over the editor reveals a fold triangle in the left gutter next to any heading that has
+content below it. Clicking the triangle folds the section: the heading stays visible followed by
+`…`, and everything beneath it is hidden. Clicking the triangle or `…` again unfolds it. The triangle
+on a folded heading stays visible even when the mouse moves away.
 
-- **O que é recolhido.** Tudo até o próximo título do mesmo nível ou de um nível acima, com os
-  títulos menores que houver no caminho. As linhas em branco do fim da seção ficam à vista. Um
-  título dentro de uma citação, de um item de lista ou de uma seção que abre e fecha (`<details>`)
-  recolhe só o que está ali dentro. Um título sublinhado (`===`, `---`) vale como os outros.
-- **Pelo teclado.** `Ctrl+Shift+[` recolhe a seção em que o cursor está e, pressionada de novo, a
-  seção em volta dela; `Ctrl+Shift+]` expande o título em que o cursor está (no macOS, `⌥⌘[` e
-  `⌥⌘]`). São as mesmas teclas das seções que abrem e fecham: com o cursor dentro de uma delas, é
-  ela que fecha primeiro.
-- **Todos de uma vez.** **Recolher Todos os Títulos** (`Ctrl/Cmd+K Ctrl/Cmd+0`) e **Expandir Todos
-  os Títulos** (`Ctrl/Cmd+K Ctrl/Cmd+J`), com os atalhos que o editor de texto tem para isso, estão
-  também na Paleta de Comandos, no menu `…` da barra do editor e no menu do botão direito. Com tudo
-  recolhido ficam à vista o que vem antes do primeiro título e os títulos que não estão dentro de
-  outro. Os de dentro continuam recolhidos quando o de fora é expandido.
-- **O arquivo não muda.** Recolher é um estado daquela aba do editor, como abrir e fechar uma
-  seção: nada é escrito no documento. O estado continua ao trocar de aba e voltar, e se perde quando
-  a aba é fechada. Dois editores do mesmo arquivo recolhem cada um o seu.
-- **Nada muda escondido.** O cursor passa por cima do que está recolhido. `Backspace` logo depois
-  de uma seção recolhida, ou `Delete` no fim do título dela, abre a seção em vez de apagar o que não
-  se vê. O que é digitado no fim de um título recolhido entra no título, e a seção continua
-  recolhida; `Enter` ali abre a seção e quebra a linha. Uma seleção feita por cima de uma seção
-  recolhida inclui o texto escondido: copiar, recortar e apagar valem para ele também.
-- **O que abre uma seção recolhida.** O que leva o cursor para dentro dela ou pede para mostrar um
-  ponto dela: um link para um título que está ali, **Ir para Título…**, a busca. E uma mudança feita
-  ali por outro programa ou pelo editor de texto ao lado.
-- Funciona também no modo leitura e em documentos somente leitura.
+- **What gets folded.** Everything up to the next heading of the same or higher level, including any
+  nested subheadings. Trailing blank lines at the end of the section stay visible. A heading inside
+  a block quote, list item, or `<details>` section folds only within that container. Setext headings
+  (`===`, `---`) fold just like ATX headings.
+- **Keyboard shortcuts.** `Ctrl+Shift+[` folds the section containing the cursor, and pressing it
+  again folds its enclosing section; `Ctrl+Shift+]` unfolds the heading at the cursor (on macOS,
+  `⌥⌘[` and `⌥⌘]`). These are the same shortcuts as `<details>` sections: when the cursor is inside
+  a `<details>` section, that section folds first.
+- **Fold or unfold all.** **Fold All Headings** (`Ctrl/Cmd+K Ctrl/Cmd+0`) and **Unfold All
+  Headings** (`Ctrl/Cmd+K Ctrl/Cmd+J`), using VS Code's standard folding chords, are also in the
+  Command Palette, editor toolbar `…` menu, and right-click menu. When folded all, content before the
+  first heading and top-level headings remain visible. Inner headings remain folded when an outer
+  heading is unfolded.
+- **The file is untouched.** Folding is per-tab editor state, just like `<details>` open/closed state:
+  nothing is written to the file. State persists when switching tabs and resets when the tab closes.
+  Two editors on the same file maintain independent fold states.
+- **Nothing is deleted invisibly.** The cursor skips over folded content. Pressing `Backspace` right
+  after a folded section, or `Delete` at the end of its heading, unfolds the section instead of
+  deleting hidden text. Typing at the end of a folded heading edits the heading while keeping the
+  section folded; pressing `Enter` there unfolds the section and inserts a newline. Selecting across
+  a folded section includes the hidden text, so copy, cut, and delete operate on it too.
+- **What auto-unfolds a section.** Anything moving the cursor inside or revealing a target inside
+  it: clicking a link to a folded heading, **Go to Heading…**, Find, or an external edit inside that
+  range from another program or a side-by-side text editor.
+- Also works in reading mode and read-only documents.
 
-### Contagem de palavras
+### Word count
 
-Com um editor visual em foco, a barra de status do VS Code mostra, à direita, **Palavras: 1.234 ·
-6 min de leitura**. Com texto selecionado, mostra quantas palavras a seleção alcança: **Palavras:
-12 de 1.234**. O número acompanha o que você digita, com um instante de atraso, e o item some quando
-outro editor fica em foco. Funciona também no modo leitura.
+When a visual editor is focused, VS Code's status bar shows **Words: 1,234 · 6 min read** on the
+right. With text selected, it shows how many words the selection spans: **Words: 12 of 1,234**. The
+count updates as you type after a brief debounce and disappears when another editor takes focus.
+Also works in reading mode.
 
-- **O que conta.** O texto que se lê. Não contam o front matter, os blocos de código, as fórmulas de
-  linhas próprias, os comentários e as marcas de HTML, as linhas que definem links por referência,
-  as imagens, os endereços dos links, os rótulos das notas de rodapé, as marcas dos alertas e as
-  marcas do Markdown. Um endereço escrito solto no texto conta como uma palavra, e uma palavra com
-  hífen ou apóstrofo (`guarda-chuva`) também. Em chinês e japonês, cada caractere conta como uma
-  palavra.
-- **O tempo de leitura** é o número de palavras a 200 por minuto, arredondado, com um minuto no
-  mínimo.
-- **Com várias seleções**, somam-se as palavras de todas. Uma palavra alcançada pela metade conta.
-- Os números são escritos como o idioma do VS Code os escreve (`1.234` em português, `1,234` em
-  inglês). Para tirar o item da barra, clique nela com o botão direito e desmarque **Markdown
-  Visual: Contagem de Palavras**.
+- **What is counted.** Readable prose. Front matter, code blocks, block formulas, HTML comments and
+  tags, link reference definitions, images, link URLs, footnote labels, alert markers, and Markdown
+  punctuation are excluded. A bare URL in text counts as one word, as does a hyphenated or
+  apostrophe word (`well-known`). In Chinese and Japanese, each character counts as one word.
+- **Reading time** is calculated at 200 words per minute, rounded, with a 1-minute minimum.
+- **Multiple selections** sum the words across all selections. A partially selected word counts.
+- Numbers are formatted according to VS Code's display language (`1,234` in English, `1.234` in
+  Portuguese). To hide the status bar item, right-click the status bar and uncheck **AyvuMD: Word
+  Count**.
 
-### Rolagem acompanhada com o editor de texto
+### Synced scrolling with the text editor
 
-Com o editor visual e o editor de texto do mesmo arquivo à vista, lado a lado, rolar um leva o outro
-ao mesmo ponto do documento, como o VS Code faz entre o editor de texto e a prévia de Markdown. Para
-pôr os dois lado a lado, divida o editor (**Dividir Editor à Direita**) e, numa das metades, troque
-de editor com **Abrir no Editor de Texto**.
+When the visual editor and text editor for the same file are visible side by side, scrolling one
+moves the other to the same spot in the document, just like VS Code does between the text editor and
+its Markdown preview. To place both side by side, split the editor (**Split Editor Right**) and
+switch one pane with **Open in Text Editor**.
 
-- **Do editor de texto para o visual.** O editor visual passa a começar na linha em que o editor de
-  texto começa. Num parágrafo longo, que nos dois ocupa várias linhas da tela, o visual começa na
-  linha da tela que tem o mesmo trecho do parágrafo.
-- **Do editor visual para o de texto.** O editor de texto passa a começar na linha em que o visual
-  começa: a mesma linha no alto dos dois, nos dois sentidos, e nada se ajusta quando você passa a
-  rolar o outro lado. O VS Code, quando lhe pedem uma linha "no alto", a deixa algumas linhas abaixo
-  do topo (o espaço dos títulos fixos, `editor.stickyScroll`, ou o de
-  `editor.cursorSurroundingLines`), e não aceita o pedido de outro jeito. A extensão pede então um
-  ponto essas linhas abaixo, confere onde o editor foi parar e corrige o pedido, até quatro vezes,
-  em poucos décimos de segundo. Num parágrafo longo, que ocupa várias linhas da tela, o editor de
-  texto começa na linha da tela que tem o mesmo trecho, com erro de até uma linha da tela. Com os
-  títulos fixos ligados, o VS Code os desenha por cima das primeiras linhas do editor, como faz
-  quando é você quem rola.
-- **Tabelas, diagramas e seções recolhidas** ocupam no editor visual outra altura que as linhas
-  deles no texto: dentro deles, o ponto é calculado em proporção.
-- **Só a rolagem move o outro editor.** Digitar sem que a tela role, mudar o tamanho da janela ou um
-  desenho que termina de carregar deixam o outro onde está.
-- **Ao abrir, ou ao voltar a uma aba**, o editor visual começa onde está o editor de texto do mesmo
-  arquivo que estiver à vista ou, sem ele, onde está outro editor visual do mesmo arquivo; sem
-  nenhum dos dois, volta ao ponto em que estava.
-- **Cada sentido tem a sua configuração**, as mesmas da prévia de Markdown do VS Code:
-  `markdown.preview.scrollPreviewWithEditor` (o visual acompanha o de texto) e
-  `markdown.preview.scrollEditorWithPreview` (o de texto acompanha o visual). As duas vêm ligadas.
-- **Dois editores visuais do mesmo arquivo**, lado a lado, também se acompanham, pela configuração
+- **Text editor to visual editor.** The visual editor scrolls its top to the line currently at the
+  top of the text editor. On a long paragraph spanning multiple wrapped screen lines, the visual
+  editor aligns to the screen line showing the same part of the paragraph.
+- **Visual editor to text editor.** The text editor scrolls its top to the line at the top of the
+  visual editor: both sides match at the top line in both directions, and nothing jumps around when
+  you start scrolling the other pane. Because VS Code's scroll-to-line API places a requested "top"
+  line a few lines below the viewport top (to leave room for `editor.stickyScroll` or
+  `editor.cursorSurroundingLines`), the extension requests an adjusted line offset, checks where
+  the editor actually landed, and refines it up to four times within tenths of a second. On long
+  wrapped paragraphs, the text editor aligns to the matching screen line within one screen line.
+  With sticky scroll enabled, VS Code draws sticky headers over the top lines just as when you
+  scroll manually.
+- **Tables, diagrams, and folded sections** take a different vertical height in the visual editor
+  than their raw source lines: inside them, scroll position is interpolated proportionally.
+- **Only scrolling drives the other editor.** Typing without scrolling, resizing the window, or a
+  diagram finishing rendering leaves the other pane where it is.
+- **When opening or switching back to a tab**, the visual editor aligns to a visible text editor for
+  the same file if one exists, otherwise to another visible visual editor for the same file, or else
+  restores its own previous scroll position.
+- **Each direction has its own setting**, reusing VS Code's Markdown preview settings:
+  `markdown.preview.scrollPreviewWithEditor` (visual follows text) and
+  `markdown.preview.scrollEditorWithPreview` (text follows visual). Both are enabled by default.
+- **Two visual editors on the same file** side by side also sync with each other, controlled by
   `markdown.preview.scrollPreviewWithEditor`.
-- O cursor e o foco ficam onde estão: só a rolagem é acompanhada.
+- Cursor and focus stay untouched: only scroll position syncs.
 
-### Sumário
+### Table of contents
 
-**Inserir ou Atualizar Sumário**, na Paleta de Comandos e no menu `…` da barra do editor, escreve a
-lista dos títulos do documento, cada um com um link para a sua seção:
+**Insert or Update Table of Contents**, in the Command Palette and editor toolbar `…` menu, writes
+a list of the document's headings, each linking to its section:
 
 ```markdown
 <!-- toc -->
 
-- [Instalação](#instalação)
-  - [No Linux](#no-linux)
-- [Uso](#uso)
+- [Installation](#installation)
+  - [On Linux](#on-linux)
+- [Usage](#usage)
 
 <!-- /toc -->
 ```
 
-- **Onde entra.** Num documento sem sumário, ele é escrito abaixo da linha do cursor. Entram os
-  títulos que vêm depois dele: o título do documento, que fica acima, não entra.
-- **Acompanha os títulos.** Quando você muda, acrescenta ou apaga um título, o sumário é escrito de
-  novo, sozinho, pouco menos de um segundo depois da última tecla, sem aviso e como um passo próprio
-  do desfazer. Um sumário em que o cursor está (ou que a seleção toca) não é reescrito enquanto
-  isso: fica para a próxima alteração feita fora dele. `markdownVisual.updateTableOfContents`
-  desliga esse acompanhamento.
-- **Atualizar pelo comando.** Execute o mesmo comando de novo, com o cursor em qualquer lugar: a
-  lista é escrita outra vez, e um aviso no alto do editor diz se ela mudou ou se já estava em dia.
-  Desfazer traz a lista anterior de volta de uma vez.
-- **As duas marcas** são comentários, que nenhuma ferramenta de Markdown mostra; no editor, aparecem
-  como estão escritas. É por elas que o sumário é reconhecido. Tudo o que há entre as duas é
-  substituído a cada atualização: não escreva ali.
-- **Os níveis.** Um título fica recuado sob o último título de nível maior que veio antes dele, um
-  passo por vez, mesmo que o documento pule níveis. Um título sem texto não entra.
-- **Mais de um sumário.** A entrada **Sumário** da lista de `/` escreve um sumário onde o cursor
-  está, mesmo que o documento já tenha outro. Cada um lista os títulos que vêm depois dele, e o
-  comando atualiza todos.
-- **Marcas de outras ferramentas.** `<!-- TOC -->` e `<!-- /TOC -->`, em maiúsculas, e
-  `<!-- tocstop -->` como marca de fim também são reconhecidas, e continuam escritas como estão.
+- **Where it is inserted.** In a document without a table of contents, it is inserted below the
+  cursor line. Only headings after it are included: the document title above it is excluded.
+- **Auto-updates as you type.** Whenever you add, rename, or remove a heading, the table of contents
+  rewrites itself automatically just under a second after your last keystroke, silently and as its
+  own undo step. A TOC currently containing the cursor or touching the selection is not rewritten
+  mid-edit, waiting for the next change outside it. `ayvumd.updateTableOfContents` disables
+  auto-updating.
+- **Manual update.** Run the command again with the cursor anywhere: the list is regenerated, and a
+  banner indicates whether it changed or was already up to date. Undoing reverts the entire update
+  in one step.
+- **The two marker comments** are standard HTML comments invisible in rendered Markdown, shown as
+  written in the editor so the TOC can be recognized. Everything between them is replaced on each
+  update—don't put manual notes inside.
+- **Nesting.** Each heading indents one level at a time under the nearest preceding higher-level
+  heading, even if the document skips heading levels. Empty headings are skipped.
+- **Multiple TOCs.** The **Table of contents** entry in the `/` menu inserts a TOC at the cursor even
+  if the document already has one. Each TOC lists the headings that follow it, and the update
+  command updates all of them.
+- **Markers from other tools.** Uppercase `<!-- TOC -->` and `<!-- /TOC -->`, as well as
+  `<!-- tocstop -->` as a closing marker, are also recognized and preserved as written.
 
-### Avisos de outras extensões
+### Diagnostics from other extensions
 
-O que outras extensões apontam no documento (um corretor ortográfico, um verificador de estilo, a
-validação de links do VS Code) aparece sublinhado no texto, com a cor que o VS Code dá a erros,
-alertas e informações. Parar o mouse sobre o trecho mostra a mensagem e quem a escreveu.
+Issues flagged by other extensions (spell checkers, linters, VS Code's link validation) appear
+underlined in the text using VS Code's colors for errors, warnings, and info. Hovering over an
+underlined span displays the diagnostic message and its source extension.
 
-**Correção Rápida…** (`Ctrl/Cmd+.`) lista o que essas extensões oferecem para o trecho em que o cursor
-está, como as grafias sugeridas por um corretor, e aplica a escolhida.
+**Quick Fix…** (`Ctrl/Cmd+.`) lists code actions offered by those extensions at the cursor—such as
+spelling suggestions—and applies the chosen fix.
 
-A extensão não tem dicionário nem regras próprias: sem outra extensão que analise arquivos Markdown,
-nada é sublinhado. No modo leitura os sublinhados ficam escondidos.
+The extension includes no dictionary or linter rules of its own: without another Markdown diagnostic
+extension installed, nothing is underlined. Underlines are hidden in reading mode.
 
 ### HTML
 
-O HTML mais comum nos arquivos Markdown é desenhado. A lista é fechada: só entram os elementos e os
-atributos da tabela, e todo o resto aparece como está escrito.
+Common HTML found in Markdown files is rendered. The allowed list is closed: only the elements and
+attributes in the table below are rendered, and everything else appears as written.
 
-| Onde | Elementos | Atributos lidos |
+| Where | Elements | Attributes read |
 |---|---|---|
-| No meio do texto e nas células de tabela | `<b>`, `<strong>`, `<i>`, `<em>`, `<s>`, `<del>`, `<strike>`, `<u>`, `<ins>`, `<mark>`, `<small>`, `<sub>`, `<sup>`, `<kbd>`, `<code>`, `<br>` | Nenhum |
-| No meio do texto e nas células de tabela | `<a>` | `href` |
-| No meio do texto e nas células de tabela | `<img>` | `src`, `alt`, `title`, `width`, `height` |
-| Nas células de tabela | `<ul>`, `<ol>` e `<li>` | `start`, em `<ol>` |
-| Em linhas próprias | Os mesmos, mais `<p>`, `<div>` e `<h1>` a `<h6>` | `align` (`left`, `center` ou `right`) |
-| Em linhas próprias | `<details>` e `<summary>` | `open` |
-| Em linhas próprias | `<ul>`, `<ol>` e `<li>` | `start`, em `<ol>` |
-| Em linhas próprias | `<table>`, `<caption>`, `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th>` e `<td>` | `align`; nas células, também `colspan` e `rowspan` |
-| Em linhas próprias | `<colgroup>` e `<col>` | Nenhum: são lidos, e nada é desenhado para eles |
-| Em linhas próprias | `<pre>` | Nenhum |
+| Inline and in table cells | `<b>`, `<strong>`, `<i>`, `<em>`, `<s>`, `<del>`, `<strike>`, `<u>`, `<ins>`, `<mark>`, `<small>`, `<sub>`, `<sup>`, `<kbd>`, `<code>`, `<br>` | None |
+| Inline and in table cells | `<a>` | `href` |
+| Inline and in table cells | `<img>` | `src`, `alt`, `title`, `width`, `height` |
+| In table cells | `<ul>`, `<ol>`, and `<li>` | `start` on `<ol>` |
+| On their own lines | All of the above, plus `<p>`, `<div>`, and `<h1>` through `<h6>` | `align` (`left`, `center`, or `right`) |
+| On their own lines | `<details>` and `<summary>` | `open` |
+| On their own lines | `<ul>`, `<ol>`, and `<li>` | `start` on `<ol>` |
+| On their own lines | `<table>`, `<caption>`, `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th>`, and `<td>` | `align`; on cells, also `colspan` and `rowspan` |
+| On their own lines | `<colgroup>` and `<col>` | None: parsed, nothing rendered for them |
+| On their own lines | `<pre>` | None |
 
 ```markdown
-Pressione <kbd>Ctrl</kbd>+<kbd>S</kbd>. H<sub>2</sub>O, x<sup>2</sup> e <mark>destaque</mark>.
+Press <kbd>Ctrl</kbd>+<kbd>S</kbd>. H<sub>2</sub>O, x<sup>2</sup>, and <mark>highlight</mark>.
 
 <p align="center"><img src="img/logo.png" alt="Logo" width="200"></p>
 
 <details>
-<summary>Como instalar</summary>
+<summary>How to install</summary>
 
-Aqui dentro vale **Markdown**: listas, tabelas, blocos de código.
+Inside here, **Markdown** works: lists, tables, code blocks.
 
 </details>
 
 <table>
-  <caption>Planos</caption>
-  <tr><th>Plano</th><th colspan="2">Limites</th></tr>
-  <tr><td rowspan="2">Básico</td><td>Projetos</td><td align="right">3</td></tr>
-  <tr><td>Pessoas</td><td align="right">5</td></tr>
+  <caption>Plans</caption>
+  <tr><th>Plan</th><th colspan="2">Limits</th></tr>
+  <tr><td rowspan="2">Basic</td><td>Projects</td><td align="right">3</td></tr>
+  <tr><td>People</td><td align="right">5</td></tr>
 </table>
 
-| Passo | O que fazer |
-|-------|-------------|
-| 1 | <ul><li>Baixar</li><li>**Instalar**</li></ul> |
+| Step | What to do |
+|------|------------|
+| 1 | <ul><li>Download</li><li>**Install**</li></ul> |
 ```
 
-- **No meio do texto.** As marcas somem e o conteúdo aparece formatado. Com o cursor dentro do
-  elemento, as marcas voltam a aparecer, como acontece com `**negrito**`. `<br>` quebra a linha.
-  `<img>` aparece no tamanho pedido: `width` e `height` aceitam um número (pixels) ou uma
-  porcentagem. `<a href>` é um link como os outros: `Ctrl/Cmd+clique` abre e, no modo leitura, basta
-  clicar.
-- **Em linhas próprias.** Um bloco de HTML é desenhado no lugar das suas linhas quando tudo o que há
-  nele está na lista e está fechado corretamente. Clique no desenho para editar o código, com o
-  resultado logo abaixo enquanto você digita, como num diagrama. Um bloco com um elemento de fora da
-  lista (`<span>`, `<center>`, `<font>`…) aparece inteiro como texto.
-- **Tabelas em HTML.** Servem para o que a tabela de Markdown não tem: uma célula que ocupa várias
-  colunas (`colspan`) ou várias linhas (`rowspan`), uma legenda (`<caption>`), cabeçalho e rodapé
-  (`<thead>`, `<tfoot>`), e parágrafos, listas, `<pre>` ou outra tabela dentro de uma célula.
-  - `align` vale na célula, na linha (`<tr>`) e na parte da tabela (`<thead>`, `<tbody>`,
-    `<tfoot>`). `<table align="center">` põe a tabela no meio.
-  - As marcas que o HTML deixa sem fechamento podem faltar: `</td>`, `</th>`, `</tr>`, `</thead>`,
-    `</tbody>`, `</tfoot>` e `</li>`.
-  - A tabela é desenhada inteira e editada pelo código: um clique mostra o código, com a tabela
-    logo abaixo. As células não são editadas uma a uma, como as de uma tabela de Markdown, e os
-    comandos de tabela (inserir linha, mover, ordenar) não valem para ela.
-  - O Markdown escrito dentro de uma célula não é lido, como no GitHub: `**negrito**` aparece como
-    está. Use `<b>`, `<i>`, `<code>` e `<a href>`.
-  - Largura, bordas e cores pedidas na tabela (`width`, `border`, `bgcolor`, `style`) são
-    ignoradas: ela fica com a aparência das outras tabelas do editor. Uma tabela mais larga que o
-    texto rola para os lados.
-- **Listas em HTML.** `<ul>` e `<ol>`, com `<li>`. `<ol start="3">` começa a numeração em 3. Um item
-  pode ter texto, parágrafos, outra lista ou uma tabela.
-  - **Numa célula de tabela de Markdown** é o jeito de ter uma lista: `<ul><li>um</li><li>dois</li></ul>`
-    na célula é desenhado como lista, e dentro dos itens vale Markdown (`**negrito**`, links). A
-    lista precisa estar fechada e não ter texto fora dos itens; senão, fica como está escrita.
-  - No meio do texto de um parágrafo, as marcas de lista ficam como texto.
-- **`<pre>`** mantém o texto como está escrito, com os espaços e as quebras de linha (as linhas em
-  branco também), em letra de largura fixa. Dentro dele valem os elementos do meio do texto; `<` e
-  `&` se escrevem `&lt;` e `&amp;`.
-- **Uma linha em branco encerra o bloco**, pela regra do Markdown; a exceção é `<pre>`. Uma tabela
-  ou uma lista em HTML com uma linha em branco no meio não é desenhada, e as marcas aparecem como
-  texto: tire as linhas em branco de dentro dela.
-- **Uma seção (`<details>`) dentro de uma lista, de uma tabela ou de um `<div>`**, sem linhas em
-  branco, é desenhada junto com o bloco e abre e fecha com um clique no resumo.
-- **Atributos de fora da lista são ignorados.** `style`, `class`, `id` e os de evento (`onclick`…)
-  não chegam à página; o elemento é desenhado sem eles. Maiúsculas e minúsculas não fazem diferença
-  (`<BR>`, `<br/>` e `<br />` valem o mesmo).
-- **Seções que abrem e fecham.** `<details>` numa linha própria, com o `<summary>` na mesma linha ou
-  na seguinte, começa uma seção; `</details>` sozinho numa linha a termina. Entre os dois vale
-  Markdown, desde que haja uma linha em branco depois do `<summary>`, como no GitHub. A seção aparece
-  fechada, a menos que esteja escrita com `<details open>`, e mostra só o resumo, com um triângulo na
-  frente. Sem `<summary>`, o resumo é **Detalhes**.
-  - Um clique no triângulo abre ou fecha. No modo leitura, um clique em qualquer ponto do resumo.
-  - Abrir e fechar não muda o arquivo: vale para aquela janela do editor, e o documento reaberto
-    volta ao que está escrito.
-  - Um clique no texto do resumo põe o cursor nele e mostra as duas marcas como estão escritas.
-  - `Ctrl+Shift+[` fecha a seção em que o cursor está e `Ctrl+Shift+]` abre a seção em cujo resumo o
-    cursor está (no macOS, `⌥⌘[` e `⌥⌘]`): são as teclas que recolhem e expandem no editor de texto.
-    Com a seção já fechada, `Ctrl+Shift+[` segue para o título sob o qual ela está (veja
-    [Recolher seções pelos títulos](#recolher-seções-pelos-títulos)).
-  - O cursor nunca fica no que está escondido: ao fechar, ele vai para depois da seção; e o que leva
-    o cursor para dentro de uma seção fechada (um link para um título que está nela,
-    **Ir para Título…**, a busca, `Backspace` logo depois dela) abre a seção.
-  - Uma seção que está sendo digitada fica aberta.
-- **Nas células de tabela**, os mesmos elementos do meio do texto, e mais as listas (`<ul>`, `<ol>`).
-- As referências de caractere mais usadas (`&nbsp;`, `&copy;`, `&mdash;`, `&rarr;`, `&#8212;`…)
-  aparecem como o caractere dentro do HTML desenhado e nas células de tabela.
+- **Inline.** Tags disappear and content renders formatted. Moving the cursor inside an element
+  reveals its tags, just like `**bold**`. `<br>` breaks the line. `<img>` renders at the requested
+  size: `width` and `height` accept pixels or percentages. `<a href>` works like any link:
+  `Ctrl/Cmd+click` opens it in editing mode, and plain click opens it in reading mode.
+- **On their own lines.** An HTML block renders in place of its lines when every element inside it is
+  on the allowed list and properly closed. Click the rendered output to edit its HTML code with the
+  live result right below as you type, just like diagrams. A block containing any disallowed element
+  (`<span>`, `<center>`, `<font>`…) renders entirely as raw text.
+- **HTML tables.** Useful for features Markdown tables lack: cells spanning multiple columns
+  (`colspan`) or rows (`rowspan`), a `<caption>`, `<thead>`/`<tfoot>`, and paragraphs, lists,
+  `<pre>`, or nested tables inside a cell.
+  - `align` works on cells, rows (`<tr>`), and table sections (`<thead>`, `<tbody>`, `<tfoot>`).
+    `<table align="center">` centers the table.
+  - Optional HTML closing tags may be omitted: `</td>`, `</th>`, `</tr>`, `</thead>`, `</tbody>`,
+    `</tfoot>`, and `</li>`.
+  - The whole table renders as a block and is edited as HTML source: clicking reveals the code with
+    the table preview below. Individual cells are not edited inline like Markdown tables, and table
+    commands (insert row, move, sort) do not apply.
+  - Markdown inside HTML table cells is not parsed, matching GitHub: `**bold**` appears literally. Use
+    `<b>`, `<i>`, `<code>`, and `<a href>`.
+  - `width`, `border`, `bgcolor`, and `style` attributes are ignored: HTML tables inherit the
+    editor's table styling. Wide tables scroll horizontally.
+- **HTML lists.** `<ul>` and `<ol>` with `<li>`. `<ol start="3">` starts numbering at 3. Items may
+  contain text, paragraphs, nested lists, or tables.
+  - **Inside a Markdown table cell**, this is how to write a list:
+    `<ul><li>one</li><li>two</li></ul>` renders as a list, and Markdown (`**bold**`, links) works
+    inside `<li>` items. The list must be properly closed and contain no loose text outside `<li>`;
+    otherwise it stays as written.
+  - Inside regular paragraph text, list tags stay as plain text.
+- **`<pre>`** preserves whitespace, line breaks, and blank lines in monospace font. Inline elements
+  work inside it; `<` and `&` must be escaped as `&lt;` and `&amp;`.
+- **A blank line ends an HTML block**, per CommonMark rules; `<pre>` is the exception. An HTML table
+  or list with a blank line inside it won't render as HTML and shows as raw text—remove blank lines
+  inside it.
+- **A `<details>` section inside a list, table, or `<div>`**, without blank lines, renders with its
+  enclosing block and toggles open/closed when clicking its summary.
+- **Unsupported attributes are ignored.** `style`, `class`, `id`, and event handlers (`onclick`…)
+  are stripped; the element renders without them. Tag names are case-insensitive (`<BR>`, `<br/>`,
+  and `<br />` behave identically).
+- **Collapsible sections (`<details>`).** `<details>` on its own line, with `<summary>` on the same
+  line or the next, opens a collapsible section; `</details>` alone on a line closes it. Markdown
+  works inside as long as there is a blank line after `</summary>`, just like on GitHub. Sections
+  start collapsed unless written `<details open>`, showing only the summary with a toggle triangle.
+  Without `<summary>`, the default summary is **Details**.
+  - Click the triangle to open or close. In reading mode, clicking anywhere on the summary toggles
+    it.
+  - Open/closed state does not modify the file: it is per-window UI state, resetting to what's
+    written when reopened.
+  - Clicking the summary text places the cursor inside it and reveals the tags as written.
+  - `Ctrl+Shift+[` closes the enclosing section and `Ctrl+Shift+]` opens the section whose summary
+    holds the cursor (on macOS, `⌥⌘[` and `⌥⌘]`): the same folding shortcuts as the text editor. If
+    the section is already closed, `Ctrl+Shift+[` moves up to fold its enclosing heading (see
+    [Fold sections by headings](#fold-sections-by-headings)).
+  - The cursor never stays inside hidden content: closing moves it after the section, and anything
+    moving the cursor inside a closed section (a link to a heading inside it, **Go to Heading…**,
+    Find, or `Backspace` right after it) opens it automatically.
+  - A section currently being typed remains open.
+- **Inside Markdown table cells**, the same inline elements work, plus `<ul>` and `<ol>` lists.
+- Common named and numeric character entities (`&nbsp;`, `&copy;`, `&mdash;`, `&rarr;`, `&#8212;`…)
+  render as their characters inside rendered HTML and table cells.
 
-Para o que fica de fora, veja as [limitações](#limitações-conhecidas).
+For what isn't supported, see [Known limitations](#known-limitations).
 
-### Vídeos
+### Videos
 
-Um elemento de vídeo numa linha própria aparece como reprodutor:
+A `<video>` element on its own line renders as an inline video player:
 
 ```markdown
-<video src="midia/demo.mp4" controls title="Demonstração"></video>
+<video src="media/demo.mp4" controls title="Demo"></video>
 ```
 
-Só arquivos do projeto ou da pasta do documento são reproduzidos; um vídeo da internet não é
-carregado. O formato precisa ser um dos que o VS Code reproduz: H.264 em `.mp4` ou `.mov` funciona;
-WebM e outros codecs não (veja as limitações).
+Only files from the workspace or the document's folder are played; remote videos from the internet
+are never loaded. The format must be one VS Code can play: H.264 in `.mp4` or `.mov` works; WebM
+and other codecs do not (see [Known limitations](#known-limitations)).
 
-### Dentro de listas e citações
+### Inside lists and block quotes
 
-Uma tabela, um diagrama, uma fórmula de linhas próprias, um vídeo, um bloco de HTML e uma seção que
-abre e fecha também são desenhados quando estão num item de lista, numa citação ou num alerta. Num item de lista, as linhas
-do bloco vão recuadas até o texto do item; numa citação, cada uma começa com `>`:
+Tables, diagrams, block formulas, videos, HTML blocks, and collapsible sections also render when
+placed inside a list item, block quote, or alert. Inside a list item, the block's lines are indented
+to match the item's text; inside a block quote, every line starts with `>`:
 
 ``````markdown
-1. Confira os valores:
+1. Check the values:
 
-   | Ambiente | Porta |
+   | Environment | Port |
    | --- | ---: |
-   | teste | 8080 |
+   | staging | 8080 |
 
-2. Veja o fluxo:
+2. See the flow:
 
    ```mermaid
    graph LR
@@ -1040,870 +1041,835 @@ do bloco vão recuadas até o texto do item; numa citação, cada uma começa co
    ```
 
 > [!NOTE]
-> Os limites de cada plano:
+> Plan limits:
 >
-> | Plano | Limite |
+> | Plan | Limit |
 > | --- | ---: |
-> | Básico | 10 |
+> | Basic | 10 |
 ``````
 
-- O desenho fica alinhado com o texto do item. Numa citação ou num alerta, a barra continua ao lado
-  dele, na cor do alerta.
-- Tudo funciona como fora da lista: a edição célula a célula e o menu da tabela, o clique que abre
-  o código de um diagrama, de uma fórmula, de um vídeo ou de um bloco de HTML, o triângulo de uma seção. Uma linha
-  ou uma coluna inserida numa tabela mantém o recuo, ou o `>`, das outras linhas, e o clique que
-  abre o código põe o cursor depois do recuo.
-- Vale em qualquer profundidade: uma lista dentro de outra, uma citação dentro de um item, um item
-  dentro de um alerta.
-- O bloco precisa começar numa linha própria, e todas as suas linhas precisam começar do mesmo
-  jeito, com o mesmo recuo e os mesmos `>`. O que fica de fora está nas
-  [limitações](#limitações-conhecidas).
+- The rendered block aligns with the item's text. Inside a block quote or alert, the vertical bar
+  continues alongside it in the alert's color.
+- Everything works just as at top level: cell-by-cell editing and the table menu, clicking to open
+  diagram/formula/video/HTML source, and the collapsible section triangle. Inserting a row or column
+  into a table preserves the indentation or `>` prefixes of the existing lines, and clicking to edit
+  source places the cursor after the prefix.
+- Works at any nesting depth: nested lists, block quotes inside list items, list items inside alerts.
+- The block must begin on its own line, and all of its lines must share the exact same indentation
+  and `>` prefix. Exceptions are listed under [Known limitations](#known-limitations).
 
-### Tema claro e escuro
+### Light and dark theme
 
-O botão **Alternar Tema Claro/Escuro**, na barra do editor, usa o comando do próprio VS Code: troca
-entre os temas definidos em `workbench.preferredLightColorTheme` e
-`workbench.preferredDarkColorTheme` (e entre os dois de alto contraste, se for o caso). O editor e os
-diagramas acompanham o tema da janela. Com `window.autoDetectColorScheme` ligado, quem decide é o
-sistema operacional: o VS Code avisa disso em vez de trocar.
+The **Toggle Light/Dark Theme** button in the editor toolbar runs VS Code's built-in toggle: it
+switches between `workbench.preferredLightColorTheme` and `workbench.preferredDarkColorTheme` (or
+the two high-contrast themes when applicable). The editor and diagrams follow the window's theme.
+When `window.autoDetectColorScheme` is enabled, the OS controls the theme and VS Code shows a
+message instead of toggling.
 
-### Menu do botão direito
+### Right-click menu
 
-O clique com o botão direito abre o menu de contexto do VS Code, com **Recortar**, **Copiar** e
-**Colar**. A extensão acrescenta a ele, conforme o lugar do clique:
+Right-clicking opens VS Code's context menu with **Cut**, **Copy**, and **Paste**. Depending on
+where you click, the extension adds:
 
-| Onde | O que entra no menu |
+| Where | Added entries |
 |---|---|
-| Sobre um link, no texto, numa célula de tabela ou num bloco de HTML desenhado | **Abrir Link** e **Copiar Endereço do Link** |
-| Sobre um diagrama desenhado, editando ou lendo | **Ampliar Diagrama** e **Salvar Diagrama como Imagem…** |
-| No texto, editando | **Formatar** (negrito, itálico, tachado, código e link; título, listas e citação), **Inserir** (tabela, diagrama, bloco de código e fórmula; link para documento; sumário e front matter) e **Colar como Texto Simples** |
-| No texto, editando ou lendo | **Copiar como Texto Formatado**, logo abaixo de **Copiar** |
-| Em qualquer ponto do editor | **Ir para Título…**, **Mostrar Estrutura do Documento**, **Recolher Todos os Títulos**, **Expandir Todos os Títulos** e **Abrir no Editor de Texto** |
+| On a link, in text, in a table cell, or in rendered HTML | **Open Link** and **Copy Link Address** |
+| On a rendered diagram, editing or reading | **Enlarge Diagram** and **Save Diagram as Picture…** |
+| In text, editing | **Format** (bold, italic, strikethrough, code, link; heading, lists, block quote), **Insert** (table, diagram, code block, formula; link to document; table of contents, front matter), and **Paste as Plain Text** |
+| In text, editing or reading | **Copy as Formatted Text**, right below **Copy** |
+| Anywhere in the editor | **Go to Heading…**, **Show Document Structure**, **Fold All Headings**, **Unfold All Headings**, and **Open in Text Editor** |
 
-- **Abrir Link** segue o link como um clique nele: outro documento do projeto abre no editor
-  visual, uma seção é mostrada, um endereço da web vai para o navegador. **Copiar Endereço do Link**
-  copia o destino do link como o documento o tem (`guia/instalar.md#linux`), e não o caminho
-  completo do arquivo.
-- **Formatar** e **Inserir** agem onde o cursor ou a seleção estão, como pela Paleta de Comandos.
-  No macOS, o clique com o botão direito numa palavra a seleciona, como nos outros aplicativos:
-  **Formatar → Negrito** vale então para essa palavra.
-- **Copiar como Texto Formatado** copia a seleção ou, sem uma, o documento inteiro (veja
-  [Copiar como texto formatado](#copiar-como-texto-formatado)).
-- Sobre uma tabela, um diagrama, o front matter ou outro bloco desenhado, **Formatar**, **Inserir**,
-  **Copiar como Texto Formatado** e **Colar como Texto Simples** não aparecem: agiriam onde o cursor
-  do texto está, e não no bloco clicado. As ações da tabela e do front matter continuam no menu `⋯`
-  de cada um.
-- No modo leitura a extensão só acrescenta as entradas que não mudam o documento.
+- **Open Link** follows the link just like clicking it: another workspace document opens in the
+  visual editor, a section scrolls into view, and a web URL opens in your browser. **Copy Link
+  Address** copies the link destination as written in the document (`guide/install.md#linux`), not
+  the resolved full path on disk.
+- **Format** and **Insert** act at the current cursor or selection, just as via the Command Palette.
+  On macOS, right-clicking a word selects it, matching standard macOS apps, so **Format → Bold**
+  applies to that word.
+- **Copy as Formatted Text** copies the selection or, with no selection, the entire document (see
+  [Copy as formatted text](#copy-as-formatted-text)).
+- On a table, diagram, front matter, or other rendered block, **Format**, **Insert**, **Copy as
+  Formatted Text**, and **Paste as Plain Text** are hidden because they would act at the text
+  cursor rather than the clicked block. Table and front matter actions remain in their own `⋯`
+  menus.
+- In reading mode, the extension only shows entries that do not modify the document.
 
-### Teclado
+### Keyboard
 
-| Tecla | O que faz |
+| Shortcut | Action |
 |---|---|
-| `Ctrl/Cmd+B`, `Ctrl/Cmd+I` | Negrito e itálico |
-| `Enter` numa lista | Continua a lista |
-| `Tab`, `Shift+Tab` numa lista | Aninha o item e desfaz o aninhamento |
-| `Ctrl/Cmd+F` | Localizar e substituir no documento |
-| `Ctrl/Cmd+Z`, `Ctrl/Cmd+Shift+Z` | Desfazer e refazer (o histórico é o do documento no VS Code) |
-| `Ctrl/Cmd+clique` num link | Abre o link (no modo leitura, basta clicar) |
-| `Ctrl/Cmd+clique` no número de uma nota de rodapé | Vai à nota ou, no número à frente da nota, volta ao texto (no modo leitura, basta clicar) |
-| `F12` com o cursor numa referência a uma nota de rodapé, ou na nota | Leva o cursor à nota e, da nota, de volta à referência de onde veio |
-| `Ctrl/Cmd+Shift+O` | Lista os títulos do documento e vai para o escolhido |
-| `Ctrl/Cmd+.` | Lista as correções oferecidas para o aviso sob o cursor |
-| `Ctrl+Espaço` (no macOS, `Alt+Esc` também) | Pede a lista de sugestões; numa linha vazia, a do que pode ser inserido |
-| `↑`, `↓`, `PageUp`, `PageDown`, `Tab` ou `Enter`, `Esc` com a lista de sugestões aberta | Andam pela lista, escolhem a entrada e fecham a lista |
-| `(`, `[`, `{`, `<` | Fecham-se sozinhos; digitar o fechamento passa por cima do que já está lá |
-| `*`, `_`, `~`, `"`, `'`, `$`, crase ou um dos anteriores, com texto selecionado | Envolve a seleção: `*` duas vezes faz negrito |
-| `Alt+clique` | Acrescenta um cursor |
-| `Ctrl/Cmd+Alt+↑`, `Ctrl/Cmd+Alt+↓` | Acrescenta um cursor na linha de cima ou de baixo |
-| `Ctrl/Cmd+D` | Seleciona também a próxima ocorrência do que está selecionado |
-| `Shift+Alt` e arrastar | Seleciona um retângulo, com um cursor por linha |
-| Seta para baixo ou para cima ao lado de uma tabela | Entra na tabela |
-| `Tab`, `Shift+Tab`, `Enter`, setas, `Esc` numa célula | Andam pela tabela; `Esc` cancela a edição |
-| `Alt+↑`, `Alt+↓` numa célula (no macOS, `⌥↑` e `⌥↓`) | Movem a linha da tabela para cima ou para baixo, como movem uma linha no editor de texto |
-| `Shift+F10` ou tecla de menu numa célula | Abre o menu da tabela, com o foco na primeira entrada |
-| Setas, `Enter` ou `Espaço`, `Esc` no menu | Andam pelas entradas, escolhem a entrada e fecham o menu, com o foco de volta na célula |
-| `Backspace` logo depois de uma tabela | Seleciona a tabela; pressionar de novo a apaga |
-| `Ctrl+Shift+[` (no macOS, `⌥⌘[`) | Fecha a seção (`<details>`) em que o cursor está; sem uma para fechar, recolhe a seção do título em que o cursor está e, pressionada de novo, a de fora |
-| `Ctrl+Shift+]` (no macOS, `⌥⌘]`) | Abre a seção fechada em cujo resumo o cursor está, ou expande o título recolhido em que o cursor está |
-| `Ctrl/Cmd+K Ctrl/Cmd+0` | Recolhe todos os títulos |
-| `Ctrl/Cmd+K Ctrl/Cmd+J` | Expande todos os títulos |
-| `Backspace` logo depois de uma seção recolhida, `Delete` no fim do título dela | Abre a seção em vez de apagar o que está escondido |
-| `Enter` no fim de um título recolhido | Abre a seção e quebra a linha |
-| `Backspace` logo depois de uma seção fechada | Abre a seção, com o cursor no fim dela, em vez de apagar o que está escondido |
-| `Delete` logo antes de uma seção | Põe o cursor no começo dela, com as marcas do resumo à mostra |
-| `Backspace` logo depois de um bloco de HTML desenhado, `Delete` logo antes | Abre o código do bloco, com o cursor nessa ponta |
-| Seta para cima logo abaixo do front matter | Entra no último campo do front matter |
-| `Tab`, `Shift+Tab`, `Enter`, setas, `Esc` num campo do front matter | Andam pelos campos; `Esc` cancela a edição |
-| `Espaço` numa caixa de seleção do front matter | Marca ou desmarca |
-| `Shift+F10` ou tecla de menu num campo do front matter | Abre o menu do front matter |
-| `Backspace` logo abaixo do front matter | Seleciona o front matter; pressionar de novo o apaga |
+| `Ctrl/Cmd+B`, `Ctrl/Cmd+I` | Bold and italic |
+| `Enter` in a list | Continues the list |
+| `Tab`, `Shift+Tab` in a list | Indents or outdents the item |
+| `Ctrl/Cmd+F` | Find and replace in the document |
+| `Ctrl/Cmd+Z`, `Ctrl/Cmd+Shift+Z` | Undo and redo (uses VS Code's document history) |
+| `Ctrl/Cmd+click` on a link | Opens the link (plain click in reading mode) |
+| `Ctrl/Cmd+click` on a footnote number | Jumps to the footnote or, from the footnote number, back to the text (plain click in reading mode) |
+| `F12` on a footnote reference or inside a footnote | Jumps to the footnote or back to the reference you came from |
+| `Ctrl/Cmd+Shift+O` | Lists document headings and jumps to the chosen one |
+| `Ctrl/Cmd+.` | Lists quick fixes offered for the diagnostic under the cursor |
+| `Ctrl+Space` (on macOS, `Alt+Esc` too) | Opens suggestions; on an empty line, lists insertable blocks |
+| `↑`, `↓`, `PageUp`, `PageDown`, `Tab` or `Enter`, `Esc` with suggestions open | Navigates, accepts, and closes the suggestions list |
+| `(`, `[`, `{`, `<` | Auto-closes pairs; typing the closing character types over the existing one |
+| `*`, `_`, `~`, `"`, `'`, `$`, backtick, or a pair opener with text selected | Wraps the selection: pressing `*` twice makes bold |
+| `Alt+click` | Adds a cursor |
+| `Ctrl/Cmd+Alt+↑`, `Ctrl/Cmd+Alt+↓` | Adds a cursor above or below |
+| `Ctrl/Cmd+D` | Selects the next occurrence of the current selection |
+| `Shift+Alt` + drag | Column (box) selection with one cursor per line |
+| Down or Up Arrow next to a table | Enters the table |
+| `Tab`, `Shift+Tab`, `Enter`, arrow keys, `Esc` in a cell | Navigates cells; `Esc` cancels editing |
+| `Alt+↑`, `Alt+↓` in a cell (on macOS, `⌥↑` and `⌥↓`) | Moves the table row up or down, like moving lines in the text editor |
+| `Shift+F10` or menu key in a cell | Opens the table menu with focus on the first item |
+| Arrow keys, `Enter` or `Space`, `Esc` in the menu | Navigates items, executes an action, and closes the menu returning focus to the cell |
+| `Backspace` right after a table | Selects the table; pressing again deletes it |
+| `Ctrl+Shift+[` (on macOS, `⌥⌘[`) | Closes the `<details>` section at the cursor; otherwise folds the heading section at the cursor, and pressing again folds its parent section |
+| `Ctrl+Shift+]` (on macOS, `⌥⌘]`) | Opens the closed `<details>` section whose summary holds the cursor, or unfolds the folded heading at the cursor |
+| `Ctrl/Cmd+K Ctrl/Cmd+0` | Folds all headings |
+| `Ctrl/Cmd+K Ctrl/Cmd+J` | Unfolds all headings |
+| `Backspace` right after a folded heading section, `Delete` at the end of its heading | Unfolds the section instead of deleting hidden content |
+| `Enter` at the end of a folded heading | Unfolds the section and inserts a newline |
+| `Backspace` right after a closed `<details>` section | Opens the section with the cursor at its end instead of deleting hidden content |
+| `Delete` right before a `<details>` section | Moves the cursor into its start, revealing the summary tags |
+| `Backspace` right after a rendered HTML block, `Delete` right before it | Opens the block's HTML source with the cursor at that edge |
+| Up Arrow right below front matter | Enters the last front matter field |
+| `Tab`, `Shift+Tab`, `Enter`, arrow keys, `Esc` in a front matter field | Navigates fields; `Esc` cancels editing |
+| `Space` on a front matter checkbox | Toggles the checkbox |
+| `Shift+F10` or menu key in a front matter field | Opens the front matter menu |
+| `Backspace` right below front matter | Selects the front matter; pressing again deletes it |
 
-Os demais comandos (tachado, código, link, link para documento, título, listas, citação, bloco de
-código, inserir tabela, inserir diagrama, inserir fórmula, inserir front matter, inserir ou atualizar sumário, copiar
-como texto formatado, exportar para HTML, exportar para PDF, mostrar a estrutura do documento, colar como texto simples e os dois de editor padrão) estão na Paleta de Comandos, em **AyvuMD**, e no menu `…` da barra do editor.
-**Ampliar Diagrama** e **Salvar Diagrama como Imagem…** estão na Paleta e no menu do botão direito sobre um diagrama.
-Os de formatar e de inserir estão também no [menu do botão direito](#menu-do-botão-direito).
+All other commands (strikethrough, inline code, link, link to document, heading level, lists, block
+quote, code block, insert table, insert diagram, insert formula, insert front matter, insert or
+update table of contents, copy as formatted text, export to HTML, export to PDF, show document
+structure, paste as plain text, and the two default-editor commands) are available in the Command
+Palette under **AyvuMD** and in the editor toolbar `…` menu. **Enlarge Diagram** and **Save
+Diagram as Picture…** are in the Command Palette and the diagram right-click menu. Format and insert
+commands are also in the [right-click menu](#right-click-menu).
 
-Os pares e os cursores seguem as configurações do editor do VS Code. Com
-`editor.multiCursorModifier` em `ctrlCmd`, as teclas trocam de papel: `Ctrl/Cmd+clique` acrescenta um
-cursor e `Alt+clique` abre o link.
+Auto-closing pairs and multi-cursor modifiers follow your VS Code editor settings. When
+`editor.multiCursorModifier` is set to `ctrlCmd`, the modifiers swap: `Ctrl/Cmd+click` adds a
+cursor and `Alt+click` opens links.
 
-### Configurações
+### Settings
 
-| Configuração | Padrão | O que faz |
+| Setting | Default | Description |
 |---|---|---|
-| `markdownVisual.defaultMode` | `edit` | Abre os documentos para edição (`edit`) ou para leitura (`read`). |
-| `markdownVisual.contentWidth` | `900` | Largura máxima da coluna de texto, em pixels; `0` usa toda a largura. |
-| `markdownVisual.allowRemoteImages` | `false` | Carrega imagens da internet (somente `https`). |
-| `markdownVisual.pasteAsMarkdown` | `true` | Cola texto formatado como Markdown; desligada, cola só o texto. |
-| `markdownVisual.slashCommands` | `true` | `/` no começo de uma linha, ou logo depois da marca de uma citação ou do marcador de um item de lista, lista o que pode ser inserido ali; desligada, a lista só aparece com `Ctrl+Espaço` numa linha vazia. |
-| `markdownVisual.updateTableOfContents` | `true` | Escreve de novo os sumários do documento quando os títulos mudam, um instante depois da última tecla; desligada, só o comando **Inserir ou Atualizar Sumário** os atualiza. |
-| `markdownVisual.pdfPaperSize` | `A4` | O papel de **Exportar para PDF…**: `A4` ou `Letter` (Carta). |
-| `markdownVisual.pdfBrowserPath` | vazio | O caminho completo do navegador que gera o PDF. Vazia, é usado o primeiro encontrado entre Chrome, Edge, Chromium e Brave. Só vale nas configurações de usuário: um workspace não pode defini-la. |
+| `ayvumd.defaultMode` | `edit` | Opens documents ready for editing (`edit`) or in reading mode (`read`). |
+| `ayvumd.contentWidth` | `900` | Maximum width of the text column in pixels; `0` uses the full editor width. |
+| `ayvumd.allowRemoteImages` | `false` | Loads images from the internet (`https` only). |
+| `ayvumd.pasteAsMarkdown` | `true` | Pastes formatted text as Markdown; when off, pastes plain text only. |
+| `ayvumd.slashCommands` | `true` | Typing `/` at the start of a line, or right after a quote or list item marker, lists insertable blocks; when off, the list only opens with `Ctrl+Space` on an empty line. |
+| `ayvumd.updateTableOfContents` | `true` | Updates document tables of contents automatically shortly after headings change; when off, only **Insert or Update Table of Contents** updates them. |
+| `ayvumd.pdfPaperSize` | `A4` | Paper size used by **Export to PDF…**: `A4` or `Letter`. |
+| `ayvumd.pdfBrowserPath` | empty | Full path to the browser used to generate PDFs. When empty, uses the first found among Chrome, Edge, Chromium, and Brave. Read from user settings only: workspaces cannot override it. |
 
-A extensão também segue estas configurações do próprio VS Code, em vez de repeti-las:
+The extension also honors these built-in VS Code settings instead of duplicating them:
 
-| Configuração do VS Code | O que decide aqui |
+| VS Code setting | What it controls here |
 |---|---|
-| `markdown.preview.fontFamily`, `fontSize`, `lineHeight` | A fonte, o tamanho e a altura de linha do texto |
-| `markdown.copyFiles.destination`, `markdown.copyFiles.overwriteBehavior` | Onde um arquivo colado é salvo e o que acontece se o nome já existe |
-| `markdown.editor.filePaste.enabled`, `markdown.editor.filePaste.copyIntoWorkspace` | Se arquivos colados são aceitos e copiados para o projeto |
-| `markdown.editor.pasteUrlAsFormattedLink.enabled` | Quando um endereço colado vira link |
-| `markdown.suggest.paths.enabled` | Se arquivos e seções são sugeridos no endereço de um link |
-| `markdown.math.enabled`, `markdown.math.macros` | Se as fórmulas são desenhadas, e as macros que todas elas conhecem |
-| `markdown.preview.scrollPreviewWithEditor`, `markdown.preview.scrollEditorWithPreview` | Se o editor visual acompanha a rolagem do editor de texto ao lado, e se o editor de texto acompanha a do visual |
-| `editor.suggestOnTriggerCharacters`, `editor.acceptSuggestionOnEnter` | Se a lista de sugestões aparece sozinha e se `Enter` escolhe uma entrada |
-| `editor.autoClosingBrackets`, `editor.autoSurround` | Se os pares se fecham sozinhos e se envolvem a seleção |
-| `editor.multiCursorModifier` | A tecla que acrescenta um cursor e a que abre um link |
+| `markdown.preview.fontFamily`, `fontSize`, `lineHeight` | Font family, size, and line height of the text |
+| `markdown.copyFiles.destination`, `markdown.copyFiles.overwriteBehavior` | Where pasted files are saved and how filename collisions are handled |
+| `markdown.editor.filePaste.enabled`, `markdown.editor.filePaste.copyIntoWorkspace` | Whether pasted files are accepted and copied into the workspace |
+| `markdown.editor.pasteUrlAsFormattedLink.enabled` | When a pasted URL becomes a formatted link |
+| `markdown.suggest.paths.enabled` | Whether files and headings are suggested inside link destinations |
+| `markdown.math.enabled`, `markdown.math.macros` | Whether formulas are rendered, and global macros available to all formulas |
+| `markdown.preview.scrollPreviewWithEditor`, `markdown.preview.scrollEditorWithPreview` | Whether the visual editor follows text editor scrolling, and vice versa |
+| `editor.suggestOnTriggerCharacters`, `editor.acceptSuggestionOnEnter` | Whether suggestions appear automatically and whether `Enter` accepts a suggestion |
+| `editor.autoClosingBrackets`, `editor.autoSurround` | Whether pairs auto-close and wrap selections |
+| `editor.multiCursorModifier` | Which modifier key adds cursors vs. opens links |
 
-## Idiomas
+## Languages
 
-A extensão fala o idioma em que o VS Code é exibido (**Configure Display Language**):
+The extension uses VS Code's display language (**Configure Display Language**):
 
-| VS Code exibido em | Textos da extensão |
+| VS Code display language | Extension UI language |
 |---|---|
-| Inglês, de qualquer região | Inglês americano |
-| Português do Brasil (`pt-br`) | Português do Brasil |
-| Espanhol (`es`) | Espanhol da Argentina, do Chile, da Colômbia, da Espanha, do México, do Peru ou do Uruguai; espanhol da América Latina para os demais países |
-| Francês (`fr`) | Francês |
-| Alemão (`de`) | Alemão |
-| Italiano (`it`) | Italiano |
-| Outro idioma, ou idioma que não pôde ser identificado | Inglês |
+| English (any region) | US English |
+| Brazilian Portuguese (`pt-br`) | Brazilian Portuguese |
+| Spanish (`es`) | Argentina, Chile, Colombia, Spain, Mexico, Peru, or Uruguay Spanish; Latin American Spanish for other countries |
+| French (`fr`) | French |
+| German (`de`) | German |
+| Italian (`it`) | Italian |
+| Any other or unrecognized language | English |
 
-Uma variante regional sem tradução própria usa a do idioma (`fr-ca` usa o francês), como o VS Code
-faz. Português de Portugal não tem tradução: fica em inglês.
+Regional variants without a dedicated translation fall back to their base language (`fr-ca` uses
+French), just as VS Code does. European Portuguese has no separate translation and falls back to
+English.
 
-### Espanhol por país
+### Spanish by country
 
-O VS Code tem um espanhol só, então o país vem do que ele informa sobre a máquina, nesta ordem:
+VS Code ships a single Spanish locale, so the country is detected from system information in this
+order:
 
-1. o idioma pedido ao VS Code, quando traz o país (`"locale": "es-co"`, veja abaixo);
-2. o formato regional do sistema e, depois, o idioma do sistema, quando são um espanhol com país;
-3. o país de um sistema em outro idioma (um sistema em inglês com região Argentina: `en-AR`).
+1. the locale configured for VS Code when it includes a country (`"locale": "es-co"`, see below);
+2. the system regional format and then the system language, if they specify Spanish with a country;
+3. the country code of a system set to another language (such as an English system with region
+   Argentina: `en-AR`).
 
-Sem nenhuma dessas pistas, ou num país fora da lista, vale o espanhol da América Latina.
+If none of these hints are present, or for countries outside the seven listed, Latin American Spanish
+is used.
 
-O que muda de um país para outro é pouco e está em arquivos pequenos, só com as diferenças: a forma
-de tratamento (*seleccioná* na Argentina e no Uruguai; *selecciona* no Chile, na Colômbia, na Espanha,
-no México e no Peru; *seleccione* no restante), palavras como *gráfico de torta*, *gráfica de pastel*,
-*vídeo* e *pulsar*, e o tempo verbal usado na Espanha (*no se ha podido*).
+Country-specific differences are small and stored in tiny delta files: second-person verb forms
+(*seleccioná* in Argentina and Uruguay; *selecciona* in Chile, Colombia, Spain, Mexico, and Peru;
+*seleccione* elsewhere), regional vocabulary like *gráfico de torta*, *gráfica de pastel*, *vídeo*,
+and *pulsar*, and Spain's verb tense (*no se ha podido*).
 
-**Para escolher o país à mão**, rode **Preferences: Configure Runtime Arguments**, defina
-`"locale": "es-co"` (ou `es-ar`, `es-cl`, `es-es`, `es-mx`, `es-pe`, `es-uy`) e reinicie o VS Code.
-Ele continua em espanhol e a extensão passa a usar o país indicado. O painel
-**Saída → AyvuMD** registra o idioma escolhido e as pistas que levaram a ele.
+**To choose a country manually**, run **Preferences: Configure Runtime Arguments**, set
+`"locale": "es-co"` (or `es-ar`, `es-cl`, `es-es`, `es-mx`, `es-pe`, `es-uy`), and restart VS Code.
+VS Code remains in Spanish while the extension switches to the chosen country variant. **Output →
+AyvuMD** logs the selected locale and the signals used to pick it.
 
-### O que não muda com o país
+### What stays the same across countries
 
-- Os títulos dos comandos e as descrições das configurações são traduzidos pelo próprio VS Code, que
-  só conhece um espanhol. Eles foram escritos de forma que sirva a todos os países.
-- Numa janela remota (SSH, WSL, contêiner), a extensão roda na outra máquina e não recebe o país do
-  seu computador: usa o que a máquina remota informar e, sem isso, o espanhol da América Latina.
-- Os detalhes de um erro de diagrama vêm do Mermaid ou do PlantUML, e os de um erro de fórmula, do
-  KaTeX, em inglês.
+- Command titles and setting descriptions are translated by VS Code itself, which only has one
+  Spanish locale. They are phrased to work across all countries.
+- In a remote window (SSH, WSL, container), the extension runs on the remote host and cannot see
+  your local machine's country: it uses whatever the remote host reports, falling back to Latin
+  American Spanish.
+- Diagram error details come from Mermaid or PlantUML, and formula error details come from KaTeX,
+  in English.
 
-## Privacidade e segurança
+## Privacy and security
 
-- A extensão não faz nenhuma conexão de rede e não coleta dados de uso. Problemas são escritos só no
-  painel **Saída → AyvuMD**, na sua máquina.
-- A extensão só inicia outro programa num caso: o navegador que gera o PDF, quando você executa
-  **Exportar para PDF…** (os detalhes estão mais abaixo). Fora disso, nenhum programa é iniciado.
-- Imagens da internet não são carregadas, a menos que você ligue `markdownVisual.allowRemoteImages`.
-  Em áreas de trabalho não confiáveis elas nunca são carregadas. Vídeos da internet nunca são
-  carregados.
-- O conteúdo do documento nunca é entregue a um interpretador de HTML nem executado. O HTML que o
-  editor desenha (veja [HTML](#html) e [Vídeos](#vídeos)) é lido pelo próprio editor, como texto, e a
-  página recebe elementos criados um a um, com nomes de uma lista fixa e só com os atributos dessa
-  lista. `style`, `class`, `id` e os atributos de evento ficam de fora, e um elemento que não está
-  na lista (`<script>`, `<iframe>`, `<style>`, `<span>`…) aparece como texto. O endereço de um `<a>`
-  segue a regra dos outros links e o de um `<img>` a das outras imagens. Um bloco de HTML com mais de
-  20 mil caracteres, mais de 2 mil marcas ou mais de 32 níveis não é desenhado. Numa célula de tabela
-  e no meio do texto, o que passa de 32 níveis, um dentro do outro, fica como está escrito. De uma
-  célula de tabela em HTML só são lidos o alinhamento e dois números, o de colunas e o de linhas que
-  ela ocupa, cada um até mil.
-- O que está escrito num documento não impede o editor de abri-lo, nem o deixa parado. Texto
-  aninhado em milhares de níveis (citações dentro de citações, listas dentro de listas, ênfase
-  dentro de ênfase, parênteses dentro de parênteses num bloco de código, colchetes no YAML do front
-  matter, marcas de HTML nunca fechadas) pode esgotar a pilha do programa que lê o documento, mais
-  cedo ou mais tarde conforme o computador, e custar um tempo que cresce muito mais depressa que o
-  texto. Três limites cuidam disso. Blocos dentro de blocos param em 100 (`nesting.ts`), como na
-  prévia de Markdown do VS Code. O que é desenhado um dentro do outro no texto para em 32 níveis.
-  E os analisadores passam por uma proteção (`parseGuard.ts`): o trecho em que um deles falha, ou
-  que ele devolve fundo demais, é lido como texto simples, e o resto continua como sempre (veja as
-  [limitações](#limitações-conhecidas)).
-- A página do editor só roda scripts da pasta da própria extensão: a política de segurança de
-  conteúdo não permite `eval` nem scripts de outra origem, e o único script embutido é o carregador
-  da extensão, admitido por um valor aleatório que muda a cada página.
-- Os diagramas Mermaid são desenhados no modo `strict`: sem scripts e sem ações de clique. Os do
-  PlantUML são mostrados como imagem, e o motor não lê arquivos nem endereços: `!include` de um
-  arquivo, de uma URL ou de uma biblioteca que não veio no pacote falha na hora.
-- As fórmulas são desenhadas pelo KaTeX sem os comandos que alcançam fora da fórmula: links,
-  imagens, classes e estilos de HTML (`\href`, `\url`, `\includegraphics`, `\htmlClass` e os outros
-  da família) não são atendidos, e no lugar aparece só o nome do comando, na cor de erro. O tamanho
-  que uma fórmula pode pedir é limitado, e uma fórmula
-  com mais de 10 mil caracteres não é desenhada. As fontes do KaTeX vão escritas dentro da folha de
-  estilo dele, e a página só aceita fontes vindas assim (`font-src data:`): nenhuma é lida de um
-  arquivo nem buscada na rede.
-- Ao soltar algo no editor, a extensão usa só o que veio no arrasto. Não busca o título de uma página
-  na internet e não grava nem copia arquivos.
-- Além do próprio documento, a extensão só grava um arquivo em quatro situações: ao colar uma imagem,
-  um vídeo ou um som, e ao exportar para HTML, exportar para PDF ou salvar um diagrama como imagem,
-  no lugar que você escolhe na caixa de salvar. Para gerar um PDF ela usa também uma pasta
-  temporária, que apaga em seguida. Ao colar, ela grava só mídia, com extensão de mídia, no lugar que as configurações do
-  VS Code indicam (por padrão, ao lado do documento), e não substitui um arquivo existente a menos que
-  `markdown.copyFiles.overwriteBehavior` peça. O nome que vem da área de transferência nunca escolhe a
-  pasta. Em área de trabalho não confiável, o arquivo só é gravado dentro dela e nunca através de um
-  link simbólico; se a pasta configurada não serve, ele vai para o lado do documento. O caminho de
-  cada arquivo gravado fica registrado no painel **Saída**.
-- Texto formatado colado é lido como dado e convertido em Markdown. Scripts, estilos e imagens que
-  vierem nele não rodam e não são buscados, e dos links só ficam os `http`, `https` e `mailto`.
-- Para sugerir arquivos no endereço de um link, a extensão lê uma pasta por vez, e só as pastas do
-  projeto e a pasta do documento: um caminho que sai delas (`../` além da pasta do projeto, um
-  caminho de outro disco, um endereço com esquema) não mostra nada. Do que lê, o editor recebe só os
-  nomes dos arquivos e das pastas e, de outro documento Markdown, os títulos. A lista de `/` só pede
-  à extensão três comandos, os de inserir tabela, diagrama e link para documento.
-- Os avisos sublinhados vêm de outras extensões instaladas no seu VS Code. A extensão só os mostra e,
-  quando você escolhe uma correção, aplica o que a outra extensão ofereceu.
-- A extensão só escreve uma configuração do VS Code, a `workbench.editorAssociations` do usuário, e só
-  quando você executa um dos dois comandos de editor padrão. Ela muda as associações dos nomes de
-  arquivo Markdown e nenhuma outra. A configuração de uma área de trabalho nunca é escrita.
-- A extensão só escreve na área de transferência quando você pede: **Copiar Endereço do Link**, no
-  menu do botão direito, escreve só esse endereço, e **Copiar como Texto Formatado** escreve o
-  trecho copiado, como texto formatado e como o Markdown que ele é. Para o VS Code montar o menu do
-  botão direito, a página diz a ele o modo do editor, se o clique foi no texto ou num bloco
-  desenhado e, sobre um link, o endereço dele. Isso fica na sua máquina.
-- O texto formatado que **Copiar como Texto Formatado** escreve é montado pela extensão, só com
-  elementos de uma lista fixa. O texto do documento entra sempre como texto, nunca como HTML dele
-  próprio; de endereços, só os `http`, `https` e `mailto`. Nenhuma imagem é lida nem embutida, e
-  nada é buscado na rede.
-- A contagem de palavras e a rolagem acompanhada são feitas na sua máquina, com o documento que já
-  está aberto: nada é lido além dele.
-- Um diagrama salvo como imagem é desenhado na sua máquina e gravado só onde você escolher. O SVG
-  passa pela mesma limpeza do desenho mostrado no editor (sem scripts, sem ações de clique, sem
-  endereços que executam algo), porque um arquivo SVG aberto sozinho num navegador não é uma imagem
-  dentro de uma página. Antes de gravar, a extensão confere que o que recebeu da página é o texto de
-  um SVG ou os bytes de um PNG, dentro de um limite de tamanho.
-- **Exportar para HTML** monta a página na sua máquina e a grava só onde você escolher. Para pôr as
-  imagens dentro dela, a extensão lê as imagens que o documento usa, e só elas: arquivos de imagem
-  (pela extensão do nome), das pastas do projeto e da pasta do documento, até 8 MB cada um e 48 MB ao
-  todo, e só enquanto uma exportação pedida por você está em andamento. Nada é buscado na rede: uma
-  imagem da web vai para a página só com o endereço, e é o navegador de quem abrir a página que a
-  busca. A página é escrita pela extensão, com elementos de uma lista fixa e o texto do documento
-  sempre como texto; não tem script, e leva uma política de segurança de conteúdo que não admite
-  nenhum, nem formulários, quadros ou conexões; de fontes, só as escritas na própria página. Os
-  diagramas vão como imagens, em que nada roda, e as fórmulas como o desenho que o KaTeX faz delas,
-  conferido antes de entrar na página: só os elementos de um desenho de fórmula, sem nada que rode
-  ou leve a um endereço. As cores do código são trechos marcados com nomes de uma lista fixa de nove
-  categorias; o código em si entra sempre como texto.
-- **Exportar para PDF** é o único ponto em que a extensão inicia outro programa, e só quando você
-  executa o comando:
-  - O programa é um navegador que já está no computador. Ele é procurado numa lista fixa de lugares
-    (Chrome, Edge, Chromium e Brave, onde cada sistema os instala) ou é o que você indicar em
-    `markdownVisual.pdfBrowserPath`. Essa configuração tem escopo de máquina e a extensão só lê o
-    valor das suas configurações de usuário: um repositório aberto no VS Code não consegue escolher
-    o programa. Nada é baixado nem instalado.
-  - O navegador é iniciado pelo caminho do arquivo, sem passar por um interpretador de comandos, e
-    recebe só as opções que a extensão escreve e três caminhos dentro de uma pasta temporária criada
-    na hora, que só o seu usuário lê: a página, um perfil vazio e o PDF a gerar. A proteção interna
-    do navegador (o *sandbox*) não é desligada, nenhuma porta é aberta para controlá-lo, e ele não
-    recebe o seu perfil, os seus cookies, as suas senhas nem as suas extensões.
-  - A página que ele recebe é a mesma da exportação para HTML, escrita pela extensão, sem script, e
-    com uma política de segurança de conteúdo mais fechada: só admite as imagens que estão dentro
-    dela. Ela não aponta para nenhum arquivo do computador.
-  - O navegador roda sem acesso à rede: as atualizações, os relatórios e a sincronização dele são
-    desligados, e nenhum nome de servidor é resolvido. A exceção é quando
-    `markdownVisual.allowRemoteImages` está ligada num workspace confiável: aí ele pode buscar as
-    imagens da web do documento, só por `https`, como o editor já faz.
-  - A pasta temporária é apagada no fim, com sucesso, erro, cancelamento ou tempo esgotado (90
-    segundos). O PDF é copiado dela para o lugar que você escolheu na caixa de salvar, e só para lá.
-  - O PDF não registra de onde veio: não tem cabeçalho nem rodapé com o caminho do arquivo. Como
-    todo PDF gerado por esses navegadores, ele registra nos metadados o nome e a versão do navegador
-    que o gerou.
-- A visão **Estrutura do Documento** mostra só os títulos do documento que já está aberto no editor
-  visual da frente. Nada é lido além dele.
-- Links só abrem endereços `http`, `https` e `mailto`, ou arquivos locais no próprio VS Code.
-- Para escolher o idioma, a extensão lê o idioma do VS Code e a região do sistema. Isso fica na sua
-  máquina.
+- The extension makes no network connections and collects no telemetry. Errors and diagnostics are
+  written only to the local **Output → AyvuMD** panel.
+- The extension launches an external program in only one case: the browser that generates the PDF
+  when you run **Export to PDF…** (details below). Otherwise, no external processes are ever started.
+- Remote images are not loaded unless you enable `ayvumd.allowRemoteImages`. In untrusted
+  workspaces, they are never loaded. Remote videos are never loaded.
+- Document content is never passed to an HTML parser/DOM innerHTML sink or executed. Supported HTML
+  (see [HTML](#html) and [Videos](#videos)) is parsed by the editor itself as text, and elements
+  are created one by one from an allowlist with only allowlisted attributes. `style`, `class`, `id`,
+  and event attributes are dropped, and disallowed elements (`<script>`, `<iframe>`, `<style>`,
+  `<span>`…) render as plain text. Link `href` values follow the link allowlist and `<img>` `src`
+  values follow image loading rules. An HTML block exceeding 20,000 characters, 2,000 tags, or 32
+  nesting levels is not rendered. Inline and inside table cells, nesting deeper than 32 levels stays
+  as raw text. From an HTML table cell, only alignment and `colspan`/`rowspan` (capped at 1,000
+  each) are read.
+- Crafted or deeply nested text cannot crash or freeze the editor. Text nested thousands of levels
+  deep (block quotes inside block quotes, lists inside lists, emphasis inside emphasis, parentheses
+  inside parentheses in a code block, brackets in front matter YAML, or unclosed HTML tags) could
+  otherwise exhaust the parser's call stack or cause quadratic parse times. Three guards prevent
+  this. Block nesting stops at 100 (`nesting.ts`), matching VS Code's Markdown preview. Inline
+  rendered elements stop nesting at 32 levels. And parsers run behind a guard (`parseGuard.ts`): any
+  section where a parser fails or returns an overly deep tree falls back to plain text while the
+  rest of the document renders normally (see [Known limitations](#known-limitations)).
+- The editor webview only runs scripts from the extension's own directory: its Content Security
+  Policy forbids `eval` and external scripts, and the single inline loader script is authorized by a
+  per-webview random nonce.
+- Mermaid diagrams render in `strict` mode: no scripts and no click actions. PlantUML diagrams render
+  as static images, and the engine cannot read files or URLs: `!include` pointing to a file, URL,
+  or unbundled library fails immediately.
+- Formulas render via KaTeX with commands that reach outside the formula disabled: HTML links,
+  images, classes, and styles (`\href`, `\url`, `\includegraphics`, `\htmlClass`, and similar) are
+  ignored and appear only as their command name in the error color. Maximum math sizes are capped,
+  and formulas over 10,000 characters are not rendered. KaTeX fonts are embedded directly in its
+  stylesheet and the webview only allows `font-src data:` fonts—nothing is read from disk or
+  fetched over the network.
+- On drag and drop, the extension uses only the data included in the drop payload. It never fetches
+  page titles over the internet and never writes or copies files.
+- Beyond the active document itself, the extension only writes files in four cases: when pasting an
+  image, video, or audio file, and when exporting to HTML, exporting to PDF, or saving a diagram as
+  an image at the destination you choose in the save dialog. PDF export also uses a temporary folder
+  that is deleted immediately afterward. When pasting media, only media files with media extensions
+  are written to the location configured in VS Code's settings (next to the document by default),
+  and existing files are never overwritten unless `markdown.copyFiles.overwriteBehavior` says so.
+  Clipboard filenames never dictate the target folder. In an untrusted workspace, files are written
+  strictly inside the workspace and never through symlinks; if the configured folder is unsuitable,
+  files are saved next to the document. Every written path is logged in the **Output** panel.
+- Pasted formatted text is parsed as untrusted data and converted to Markdown. Any scripts, styles,
+  or embedded images in it are ignored and never executed or fetched, and only `http`, `https`, and
+  `mailto` links are kept.
+- For link path completions, the extension reads one folder at a time, restricted to workspace
+  folders and the document's folder: paths escaping them (`../` above the workspace root, another
+  drive, or a URI scheme) return nothing. The editor receives only file/folder names and, for
+  Markdown files, their headings. The `/` menu only invokes three extension commands: insert table,
+  insert diagram, and insert document link.
+- Underlined diagnostics come from other extensions installed in your VS Code. AyvuMD only displays
+  them and applies the edits provided by the source extension when you pick a quick fix.
+- The extension only modifies one VS Code setting—user `workbench.editorAssociations`—and only
+  when you explicitly run either default-editor command. It changes only Markdown filename patterns
+  and leaves everything else untouched. Workspace settings are never modified.
+- The extension writes to the clipboard only on explicit action: **Copy Link Address** in the
+  right-click menu writes only that address, and **Copy as Formatted Text** writes the copied
+  content as rich HTML and plain Markdown. To build the right-click menu, the webview tells VS Code
+  the editor mode, whether the click hit text or a rendered block, and the link URL if over a link.
+  This never leaves your machine.
+- Formatted HTML generated by **Copy as Formatted Text** is built by the extension from a fixed
+  element allowlist. Document text is always escaped as text, never passed as raw HTML; only `http`,
+  `https`, and `mailto` URLs are kept. No images are read or embedded, and nothing is fetched over
+  the network.
+- Word count and synced scrolling run locally on the already-open document: nothing outside it is
+  read.
+- Saved diagram images are rendered locally and written only where you choose. Saved SVGs go through
+  the same sanitizer as in-editor diagrams (no scripts, no click handlers, no executable URIs), since
+  a standalone SVG opened in a browser runs outside a webview sandbox. Before writing, the extension
+  verifies that the payload is valid SVG text or PNG bytes within size limits.
+- **Export to HTML** builds the page locally and writes it only where you choose. To embed images,
+  the extension reads only the image files referenced by the document (verified by image extension)
+  within workspace folders or the document's folder, up to 8 MB each and 48 MB total, and only while
+  an export you triggered is running. Nothing is fetched over the network: web images stay as URLs
+  and are only fetched by whoever opens the exported page in a browser. The HTML is constructed from
+  a fixed element allowlist with all document text escaped; it has no scripts and sets a Content
+  Security Policy forbidding scripts, forms, frames, network connections, and external fonts (only
+  inline fonts are allowed). Diagrams are embedded as static SVGs, and formulas are validated KaTeX
+  output allowing only math rendering elements with no executable attributes or links. Code
+  highlighting uses spans from a fixed list of nine token classes; code text is always escaped.
+- **Export to PDF** is the only place the extension launches another program, and only when you run
+  the command:
+  - The program is an existing browser on your machine, searched in standard install locations
+    (Chrome, Edge, Chromium, Brave) or specified in `ayvumd.pdfBrowserPath`. That setting is
+    machine-scoped and read solely from your user settings: an open repository cannot choose the
+    executable. Nothing is downloaded or installed.
+  - The browser is launched directly by executable path without a shell, receiving only fixed flags
+    and three paths inside a freshly created temp directory readable only by your user: the HTML
+    file, an empty profile directory, and the output PDF path. The browser's sandbox is kept enabled,
+    no remote debugging port is opened, and your personal profile, cookies, passwords, and
+    extensions are never accessed.
+  - The HTML page fed to it is the same script-free export output, with an even stricter Content
+    Security Policy allowing only embedded images and referencing no local filesystem paths.
+  - The browser runs offline with updates, reporting, sync, and DNS disabled—except when
+    `ayvumd.allowRemoteImages` is enabled in a trusted workspace, allowing it to fetch `https`
+    images referenced by the document, matching the editor.
+  - The temp folder is deleted upon completion, error, cancellation, or the 90-second timeout. The
+    PDF is copied from it solely to the path you picked in the save dialog.
+  - The PDF does not embed its source path in headers or footers. Like any PDF produced by Chromium
+    browsers, its metadata records the browser name and version.
+- The **Document Structure** view reads only headings from the currently active visual editor.
+  Nothing else is read.
+- Links only open `http`, `https`, and `mailto` URLs, or local files inside VS Code.
+- For locale selection, the extension reads VS Code's display language and OS locale locally on your
+  machine.
 
-## Limitações conhecidas
+## Known limitations
 
-- Dentro de listas e citações: um bloco escrito na própria linha do marcador da lista
-  (`- | a | b |`) aparece como texto. Também aparece como texto um bloco recuado com tabulação, e um
-  bloco de HTML cujas linhas não começam todas do mesmo jeito. Numa citação, depois de um bloco de
-  HTML o Markdown não é lido até o fim da citação: o que está dentro de uma seção que abre e fecha
-  aparece ali sem formatação (num item de lista, é lido normalmente).
-- Tabelas e listas em HTML: uma linha em branco dentro delas encerra o bloco, e o que fica de cada
-  lado aparece como texto; é o caso de uma tabela com Markdown dentro das células, separado por
-  linhas em branco. Elas não são editadas célula a célula nem pelos comandos de tabela. Larguras,
-  bordas, cores, `valign`, o que `<col>` pede e o `type` e o `value` das listas são ignorados. Uma
-  célula escrita direto na tabela, sem `<tr>`, e uma lista escrita direto dentro de outra, sem
-  `<li>`, deixam o bloco como texto. Uma tabela muito grande passa dos limites de um bloco de HTML
-  (20 mil caracteres ou 2 mil marcas) e não é desenhada.
-- HTML: fora da [lista](#html) nada é desenhado, o que inclui `<span>`, `<center>`, `<font>`,
-  `<hr>`, `<blockquote>`, `<dl>`, `<picture>` e os comentários (`<!-- -->`), que aparecem como estão
-  escritos. O Markdown escrito dentro de um bloco de HTML não é lido, como no GitHub. Num
-  `<div align="center">` em volta de parágrafos de Markdown, com linhas em branco no meio, as duas
-  marcas ficam como texto e o que está entre elas aparece sem a centralização. Um título escrito em HTML
-  (`<h2>`) é desenhado, mas não entra em **Ir para Título…** nem serve de destino a um link. `align`
-  numa imagem é ignorado. Uma marca com `<` dentro do valor de um atributo não é lida. Das
-  referências de caractere com nome, só as mais usadas são trocadas pelo caractere.
-- Seções que abrem e fecham: texto depois de `</summary>` na mesma linha, ou `</details>` com mais
-  alguma coisa na linha, e não há seção. Aberta ou fechada é um estado da janela do editor, não do
-  arquivo. As setas para cima e para baixo passam direto pelo resumo de uma seção (as setas para os
-  lados entram nele). O triângulo não recebe o foco do teclado: pelo teclado, use as teclas de
-  recolher e expandir. Num teclado em que os colchetes não ficam onde o teclado americano os tem,
-  essas teclas foram conferidas só por simulação (veja [Testes](#testes)).
-- Recolher seções: só títulos recolhem (listas, citações e blocos de código, não), e um título
-  escrito em HTML (`<h2>`) não recolhe. Os triângulos só aparecem com o mouse sobre o editor e não
-  recebem o foco do teclado: pelo teclado, use as teclas. Uma seção recolhida não cresce com o
-  documento: se o título que a encerrava é apagado, o que passou a fazer parte dela aparece depois
-  do `…`. Ao trocar de aba e voltar são lembradas até 2 mil seções recolhidas. Num documento grande
-  que o editor ainda está lendo, o triângulo, as teclas e os comandos avisam e não recolhem nada:
-  basta repetir em seguida. Os atalhos de duas teclas (`Ctrl/Cmd+K Ctrl/Cmd+0` e
-  `Ctrl/Cmd+K Ctrl/Cmd+J`) não foram pressionados dentro do VS Code: os testes executam os comandos.
-- Menu do botão direito: **Recortar**, **Copiar** e **Colar** são do VS Code e aparecem sempre; no
-  modo leitura, **Recortar** e **Colar** não fazem nada. Com `markdown.math.enabled` desligada,
-  **Inserir Fórmula** sai dos menus e da Paleta; um atalho de teclado que você tenha dado ao comando
-  ainda o executa, e ele escreve as marcas, que então aparecem como texto. O número de
-  uma nota de rodapé não é tratado como link. Que entradas aparecem em cada lugar é decidido pelo
-  VS Code, a partir das condições do manifesto e do que a página diz do clique: as duas pontas foram
-  conferidas, mas o menu em si não é aberto pelos testes (veja [Testes](#testes)).
-- Copiar como texto formatado: fórmulas, diagramas e vídeos vão como estão escritos, não como
-  desenho; imagens do projeto não são embutidas; as cores do código e os tamanhos de imagem dados em
-  Markdown não vão. Como o resultado aparece depende do programa em que se cola. A escrita na área
-  de transferência de verdade não é feita pelos testes automáticos, e a colagem em outro programa
-  não foi conferida por eles (veja [Testes](#testes)). Um trecho copiado pelo menu `…` ou pela
-  Paleta e colado em outro editor visual, que não o que fez a cópia, é lido como texto formatado de
-  qualquer outro lugar: links por referência voltam com o endereço escrito no próprio link.
-- Diagramas ampliados e salvos: os botões sobre o desenho são para o ponteiro; pelo teclado, use os
-  comandos, com o cursor no código do diagrama. O diagrama ampliado é o do momento em que foi
-  aberto: não acompanha o que for digitado depois. A imagem salva usa as cores claras e as fontes
-  comuns, e não as do tema do editor; os rótulos dos diagramas Mermaid vão como texto do desenho e
-  podem quebrar de linha em pontos diferentes dos do editor. Um diagrama com mais de 8192 pixels de
-  lado, ou grande demais para o navegador pintar, sai num PNG menor que o dobro do desenho ou só
-  como SVG. A caixa de salvar não é aberta pelos testes automáticos (veja [Testes](#testes)).
-- Texto aninhado em milhares de níveis:
-  - Blocos dentro de blocos (citação em citação, lista em lista) são lidos até 100; a marca que
-    abriria mais um é texto. Uma lista conta dois, ela e o seu item: são 50 listas, ou 100
-    citações. É o limite da prévia de Markdown do VS Code. O que não guarda blocos (título, bloco
-    de código, tabela) é lido em qualquer profundidade.
-  - No texto, ênfase dentro de ênfase, dentro de um link, ou marcas de HTML umas dentro das outras
-    são desenhadas até 32 níveis; o que está mais fundo aparece como está escrito, com as marcas.
-    O mesmo vale para o texto de um título na lista de seções e na estrutura do documento.
-  - Um bloco de código que se aninha além de 1.500 níveis (parênteses dentro de parênteses, por
-    exemplo) aparece sem cores, no editor e na página exportada, e um front matter assim aparece
-    como está escrito. Cadeias compridas de operadores ou de chamadas, que são código de verdade,
-    ficam abaixo desse limite e mantêm as cores.
-  - Um documento cuja árvore passa de 2.000 níveis no total (um parágrafo com ênfase aninhada
-    milhares de vezes, ou o YAML do front matter), ou em que o analisador falha, é mostrado inteiro
-    como texto simples, sem os desenhos e sem aviso, e continua editável; volta a ser desenhado
-    quando deixa de ser assim. Na exportação e na cópia como texto formatado, um texto que não pôde
-    ser lido vai como está escrito, e os títulos de um arquivo assim não aparecem nas listas.
-  - O tempo de leitura de um parágrafo com milhares de marcas de ênfase que se aninham deixou de
-    crescer com o quadrado do número delas: no lugar do pareamento de marcas do analisador de
-    Markdown, a extensão põe um que dá as mesmas árvores no tempo do tamanho do texto
-    (`src/shared/markPairing.ts`). Nos testes de unidade, neste Mac, 20 mil níveis num só parágrafo
-    são lidos em cerca de 20 ms; com o pareamento do analisador, em 1,3 s. Dentro do VS Code, com um
-    parágrafo assim no documento, cada letra digitada leva perto de 16 ms; com o pareamento do
-    analisador, o editor não respondia a tempo ao mesmo teste. O que continua crescendo
-    com o quadrado é do próprio analisador, e ficou como está: milhares de links seguidos num mesmo
-    parágrafo (perto de 0,15 s com 10 mil, 0,5 s com 20 mil e 2 s com 40 mil) e milhares de marcas
-    de ênfase que nada fecha seguidas de colchetes de fechamento sem par (0,3 s com 20 mil marcas ao
-    todo, 1,1 s com 40 mil), a cada vez que o parágrafo é lido. Com um link por parágrafo, o tempo
-    é o do tamanho do texto.
-- Exportar para HTML: as cores do código são as da página, não as do tema do VS Code, e seguem as
-  categorias que o editor colore (as linhas acrescentadas e removidas de um `diff`, por exemplo, não
-  têm cor em nenhum dos dois). Um bloco em que o código se aninha além de 1.500 níveis vai sem
-  cores, como no editor. Links para outros documentos levam ao arquivo Markdown, não a uma página dele. Um caminho que começa com `/` fica como está
-  escrito: vale num site cuja raiz é a do projeto, não numa página aberta do disco. Uma imagem maior
-  que o limite, ou além dele, fica como caminho, e some se a página for levada para outro lugar sem
-  ela; o mesmo vale para os vídeos, que nunca vão dentro da página. Além de 200 imagens, 200
-  diagramas ou 2 mil fórmulas, o que passa vai como caminho ou como código. Os rótulos dos diagramas
-  Mermaid são desenhados como texto do desenho, e não como HTML, e podem quebrar de linha em pontos
-  diferentes dos do editor. Uma página com fórmulas fica cerca de 0,4 MB maior, pela folha de
-  estilos e pelas fontes que as desenham; num programa que ignora folhas de estilos (alguns de
-  e-mail), as fórmulas aparecem como símbolos em sequência. A caixa de salvar e a abertura no
-  navegador não são exercitadas pelos testes automáticos (veja [Testes](#testes)).
-- Exportar para PDF: precisa de um navegador feito a partir do Chromium (Chrome, Edge, Chromium,
-  Brave) no computador em que a extensão roda; o Safari e o Firefox não servem. Numa janela remota
-  (SSH, WSL, contêiner) esse computador é a máquina remota, que normalmente não tem um. Foi
-  conferido no macOS com o Chrome; no Windows e no Linux os caminhos e a chamada estão cobertos por
-  testes de unidade, mas o comando não foi executado neles, e um Chromium instalado como pacote
-  isolado (Snap, Flatpak) pode não conseguir ler a pasta temporária. Links para outros arquivos do
-  projeto viram texto, e uma imagem que não coube nos limites aparece pelo texto alternativo. As
-  margens e o rodapé com o número da folha são fixos; o número só aparece em navegadores recentes
-  (no Chrome, a partir da versão 131). Não há sumário de marcadores no PDF nem cabeçalho. A caixa de
-  salvar e o botão de abrir o PDF não são exercitados pelos testes automáticos.
-- Estrutura do documento: a seção selecionada é a que está no alto do editor, não a do cursor, e só
-  muda quando o editor é rolado ou levado a um título. Um título escrito em HTML (`<h2>`) não entra
-  na árvore, como não entra em **Ir para Título…**. A visão só existe enquanto há um editor visual
-  aberto, e a aparência dela (ícones, recuo) é a do VS Code.
-- Rolagem acompanhada: quando é o editor visual que conduz, o editor de texto chega à linha exata
-  corrigindo o próprio pedido, o que pode aparecer como um ou dois pequenos saltos logo depois de
-  rolar. Dentro de um parágrafo que ocupa várias linhas da tela o ponto pode ficar uma linha da
-  tela fora; dentro de uma tabela ou de um diagrama é uma proporção, não a linha exata. Ficam
-  aproximados também o fim do documento (o editor de texto não rola além dele), um editor de texto
-  com menos de umas dez linhas à vista e um com trechos recolhidos à vista, em que a correção não é
-  feita e o ponto pode cair dentro de um deles. Com os títulos fixos (`editor.stickyScroll`)
-  ligados, a linha exata é a primeira da área do editor, e o VS Code desenha os títulos por cima
-  das primeiras linhas. Logo depois de mudar o tamanho de um editor visual (ao dividir a janela,
-  por exemplo), a rolagem dele não é repassada por um instante. Foi conferida com os editores em
-  duas colunas; a roda do mouse e a barra de rolagem não são usadas pelos testes.
-- Contagem de palavras: é feita linha a linha, sem o analisador de Markdown, para custar pouco num
-  documento grande. Código no meio do texto (entre crases) e fórmulas no meio do texto contam como
-  as palavras que têm; o texto dentro de marcas de HTML conta. O tempo de leitura é uma estimativa
-  a 200 palavras por minuto, sem opção de outra velocidade.
-- Fórmulas: uma linha em branco encerra uma fórmula de linhas próprias que ainda não foi fechada, e
-  as linhas dela ficam como texto (na prévia do VS Code, um `$$` sem par leva junto o resto do
-  documento); por isso não há linha em branco dentro de uma fórmula. Uma fórmula do texto com mais
-  de 4 mil caracteres, ou qualquer uma com mais de 10 mil, aparece como texto. Uma macro definida
-  numa fórmula (`\newcommand`, `\def`) vale só nela: para todas, use `markdown.math.macros`. Na
-  linha do marcador de uma lista (`- $$`), uma fórmula de linhas próprias aparece como texto. As
-  mensagens de erro do KaTeX são em inglês. Copiar um trecho que tem uma fórmula copia o texto
-  dela, não o desenho.
-- PlantUML: o desenho usa o arranjo do próprio PlantUML, não o do Graphviz, então pode diferir do que
-  o PlantUML instalado na máquina produz. Dos acessórios da biblioteca padrão só vão os temas, os
-  emojis e os ícones OpenIconic; os demais (C4, por exemplo) não estão disponíveis. Alguns tipos de
-  diagrama não existem neste motor, e o erro aparece no lugar do desenho. O texto de um desenho do
-  PlantUML não pode ser selecionado.
-- Vídeo: o VS Code não reproduz WebM (VP8, VP9), AV1 nem MPEG-4 Part 2; H.264 em `.mp4` e `.mov`
-  funciona. O teste foi feito com vídeos sem áudio.
-- Arrastar e soltar: arquivos de fora do projeto não são aceitos. Colar aceita, e salva o arquivo.
-- Colar: desfazer não apaga o arquivo que foi salvo. Som entra como link, sem reprodutor. Na conversão
-  de texto formatado, cores, fontes e tamanhos se perdem, células mescladas de uma tabela viram
-  células vazias e imagens que estavam embutidas na página não são trazidas.
-- Avisos de outras extensões: não aparecem dentro de tabelas, diagramas e vídeos desenhados. O
-  corretor ortográfico embutido no VS Code para campos de texto não é usado no editor.
-- Front matter: comentários não aparecem na tabela; YAML que não é um campo (referências, tipos,
-  grupos escritos numa linha só, listas de grupos) é mostrado como está escrito e editado como texto;
-  `yes`, `no`, `on` e `off` não viram caixa de seleção; um valor digitado sem aspas passa a ser lido
-  pelo YAML como booleano, número ou data quando tiver essa forma.
-- Notas de rodapé: enquanto se edita, a nota aparece onde está escrita; reunidas no fim do
-  documento, como o GitHub as mostra, elas ficam no modo leitura, na página exportada, no PDF e na
-  cópia como texto formatado. Uma nota a que o texto não se refere e a segunda nota de um mesmo
-  rótulo ficam sempre onde estão escritas. Reunidas no modo leitura, as notas não são alcançadas
-  pelo cursor, e a busca do editor ainda encontra o texto delas nas linhas que não aparecem, sem
-  ter o que mostrar; uma citação dentro de uma nota aparece sem a barra, e um título, do tamanho do
-  texto. Num documento muito longo, as notas escritas além do que o editor já leu (ele lê cerca de
-  100 mil caracteres adiante do que está à vista) entram na lista do fim quando são lidas: ao rolar
-  até lá, ou ao clicar numa referência, que manda ler o documento até o fim; se essa leitura passar
-  de um segundo, o clique leva ao lugar em que a nota está escrita. Dentro de uma nota, tabelas,
-  diagramas, fórmulas em linhas próprias, vídeos e blocos de HTML
-  aparecem como estão escritos, sem desenho; na página exportada e na cópia como texto formatado
-  eles saem como no resto do documento. Um bloco de código feito só com recuo, escrito logo abaixo
-  de uma nota, passa a ser um parágrafo dela, como no GitHub: separe os dois com outro parágrafo ou
-  use um bloco entre crases. Uma nota escrita dentro de um bloco de HTML ou de uma fórmula em
-  linhas próprias é texto do bloco, mas a referência a ela ainda aparece como número. Pelo teclado,
-  **Ir para a Nota de Rodapé** vale para a referência ou a nota em que o
-  cursor do texto está: numa célula de tabela desenhada e no modo leitura, ir à nota e voltar é com
-  o mouse. `F12` é a tecla que o VS Code usa para ir à definição; para outra, use os **Atalhos de
-  Teclado** do VS Code (`markdownVisual.goToFootnote`).
-- Sumário: acompanha o que é digitado neste editor, pouco menos de um segundo depois da última
-  tecla. O que muda por desfazer e refazer, por outro editor do mesmo arquivo ou por outro programa
-  não o atualiza: fica para a próxima tecla ou para o comando. Também não acompanha no modo
-  leitura, num documento só para leitura, nem num documento que não é lido até o fim em 30 ms: ali,
-  use o comando. Desfazer logo depois de uma atualização automática desfaz primeiro a atualização,
-  e só então o que foi digitado; depois de desfazer, o sumário não é escrito de novo sozinho. Entram
-  os títulos de todos os níveis, sem opção para limitar a profundidade. Marcas escritas dentro de uma lista ou de uma
-  citação não são reconhecidas. Num documento grande que o editor ainda está lendo, o comando avisa
-  e não escreve nada: basta executá-lo de novo em seguida.
-- Sugestões ao digitar: logo depois do marcador de um item de lista, `/` não oferece tabela,
-  diagrama nem fórmula, e os comandos que inserem esses blocos os escrevem abaixo da lista, fora
-  dela: dentro do item, eles vão numa linha recuada (veja [Sugestões ao digitar](#sugestões-ao-digitar)).
-  O sumário é sempre escrito no começo da linha, fora de listas e citações. A lista de linguagens
-  só aparece com o cursor no fim da primeira palavra depois da cerca, e tem as linguagens que o
-  editor realça: um nome que ele não conhece não está nela, mas pode ser escrito. Para um arquivo
-  com espaço no nome, digite o começo do nome e escolha na lista: fora de `<` e `>` o espaço encerra
-  o endereço, e `%20` digitado não é comparado com os nomes. Ao começar uma nota de rodapé nova, o
-  cursor vai para a nota, no fim do documento; `Ctrl/Cmd+clique` no número à frente dela mostra de
-  novo o ponto do texto, e o cursor continua na nota até você clicar onde quer seguir.
-- Tabelas largas: uma palavra sem espaços (um endereço, um nome com pontos) alarga a coluna inteira,
-  e a tabela passa a rolar para o lado; datas e palavras com hífen quebram no hífen. Com uma célula
-  aberta, uma palavra digitada que não cabe na coluna aparece quebrada até a célula ser fechada, e
-  só então a coluna se alarga. Numa tabela que cabe na largura do texto, abrir uma célula com um
-  link de endereço comprido ainda redistribui as colunas enquanto ela está aberta.
-- Ordenar uma tabela: `1,234` e `1.234` sozinhos podem ser lidos de dois jeitos, e vale o costume
-  do idioma do VS Code (em português, vírgula nos decimais e ponto nos milhares). Datas só ficam em
-  ordem quando escritas com o ano na frente (`2024-03-01`). Unidades não são convertidas: `900 MB`
-  vem depois de `1,5 GB`. Mover uma coluna numa tabela escrita sem as barras das pontas reescreve
-  os espaços das duas células trocadas.
-- Campos do front matter e células de tabela: com um campo aberto, `Ctrl/Cmd+Z` fica com o campo e
-  não desfaz o documento. Se a tecla desfaz o que foi digitado no campo não foi conferido dentro do
-  VS Code; `Esc` desiste de tudo o que foi digitado nele. O histórico do documento volta a valer
-  quando o campo fecha.
-- Documentos muito grandes: a digitação fica mais lenta quanto mais texto há antes do cursor. Num
-  documento de 20 mil linhas cada letra leva de 3 a 5 ms; com 100 mil linhas (3,4 MB), 5 ms no meio
-  e 23 ms no fim do documento, mais do que um quadro da tela. Quase todo esse tempo é do analisador
-  de Markdown da biblioteca do editor, que a cada alteração passa por todos os blocos que já leu
-  (perto de 3 ms em 20 mil linhas) e, no fim de um documento de 100 mil linhas, gasta os 20 ms que
-  tem para isso. O que o editor faz por conta própria a cada alteração (a lista das tabelas, dos
-  diagramas e das seções do documento, e a contagem dos níveis da árvore, o limite de 2.000 níveis
-  acima) custa menos de 1 ms no fim de um documento de 20 mil linhas (ver
-  [Leveza](#leveza)). Logo depois de um salto para um ponto distante de um documento desse tamanho,
-  as primeiras letras levam cerca de 22 ms cada uma, até o analisador chegar àquele ponto.
-- Blocos de código: as cores chegam um instante depois do texto na primeira vez que uma página tem
-  um bloco numa linguagem conhecida, porque o arquivo das linguagens é pedido só então (ele chegou
-  entre 40 e 100 ms depois do pedido, nas medições).
-- Editor padrão: com o editor visual como padrão, o que pede o arquivo numa linha abre o documento no
-  começo. Isso foi conferido com o comando do VS Code que abre um arquivo numa linha; os cliques num
-  resultado da busca e no painel Problemas usam o mesmo caminho, mas não foram feitos à mão.
-- Troca de editor: o lugar é mantido pelos botões e comandos da extensão. **Reabrir Editor Com…** e
-  **Abrir Com…**, do VS Code, não passam por ela. Só a seleção principal é levada: os outros cursores
-  ficam para trás. Quando a linha do alto do editor de texto fica dentro de uma tabela, de um
-  diagrama ou de um vídeo, o editor visual mostra o desenho inteiro, desde o começo.
-- A busca do editor substitui a busca embutida do VS Code dentro deste editor.
-- Idiomas: os textos em espanhol, francês, alemão e italiano seguem o vocabulário do VS Code nesses
-  idiomas, mas não foram revisados por falantes nativos.
-- Testado no VS Code 1.147 e 1.148 para macOS (Apple Silicon). A extensão não tem código nativo, então o
-  mesmo pacote serve para Windows, Linux e macOS, Intel ou ARM; essas outras combinações ainda não
-  foram exercitadas.
+- Inside lists and block quotes: a block written on the same line as a list marker (`- | a | b |`)
+  appears as plain text. Tab-indented blocks and HTML blocks whose lines don't share an identical
+  prefix also stay as text. Inside a block quote, Markdown after an HTML block is not parsed until
+  the quote ends, so Markdown inside a `<details>` block there appears unformatted (inside a list
+  item, it parses normally).
+- HTML tables and lists: a blank line inside them ends the HTML block, leaving both halves as raw
+  text—for example, Markdown blocks inside table cells separated by blank lines. They do not support
+  cell-by-cell editing or table commands. Widths, borders, colors, `valign`, `<col>` attributes, and
+  list `type`/`value` attributes are ignored. A cell placed directly in a table without `<tr>`, or a
+  list nested directly inside another without `<li>`, keeps the block as raw text. Very large tables
+  exceeding HTML block limits (20,000 characters or 2,000 tags) are not rendered.
+- HTML: anything outside the [allowed list](#html) renders as written, including `<span>`,
+  `<center>`, `<font>`, `<hr>`, `<blockquote>`, `<dl>`, `<picture>`, and HTML comments (`<!-- -->`).
+  Markdown inside HTML blocks is not parsed, matching GitHub. A `<div align="center">` wrapping
+  Markdown paragraphs separated by blank lines shows both tags as raw text and does not center the
+  content. HTML headings (`<h2>`) render visually, but don't appear in **Go to Heading…** or act as
+  link targets. `align` on `<img>` is ignored. Tags containing `<` inside an attribute value are not
+  parsed. Only common named character entities are decoded.
+- Collapsible sections (`<details>`): text on the same line after `</summary>`, or anything extra on
+  the `</details>` line, prevents section recognition. Open/closed state belongs to the editor tab,
+  not the file. Up/Down arrow keys step right over a section summary (Left/Right arrow keys enter
+  it). The toggle triangle is not keyboard-focusable—use the fold/unfold shortcuts instead. On
+  non-US keyboard layouts where brackets sit on different keys, those shortcuts were only verified
+  via simulation (see [Tests](#tests)).
+- Folding sections: only headings fold (lists, block quotes, and code blocks do not), and HTML
+  headings (`<h2>`) do not fold. Gutter triangles only appear on mouse hover and are not
+  keyboard-focusable—use keyboard shortcuts. A folded section does not automatically grow when new
+  text is appended: if its closing heading is deleted, the newly included lines appear after `…`. Up
+  to 2,000 folded sections are remembered across tab switches. In large documents still being
+  parsed, the triangle, shortcuts, and commands show a notice and wait—just retry a moment later.
+  The two-key chords (`Ctrl/Cmd+K Ctrl/Cmd+0` and `Ctrl/Cmd+K Ctrl/Cmd+J`) were not physically
+  pressed inside VS Code: automated tests invoke the underlying commands directly.
+- Right-click menu: **Cut**, **Copy**, and **Paste** belong to VS Code and always appear; in
+  reading mode, **Cut** and **Paste** are no-ops. When `markdown.math.enabled` is off, **Insert
+  Formula** disappears from menus and the Command Palette; any custom keybinding you assigned still
+  runs it and inserts raw `$$` delimiters as plain text. Footnote numbers are not treated as links in
+  the context menu. Which items show up is governed by VS Code based on manifest `when` clauses and
+  webview click context: both sides are tested, though the native OS context menu itself is not
+  opened by automated tests (see [Tests](#tests)).
+- Copy as formatted text: formulas, diagrams, and videos copy as source text/markup rather than
+  rendered visuals; workspace images are not embedded; syntax-highlighting colors and Markdown image
+  dimensions are omitted. Exact paste fidelity depends on the target application. Automated tests do
+  not write to the real OS clipboard or verify pasting into external apps (see [Tests](#tests)).
+  Content copied via the `…` menu or Command Palette and pasted into a *different* visual editor
+  instance is parsed as standard rich HTML from outside: reference links become inline links.
+- Enlarged and saved diagrams: the hover buttons are pointer-only; via keyboard, use the Command
+  Palette with the cursor inside the diagram code. An enlarged diagram is a snapshot from when it
+  was opened and does not live-update if edited behind it. Saved images always use light colors and
+  standard fonts rather than your editor theme; Mermaid labels export as SVG text and may wrap at
+  different points than in the editor. Diagrams wider or taller than 8,192 pixels, or too large for
+  the browser canvas, export at a lower PNG scale factor or as SVG only. The save dialog is not
+  exercised by automated tests (see [Tests](#tests)).
+- Deeply nested text:
+  - Block nesting (block quotes in block quotes, lists in lists) stops at 100 levels; any deeper
+    marker stays plain text. A list counts as two levels (list + item), giving 50 nested lists or
+    100 nested block quotes, matching VS Code's Markdown preview. Non-container blocks (headings, code
+    blocks, tables) parse at any depth.
+  - Inline nesting (emphasis inside emphasis inside links, or nested HTML tags) renders up to 32
+    levels; deeper spans show as raw text with markup. The same applies to heading text in quick-pick
+    lists and the Document Structure view.
+  - Code blocks nested deeper than 1,500 levels (e.g., thousands of nested parentheses) render
+    without syntax highlighting in both the editor and exported HTML, and equally deep front matter
+    shows as raw text. Real-world long operator or method-call chains stay well below this limit and
+    keep highlighting.
+  - Documents whose total parse tree exceeds 2,000 levels (such as a paragraph with thousands of
+    nested emphasis marks or deeply nested front matter YAML), or where the parser fails, fall back
+    entirely to plain editable text with no widgets and no warning, automatically restoring visual
+    rendering once fixed. In export and formatted copy, unparseable text falls back to raw text and
+    headings from such a file are omitted from heading lists.
+  - Parsing a paragraph with thousands of nested emphasis marks no longer scales quadratically: the
+    extension replaces the parser's delimiter matcher with a linear-time implementation producing
+    identical trees (`src/shared/markPairing.ts`). In unit tests on this Mac, 20,000 nesting levels
+    in one paragraph parse in ~20 ms versus 1.3 s with the built-in matcher. Inside VS Code on that
+    document, each keystroke takes around 16 ms, whereas the built-in matcher froze the editor.
+    Remaining quadratic behavior inside the underlying parser itself was left untouched: thousands
+    of consecutive links in a single paragraph (~0.15 s at 10k, 0.5 s at 20k, 2 s at 40k) and
+    thousands of unmatched emphasis openers followed by unmatched closing brackets (0.3 s at 20k
+    total marks, 1.1 s at 40k) per re-parse. With one link per paragraph, time stays linear.
+- Export to HTML: syntax colors follow built-in page palettes rather than your VS Code theme and
+  match the token categories highlighted in the editor (added/removed `diff` lines, for instance,
+  are uncolored in both). Code nested beyond 1,500 levels exports unhighlighted, like in the editor.
+  Links to other workspace documents keep their `.md` paths rather than pointing to exported HTML
+  files. Root-relative paths starting with `/` stay as written, working when hosted at the project
+  root rather than opened from disk. Images exceeding size or count limits stay as relative paths
+  and break if the HTML file is moved away from them; the same holds for videos, which are never
+  embedded. Beyond 200 images, 200 diagrams, or 2,000 formulas, excess items fall back to paths or
+  raw code. Mermaid labels render as SVG text rather than HTML and may wrap differently than in the
+  editor. Formulas add ~0.4 MB for KaTeX styles and fonts; in apps that strip `<style>` tags (such
+  as some email clients), formulas render as unstyled symbol sequences. Save dialogs and opening in a
+  browser are not exercised by automated tests (see [Tests](#tests)).
+- Export to PDF: requires a Chromium-based browser (Chrome, Edge, Chromium, Brave) on the machine
+  where the extension runs; Safari and Firefox are not supported. In remote windows (SSH, WSL,
+  containers), that means the remote host, which typically lacks a browser. Verified on macOS with
+  Chrome; Windows and Linux paths and invocations are covered by unit tests, though the command was
+  not run end-to-end on those OSes, and sandboxed packages (Snap, Flatpak) may block access to the
+  temp directory. Links to other workspace files become plain text, and oversized or missing images
+  fall back to alt text. Margins and page-number footers are fixed; page numbers require recent
+  browsers (Chrome 131+). PDFs do not include bookmark outlines or headers. Save dialogs and the
+  Open PDF prompt are not exercised by automated tests.
+- Document Structure view: the selected heading tracks the top of the viewport, not the cursor, and
+  updates only when scrolling or jumping to a heading. HTML headings (`<h2>`) are excluded from the
+  tree, just as in **Go to Heading…**. The view exists only while a visual editor is open, and its
+  appearance (icons, indentation) is controlled by VS Code.
+- Synced scrolling: when driven by the visual editor, the text editor converges on the exact top line
+  by refining its scroll request, which can appear as one or two tiny adjustments right after
+  scrolling. Inside multi-line wrapped paragraphs, alignment can be off by up to one screen line;
+  inside tables or diagrams, positioning is proportional rather than exact. Endpoints are also
+  approximate near the end of the document (past where the text editor can scroll), in text editors
+  showing fewer than ~10 lines, or when folded code ranges are visible (where refinement is skipped
+  and the target may land inside a fold). With `editor.stickyScroll` enabled, the aligned line is the
+  first line of the viewport and VS Code draws sticky headers over the top lines. Briefly after
+  resizing a visual editor (such as splitting panes), scroll sync is suppressed. Tested in
+  two-column layouts; mouse wheel and scrollbar dragging are not simulated in automated tests.
+- Word count: computed line by line without running the Markdown parser, keeping it fast on large
+  files. Inline code (in backticks) and inline math count as the words they contain, and text inside
+  HTML tags is counted. Reading time is fixed at 200 words per minute with no rate setting.
+- Formulas: a blank line closes an unclosed block formula and leaves its lines as plain text (whereas
+  VS Code's preview lets an unclosed `$$` swallow the rest of the document), so blank lines are not
+  allowed inside block formulas. Inline formulas over 4,000 characters, or any formula over 10,000
+  characters, stay as plain text. Macros defined inside a formula (`\newcommand`, `\def`) apply only
+  to that formula; use `markdown.math.macros` for document-wide macros. A block formula on the same
+  line as a list marker (`- $$`) stays as plain text. KaTeX error messages are in English. Copying a
+  selection containing a formula copies its LaTeX source, not the rendered visual.
+- PlantUML: layout uses PlantUML's built-in layouter rather than Graphviz, so diagrams may differ
+  from local Java PlantUML output. Only standard-library themes, emojis, and OpenIconic icons are
+  bundled; external libraries such as C4 are unavailable. Some diagram types are missing in this JS
+  engine and show an error in place of the diagram. Text inside a PlantUML diagram cannot be
+  selected.
+- Video: VS Code does not support WebM (VP8, VP9), AV1, or MPEG-4 Part 2; H.264 in `.mp4` and `.mov`
+  works. Tested using silent video files.
+- Drag and drop: files from outside the workspace are rejected. Paste accepts them and saves a copy.
+- Paste: undo does not delete the saved media file. Audio pastes as a link without an inline player.
+  When converting rich text, colors, fonts, and sizes are dropped, merged table cells become empty
+  cells, and embedded images are not imported.
+- Diagnostics from other extensions: not displayed inside rendered tables, diagrams, or videos. VS
+  Code's built-in text-field spell checker does not run inside the editor.
+- Front matter: comments are omitted from the property table; non-field YAML (anchors/aliases, tags,
+  inline maps, arrays of maps) displays and edits as raw text; `yes`, `no`, `on`, and `off` do not
+  become checkboxes; unquoted values that look like booleans, numbers, or dates are interpreted as
+  such by YAML parsers.
+- Footnotes: while editing, footnotes appear where written; gathered at the end like GitHub occurs in
+  reading mode, exported HTML, PDF, and copied formatted text. Unreferenced footnotes and duplicate
+  definitions always remain where written. When gathered in reading mode, footnotes are unreachable
+  by the text cursor, and Find still matches their original hidden lines without anything visible to
+  highlight; block quotes inside gathered footnotes lack left bars, and headings render at body size.
+  In very large documents, footnotes written beyond the currently parsed range (~100,000 characters
+  ahead of the viewport) join the end list once parsed—either by scrolling there or clicking a
+  reference, which triggers parsing to the end; if parsing takes longer than a second, clicking jumps
+  to where the footnote is written instead. Inside a footnote, tables, diagrams, block formulas,
+  videos, and HTML blocks render as raw text during editing, though they render normally in exported
+  HTML and formatted copy. An indented code block immediately after a footnote is treated as a
+  footnote paragraph, per GitHub rules—separate them with a paragraph or use a fenced code block. A
+  footnote definition inside an HTML block or block formula is treated as block text, though
+  references to it still show numbers. Via keyboard, **Go to Footnote** acts on the reference or
+  definition at the text cursor: inside a rendered table cell or in reading mode, use the mouse.
+  `F12` follows VS Code's standard Go to Definition key; customize it in **Keyboard Shortcuts**
+  (`ayvumd.goToFootnote`).
+- Table of contents: auto-updates track edits made in this editor just under a second after typing
+  stops. Changes from undo/redo, a side-by-side editor, or an external program do not trigger an
+  auto-update until your next keystroke or manual command run. Auto-updating is also inactive in
+  reading mode, read-only files, and documents that fail to parse to the end within 30 ms (use the
+  command manually there). Undoing right after an auto-update undoes the TOC update first and then
+  your edit; undoing does not trigger another auto-update. All heading levels are included with no
+  depth limit. Markers inside lists or block quotes are ignored. In large documents still being
+  parsed, the command shows a notice and waits—retry a moment later.
+- Suggestions while typing: right after a list item marker, `/` does not offer tables, diagrams, or
+  formulas, and commands inserting those blocks place them below the list instead of inside it; to
+  place them inside an item, use an indented continuation line (see
+  [Suggestions while typing](#suggestions-while-typing)). Table of contents always inserts at column
+  0 outside lists and quotes. Language suggestions appear only with the cursor at the end of the
+  first word after the fence and list highlighted languages—unrecognized names aren't listed but can
+  still be typed. For filenames with spaces, type the beginning of the name and pick from the list:
+  outside `<` and `>`, spaces end a link destination and typed `%20` is not matched against
+  filenames. Starting a new footnote moves the cursor to the definition at the end of the document;
+  `Ctrl/Cmd+click` on the number in front of it highlights the reference again while leaving the
+  cursor in the footnote until you click elsewhere.
+- Wide tables: an unbroken string (a URL or dotted identifier) widens its entire column and forces
+  horizontal scrolling; dates and hyphenated words break at hyphens. While editing a cell, a long
+  word wraps inside the current column width until you close the cell, when the column resizes. In a
+  table that otherwise fits the text width, opening a cell with a long URL still reflows column widths
+  while open.
+- Sorting a table: standalone `1,234` and `1.234` are ambiguous and parsed using VS Code's locale
+  convention (dot for decimals and comma for thousands in English; comma for decimals and dot for
+  thousands in Portuguese). Dates sort properly only in ISO year-first format (`2024-03-01`). Units
+  are not converted: `900 MB` sorts after `1.5 GB`. Moving a column in a table written without outer
+  pipes rewrites the padding spaces of the two swapped cells.
+- Front matter fields and table cells: while a field is open, `Ctrl/Cmd+Z` stays scoped to that input
+  rather than document undo. Whether undo inside an open field works inside VS Code was not verified;
+  `Esc` cancels all changes in the field. Document undo resumes once the field closes.
+- Very large documents: typing gets slower as more text precedes the cursor. In a 20,000-line
+  document, each keystroke takes 3–5 ms; at 100,000 lines (3.4 MB), 5 ms in the middle and 23 ms at
+  the end—longer than one display frame. Most of that time is spent in the editor library's Markdown
+  parser re-scanning already-parsed blocks (~3 ms at 20,000 lines, hitting its 20 ms per-edit budget
+  at the end of 100,000 lines). Everything the extension computes per edit (tracking tables,
+  diagrams, sections, and tree depth for the 2,000-level guard) takes under 1 ms at the end of a
+  20,000-line document (see [Keeping it lightweight](#keeping-it-lightweight)). Right after jumping
+  far down a document that size, the first few keystrokes take ~22 ms each until the parser catches
+  up to that offset.
+- Code blocks: syntax colors arrive shortly after the text the first time a page displays a block
+  with a known language, because the languages bundle is loaded on demand then (observed at
+  40–100 ms after request).
+- Default editor: with the visual editor set as default, requests to open a file at a specific line
+  open at the top of the document. Tested with VS Code's open-at-line command; clicking search
+  results and Problems panel entries uses the same code path, though not clicked manually.
+- Switching editors: scroll position and selection are preserved only via the extension's toolbar
+  buttons and commands. VS Code's **Reopen Editor With…** and **Open With…** bypass them. Only the
+  primary selection is transferred: secondary cursors are dropped. If the top line of the text
+  editor falls inside a table, diagram, or video, the visual editor aligns to the start of that
+  rendered block.
+- The editor's Find bar replaces VS Code's built-in Find widget inside this editor.
+- Languages: Spanish, French, German, and Italian strings follow VS Code's terminology in those
+  languages, though they have not been reviewed by native speakers.
+- Tested on VS Code 1.147 and 1.148 for macOS (Apple Silicon). The extension contains no native
+  code, so the same package works on Windows, Linux, and macOS (Intel or ARM); those other
+  platforms have not yet been exercised end-to-end.
 
-## Desenvolvimento
+## Development
 
-Requisitos: Node.js 22.12 ou mais recente e npm.
+Requirements: Node.js 22.12 or later, and npm.
 
 ```sh
-npm run deps            # instala as dependências (npm ci)
-npm run typecheck       # verificação de tipos
-npm test                # testes de unidade
-npm run test:coverage   # os mesmos testes, com a cobertura de cada arquivo de src/
-npm run build           # gera dist/ (desenvolvimento, com mapas de código)
-npm run harness         # bancada: o editor num navegador comum, em http://127.0.0.1:5179/
-npm run e2e             # testes dentro do VS Code instalado na máquina
-npm run package         # gera dist/ de produção e ayvumd-<versão>.vsix nesta pasta
+npm run deps            # installs dependencies (npm ci)
+npm run typecheck       # type checking
+npm run test            # unit tests
+npm run test:coverage   # unit tests with per-file coverage across src/
+npm run build           # builds dist/ (dev mode with source maps)
+npm run harness         # browser test harness at http://127.0.0.1:5179/
+npm run e2e             # end-to-end tests inside your local VS Code
+npm run package         # production build in dist/ and ayvumd-<version>.vsix in repo root
 ```
 
-Para experimentar a extensão a partir do código, abra esta pasta no VS Code e use
-**Executar e Depurar → Run Extension** (`F5`).
+To try the extension from source, open this folder in VS Code and launch **Run and Debug → Run
+Extension** (`F5`).
 
-`AYVUMD_DIST` aponta o build, a bancada e os testes dentro do VS Code para outra pasta de
-saída, sem tocar em `dist/`. Serve para trabalhar enquanto uma janela do VS Code está carregada a
-partir de `dist/`:
+`AYVUMD_DIST` redirects the build, harness, and VS Code tests to an alternate output directory
+without touching `dist/`. Useful when developing while another VS Code window is running from
+`dist/`:
 
 ```sh
-AYVUMD_DIST=/caminho/para/dist-dev npm run build
-AYVUMD_DIST=/caminho/para/dist-dev npm run harness
-AYVUMD_DIST=/caminho/para/dist-dev npm run e2e
+AYVUMD_DIST=/path/to/dist-dev npm run build
+AYVUMD_DIST=/path/to/dist-dev npm run harness
+AYVUMD_DIST=/path/to/dist-dev npm run e2e
 ```
 
-Para instalar o pacote: **Extensões → … → Instalar do VSIX…**, ou
-`code --install-extension ayvumd-<versão>.vsix`. Onde o VS Code é gerenciado por uma
-organização que restringe as extensões permitidas (`extensions.allowed`), ele recusa o pacote até que
-a extensão entre na lista.
+To install the packaged extension: **Extensions → … → Install from VSIX…**, or
+`code --install-extension ayvumd-<version>.vsix`. In organizations managing VS Code with an
+extension allowlist (`extensions.allowed`), VS Code refuses the VSIX until the extension is added to
+the allowlist.
 
-### Testes
+### Tests
 
-`npm test` roda os testes de unidade, só com Node. `npm run e2e` abre uma janela do VS Code com perfil
-e pasta de extensões próprios, numa pasta temporária, e exercita o editor de verdade: digitação,
-tabelas (com mover, ordenar e a rolagem das largas), front matter, alertas, notas de rodapé, HTML e seções que abrem e
-fecham, tabelas e listas escritas em HTML, blocos dentro de listas e citações, código aninhado além
-do que o editor colore, citações, listas e ênfase aninhadas em milhares de níveis, sumário, seções
-recolhidas pelos títulos, o que o menu
-do botão direito recebe e executa, a contagem de palavras, a rolagem acompanhada entre os dois
-editores e entre dois editores visuais, a cópia como texto formatado, a exportação para HTML e para
-PDF, a estrutura do documento
-na barra lateral, diagramas, fórmulas, links, sugestões ao digitar, vídeo,
-arrasto, colagem, títulos, avisos de outra extensão, pares e cursores, comandos, o editor padrão, a
-troca entre os dois editores, salvamento, alterações feitas por outro programa, um documento de 20
-mil linhas e os textos em cada idioma. Suas configurações, extensões, janelas abertas e a área de
-transferência não são tocadas: o que os testes escrevem em configurações vai para o perfil
-descartável e para a pasta temporária.
+`npm test` runs unit tests under Node alone. `npm run e2e` launches an isolated VS Code window with
+a temporary profile and extensions folder to test the real editor end-to-end: typing, tables
+(moving, sorting, horizontal scroll), front matter, alerts, footnotes, HTML and collapsible sections,
+HTML tables and lists, blocks inside lists and quotes, deeply nested code beyond highlighting
+limits, quotes/lists/emphasis nested thousands of levels deep, table of contents, folding sections by
+headings, right-click menu context and actions, word count, synced scrolling between editors and
+between two visual editors, copy as formatted text, export to HTML and PDF, Document Structure view,
+diagrams, formulas, links, autocomplete suggestions, video, drag and drop, paste, headings, third-party
+diagnostics, bracket pairs and multi-cursors, commands, default editor toggling, switching editors,
+saving, external file edits, a 20,000-line document, and localized strings in every language. Your
+personal settings, extensions, open windows, and clipboard are untouched: test settings go strictly
+into the disposable profile and temp folder.
 
-Os testes de unidade são escritos para não depender da velocidade da máquina. Os que guardam contra
-um texto feito para demorar (um padrão de arquivos, um HTML, o texto de um arrasto) medem o tempo de
-processador que o teste gastou, e não o do relógio, que numa máquina ocupada é quase todo espera. E
-os que mudam um documento e olham o que o editor fez da mudança a reaplicam quando o analisador de
-Markdown não terminou no prazo que a biblioteca do editor lhe dá a cada alteração (20 ms): com o
-analisador atrasado, uma seção cuja última linha foi escrita por outro editor do documento só é
-reconhecida depois, e fica como o texto dela diz em vez de abrir (digitada aqui ela abre de todo
-modo, porque o cursor está nela).
+Unit tests are written to be machine-speed independent. ReDoS/performance guards (glob matching, HTML
+parsing, drag payloads) measure CPU time consumed rather than wall-clock time, which on a busy
+machine is mostly wait time. Tests that modify a document and inspect editor state retry if the
+Markdown parser hasn't finished within the editor library's 20 ms per-edit budget: when behind, a
+`<details>` section whose closing line was written by another editor is recognized on the next pass,
+staying as written until then (typed directly in this editor, it opens immediately because the cursor
+is inside it).
 
-| Comando | O que faz |
+| Command | What it does |
 |---|---|
-| `npm run e2e` | Testa a cópia de trabalho (rode `npm run build` antes). |
-| `npm run e2e -- --coverage` | O mesmo, seguido da cobertura do código que rodou no VS Code e na página do editor. |
-| `npm run e2e -- --profile=pasta` | O mesmo, gravando em `pasta` para onde vai o tempo de processador das páginas do editor: um arquivo `.cpuprofile` (que as ferramentas de desenvolvedor do Chromium abrem) para o começo de cada página e um para cada trecho que um teste marca, como a digitação do teste do documento grande. Os limites de tempo ficam de fora, porque medir atrasa. Não combina com `--coverage`. |
-| `npm run e2e -- --vsix` | Testa o pacote: confere o que há no `.vsix`, desempacota numa pasta temporária e roda os testes sobre essa cópia. |
-| `npm run e2e -- --vsix --install` | O mesmo, sobre a cópia que o próprio VS Code instala num perfil descartável. |
-| `npm run e2e -- --only=palavras` | Roda só os testes cujo nome contém essas palavras; vários trechos de nomes vão separados por uma barra vertical (`--only="um trecho\|outro trecho"`). |
-| `npm run e2e -- --focus` | Espera, antes dos testes, a janela do VS Code que se abre ter o foco do sistema (clique nela). |
-| `npm run e2e -- --display=pointer` | Deixa a janela de teste onde o VS Code a abre: no monitor em que o ponteiro do mouse está. |
-| `npm run e2e -- --keep` | Mantém a pasta temporária (perfil e logs); com `--coverage`, guarda também um diário do que as páginas do editor fizeram. |
-| `npm run e2e -- --trace` | Como `--keep`, com os logs mais detalhados do VS Code. |
+| `npm run e2e` | Tests the working build (run `npm run build` first). |
+| `npm run e2e -- --coverage` | Same, plus code coverage across the VS Code host and editor webview. |
+| `npm run e2e -- --profile=dir` | Same, saving V8 CPU profiles into `dir`: one `.cpuprofile` (openable in Chromium DevTools) for each page startup and one for each marked test phase, such as typing in the long document test. Timing assertions are disabled because profiling adds overhead. Incompatible with `--coverage`. |
+| `npm run e2e -- --vsix` | Tests the packaged build: inspects `.vsix` contents, extracts into a temp folder, and runs tests against that copy. |
+| `npm run e2e -- --vsix --install` | Same, testing the copy installed by VS Code itself into a disposable profile. |
+| `npm run e2e -- --only=words` | Runs only tests whose names match `words`; separate multiple patterns with a pipe (`--only="one phrase\|another phrase"`). |
+| `npm run e2e -- --focus` | Waits before running for the test VS Code window to receive OS focus (click inside it). |
+| `npm run e2e -- --display=pointer` | Leaves the test window wherever VS Code opens it: on the display holding the mouse pointer. |
+| `npm run e2e -- --keep` | Keeps the temp directory (profile and logs); with `--coverage`, also keeps a trace log of webview activity. |
+| `npm run e2e -- --trace` | Like `--keep`, with verbose VS Code logging enabled. |
 
-Os testes de desfazer e refazer e o dos atalhos que o VS Code repassa ao editor (`Ctrl/Cmd+Shift+O` e
-`Ctrl/Cmd+.`) precisam que a janela de teste tenha o foco do sistema, porque o VS Code encaminha
-esses comandos e essas teclas conforme o foco do teclado. Sem o foco eles são pulados, e o resultado
-diz quantos foram pulados; com `--focus` e um clique na janela, eles rodam.
+Undo/redo tests and tests for chords forwarded by VS Code (`Ctrl/Cmd+Shift+O` and `Ctrl/Cmd+.`)
+require OS focus on the test window because VS Code routes those commands and keybindings based on
+keyboard focus. Without focus they are skipped and reported in the skip summary; run with `--focus`
+and click the window to include them.
 
-O teste do documento grande anota, no fim da rodada, em quanto tempo ele abriu e quanto leva cada
-letra digitada no começo, no meio e no fim, e falha se uma letra passar de 16 ms. Uma medição acima
-do limite é refeita uma vez antes de reprovar: logo depois do salto para o meio ou para o fim, as
-primeiras letras esperam o analisador de Markdown chegar àquele ponto (a biblioteca do editor gasta
-até 20 ms nisso a cada alteração, e a medição dá perto de 22 ms), e outro programa ocupando a máquina
-também a atrasa. A anotação diz quando isso aconteceu e se a janela de teste estava atrás de outra. Para medir outro
-tamanho, sem esses limites: `MVE_E2E_LONG_LINES=100000 npm run e2e -- --only="long document"`.
+The long-document test logs open time and per-keystroke latency at the start, middle, and end of the
+file, failing if any keystroke exceeds 16 ms. Any measurement over the threshold is retried once
+before failing: immediately after jumping to the middle or end, the first few keystrokes wait for the
+Markdown parser to reach that offset (the editor library spends up to 20 ms per edit catching up,
+measuring ~22 ms), and background CPU load on the machine can also slow a run. The summary notes
+whenever a retry occurred or if the test window was occluded. To benchmark another line count without
+timing assertions: `MVE_E2E_LONG_LINES=100000 npm run e2e -- --only="long document"`.
 
-O teste da carga da página abre e fecha seis vezes dois documentos pequenos, um só de texto e outro
-com um bloco de código, e anota, contados do começo da carga, quando o script da página chegou,
-quando terminou de rodar e quando o documento apareceu: a primeira vez à parte e o meio das outras
-cinco. Uma página é refeita cada vez que a aba dela aparece, então é isso que uma troca de aba custa.
+The page-load test opens and closes two small documents—one plain text and one with a code block—six
+times, recording from load start when the webview script arrived, when it finished initializing, and
+when the document appeared: the first cold run separately, and the median of the other five. Because
+VS Code recreates a webview each time its tab is shown, this measures the cost of switching tabs.
 
-A janela de teste também precisa estar sendo desenhada. Com ela minimizada, escondida ou em outra
-área de trabalho (atrás de um aplicativo em tela cheia, por exemplo), o VS Code não dá tamanho ao
-editor, e os testes que olham a posição das coisas na página não têm o que conferir. Um teste que
-para nessa condição é contado como pulado, com o motivo; para uma rodada completa, deixe a janela
-visível.
+The test window must also be actively painted. If minimized, hidden, or on another workspace/desktop
+(e.g., behind a fullscreen app), VS Code assigns zero dimensions to the editor and layout-based
+assertions cannot run. Tests hitting that condition are reported as skipped with the reason; keep
+the test window visible for a full run.
 
-O que se faz na janela de teste com o mouse ou o teclado chega aos editores que estão sendo
-testados: rolar, clicar ou digitar nela durante uma rodada pode reprovar um teste sem que haja
-defeito (o da rolagem acompanhada, por exemplo, confere onde cada editor está a cada passo). O VS
-Code abre uma janela que roda testes no monitor em que o ponteiro do mouse está, e não aceita outro
-lugar para ela, nem por configuração nem pela linha de comando. Por isso, num Mac que tem tela
-própria e mais um monitor (um notebook com monitor externo), o script leva a janela para esse outro
-monitor assim que ela nasce, fora do caminho de quem está no computador e sempre do mesmo tamanho
-(1440 × 900, ou o que couber), e a saída diz em que monitor ela ficou. Para isso o VS Code de teste
-é iniciado com `--remote-debugging-pipe`: o protocolo de depuração do Chromium por dois pipes que
-só o script enxerga, sem abrir porta. Com `--coverage`, que já abre uma porta de depuração em
-`127.0.0.1`, a janela é movida por essa porta, porque o VS Code, recebendo os dois, só abre os
-pipes. A página só leva a própria janela a outro monitor com a permissão de gerenciar janelas, que
-é dada pelo tempo do pedido e retirada em seguida. Com um monitor só, num computador sem tela
-própria, no Windows e no Linux, a janela fica onde o VS Code a abriu; `--display=pointer` pede isso
-em qualquer caso.
+Mouse or keyboard input inside the test window during a run reaches the editors under test:
+scrolling, clicking, or typing there mid-run can cause spurious failures (for instance, the scroll-sync
+test checks exact viewport positions at each step). VS Code always opens test windows on whichever
+display holds the mouse pointer, with no setting or CLI flag to override it. Therefore, on a Mac
+laptop with an external monitor, the runner moves the test window to the secondary monitor as soon
+as it opens, out of your way and sized consistently (1440 × 900, or whatever fits), printing which
+display it chose. To do this, test VS Code launches with `--remote-debugging-pipe` (Chromium's
+pipe-based DevTools protocol visible only to the runner, opening no TCP port). With `--coverage`
+(which already opens a debugging port on `127.0.0.1`), the window is moved via that port because VS
+Code ignores pipe mode when both flags are passed. The page is granted window-management permission
+solely for that move and revoked immediately afterward. On single-display setups, Macs without a
+built-in screen, Windows, and Linux, the window stays where VS Code placed it; `--display=pointer`
+forces that behavior anywhere.
 
-O que os testes dentro do VS Code não alcançam:
+What the VS Code end-to-end tests do not cover directly:
 
-- **Arrasto de verdade.** Os testes entregam ao editor o mesmo conteúdo que o Explorador do VS Code e
-  um navegador colocam num arrasto, mas quem solta é o teste, não o mouse.
-- **Colagem de verdade.** Do mesmo modo, os testes entregam ao editor o evento de colar com o texto,
-  o texto formatado e os arquivos que uma área de transferência teria. `Ctrl/Cmd+V` com uma captura
-  de tela copiada pelo sistema não é pressionado por eles.
-- **Mouse e teclado de verdade nas tabelas e no front matter.** Os testes entregam à página os
-  eventos de clique e de tecla, e digitam com o comando de inserir texto do navegador. O que depende
-  do foco de verdade (clicar fora de um campo para gravá-lo, `Enter` quebrando a linha num texto de
-  várias linhas, `Espaço` numa caixa de seleção, `Enter` numa entrada do menu) foi conferido à mão na
-  bancada, num navegador, e não dentro do VS Code. O mesmo vale para o clique no número de uma nota
-  de rodapé: com o mouse de verdade, só na bancada. E para a lista de sugestões: dentro do VS Code os
-  testes digitam, entregam à página as teclas que andam pela lista e a pedem (`Ctrl+Espaço`
-  incluída) e conferem o que ela mostra e escreve; com o teclado de verdade, só na bancada. Se o
-  sistema operacional ou o VS Code ficam com `Ctrl+Espaço` antes de a tecla chegar à página não foi
-  conferido. O mesmo vale para `Alt+↑` e `Alt+↓` numa célula de tabela: dentro do VS Code os testes
-  entregam essas teclas à página; pressionadas de verdade, só na bancada, num navegador no macOS.
-- **O teclado de outros sistemas.** Os testes entregam à página as teclas de recolher e expandir uma
-  seção como o teclado do sistema em que rodam as manda. Para os outros sistemas há a bancada: aberta
-  como `http://127.0.0.1:5179/?platform=Win32` (ou `?platform=Linux%20x86_64`), a página se diz desse
-  sistema e o editor passa a usar as teclas dele. Assim foram conferidas, com as teclas que um
-  teclado americano e um teclado brasileiro (ABNT2) mandam no Windows e no Linux. É uma simulação:
-  num Windows e num Linux de verdade elas não foram pressionadas.
-- **A caixa de salvar e o navegador.** Ao exportar para HTML e ao salvar um diagrama como imagem, o
-  teste diz à extensão onde salvar, no lugar de quem responderia à caixa de salvar do VS Code, e
-  confere o arquivo gravado: a caixa não é aberta, e o botão que abre a página no navegador não é
-  clicado. No diagrama ampliado, os testes pressionam os botões e entregam as teclas à página; a
-  roda do mouse, o gesto de pinça e o arrasto foram conferidos à mão na bancada. As imagens e os desenhos da
-  página são carregados pelo teste na própria página do editor, não num navegador.
-- **O navegador que gera o PDF.** Um teste põe no lugar do navegador um programa de mentira, que
-  anota como foi chamado, guarda a página que recebeu e grava um PDF dele: assim são conferidos as
-  opções da chamada, a página, a pasta temporária (que some no fim), o papel da configuração, o
-  navegador que falha e o computador sem navegador. Outro teste usa o navegador de verdade, quando a
-  máquina tem um (aqui, o Chrome), e confere o PDF gerado: o título, o link da web e que nenhum
-  caminho do computador ficou nele; sem navegador, esse teste é pulado. Os dois dizem à extensão
-  onde salvar: a caixa de salvar não é aberta e o botão de abrir o PDF não é clicado. No Windows o
-  primeiro é pulado, porque o programa de mentira é um script de shell. A aparência das folhas foi
-  conferida à mão, numa amostra.
-- **A visão da estrutura.** O que a visão mostra e qual título ela seleciona é calculado fora do
-  VS Code (`structureModel.ts`) e conferido pelos testes de unidade, com a espera pela pausa na
-  digitação. Dentro do VS Code, os testes leem o que a visão entrega a ele (os títulos, o recuo, a
-  mensagem, o título selecionado) e executam o comando de um título como um clique faria. A árvore
-  desenhada pelo VS Code na barra lateral, e o clique nela, não são abertos para ver.
-- **Texto aninhado em milhares de níveis.** O ponto em que a pilha se esgota depende do computador.
-  Com a pilha do Node, de cerca de 1 MB, os testes de unidade reproduzem as falhas que os limites
-  contêm: o que colore o código atravessa pouco menos de 4.000 níveis, e o limite do documento é a
-  metade disso. A folga é essa, de duas vezes: com metade da pilha, um documento no limite pode já
-  não ser colorido. O analisador de Markdown da biblioteca do editor se esgota antes do que colore:
-  com essa pilha, não lê um parágrafo com ênfase aninhada entre 2.200 e 2.400 vezes quando essa é
-  a primeira coisa que o programa lê (depois de ter lido bastante, vai mais longe). O efeito é o
-  mesmo do limite: o documento aparece como texto simples, e o texto lido uma vez só (na
-  exportação, na cópia, nos títulos de outro arquivo) vai como está escrito. Por isso os testes só
-  afirmam que um texto é lido até 1.500 níveis de ênfase; acima disso, afirmam que nada falha. Na
-  janela de teste do VS Code deste Mac a pilha é maior, e lá os testes conferem os limites em si
-  (100 blocos, 32 níveis desenhados, 1.500 no código, 2.000 no documento), que não dependem dela.
-  Cada limite foi retirado uma vez, para ver os testes dele falharem: sem os dois do documento, um
-  parágrafo com ênfase aninhada 2.400 vezes deixava o editor sem responder.
-- **Outra extensão de verdade.** Os avisos e as correções vêm de um corretor ortográfico de mentira,
-  criado pelo teste com a mesma interface que as extensões usam.
-- **Área de trabalho não confiável.** A janela de teste confia na pasta. A regra que impede gravar
-  fora da área de trabalho é conferida nos testes de unidade.
-- **Menus.** Os testes executam os dois comandos de editor padrão e conferem a configuração e o editor
-  em que um arquivo abre. Qual dos dois aparece no menu e na paleta é decidido pelo VS Code, a partir
-  de uma condição do manifesto, e isso eles não abrem para ver. O mesmo vale para o menu do botão
-  direito, que é do VS Code e os testes não abrem. Eles conferem as duas pontas: o que a página diz
-  ao VS Code sobre o lugar do clique (no texto, numa tabela, sobre um link, no modo leitura) e o que
-  os comandos do menu fazem com o que o VS Code lhes entrega; as condições de cada entrada são
-  conferidas no manifesto, nos testes de unidade. O clique com o botão direito de verdade foi feito
-  só na bancada, num navegador no macOS.
-- **A área de transferência de verdade.** Os testes não escrevem nela: é de quem está usando o
-  computador. Para **Copiar como Texto Formatado**, eles fazem à página a pergunta que o navegador
-  faz ao copiar e conferem o que ela responde (o texto formatado, o Markdown e a marca de que os dois
-  vão juntos), que a seleção da página volta a ser a de antes e que o VS Code dá à página a permissão
-  de escrever na área de transferência. A cópia em si, pelo menu ou pela Paleta, e a colagem em
-  outro programa ficam para quem usa.
-- **Rolagem com o mouse.** Os testes rolam o editor de texto pedindo ao VS Code que mostre uma linha
-  e o editor visual pedindo o mesmo à página, e conferem onde o outro vai parar: a linha exata, nos
-  dois sentidos, com as configurações de fábrica do VS Code (títulos fixos ligados). A conta que
-  leva o editor de texto à linha exata (`screenRows.ts`) é conferida nos testes de unidade contra
-  um editor de mentira que quebra as linhas como o VS Code, com milhares de documentos e larguras
-  sorteados. A roda do mouse, o teclado e a barra de rolagem não são usados.
-- **Atalhos de duas teclas.** `Ctrl/Cmd+K Ctrl/Cmd+0` e `Ctrl/Cmd+K Ctrl/Cmd+J` são entregues pelo
-  VS Code, conforme o foco do teclado. Os testes executam os dois comandos e conferem, no manifesto,
-  as teclas e a condição de cada um; as teclas não são pressionadas.
-- **VS Code em outro idioma.** A janela de teste não tem pacotes de idioma, então fica em inglês. Os
-  testes fazem a extensão escolher cada idioma como se o VS Code estivesse nele e conferem os textos
-  na página e nas listas. Os títulos dos comandos, que o VS Code traduz a partir de
-  `package.nls.<idioma>.json`, são conferidos só nos arquivos: mesmas chaves, nada vazio. Que o
-  VS Code aceita `"locale": "es-co"` e continua em espanhol foi conferido no código dele, não numa
-  janela em espanhol.
+- **Real drag and drop.** Tests dispatch drop events carrying the exact payloads VS Code's Explorer
+  and browsers produce, rather than dragging with a physical mouse.
+- **Real paste.** Likewise, tests dispatch paste events containing the plain text, rich HTML, and
+  files a clipboard would hold. Pressing `Ctrl/Cmd+V` with an OS screenshot on the clipboard is not
+  automated.
+- **Real mouse and keyboard inside tables and front matter.** Tests dispatch click and key events
+  and type via the browser's text-insertion command. Behaviors tied to real browser focus (clicking
+  outside a field to commit, `Enter` inserting a newline in multiline fields, `Space` toggling a
+  checkbox, `Enter` picking a menu item) were verified manually in the browser harness rather than
+  inside VS Code. The same goes for clicking footnote numbers with a physical mouse, tested in the
+  harness. For suggestions: inside VS Code, tests type, dispatch navigation keys, and trigger
+  `Ctrl+Space`, verifying displayed items and inserted text; physical keystrokes were verified in
+  the harness—whether the OS or VS Code intercepts `Ctrl+Space` before it reaches the webview is not
+  verified in VS Code. Likewise for `Alt+↑` and `Alt+↓` inside table cells: dispatched synthetically
+  in VS Code tests and verified physically in the macOS browser harness.
+- **Keyboard shortcuts on other OSes.** Tests send folding shortcuts matching the host OS they run
+  on. For other OSes, the browser harness supports `?platform=Win32` and
+  `?platform=Linux%20x86_64`, switching the editor to that platform's shortcuts. Shortcuts were
+  verified there with both US and Brazilian (ABNT2) key events—a simulation not yet run physically
+  on Windows or Linux.
+- **Save dialogs and opening browsers.** On HTML export and diagram image export, tests pass target
+  paths directly instead of interacting with VS Code's save dialog and inspect the written files; the
+  "Open in Browser" prompt button is not clicked. On enlarged diagrams, tests click toolbar buttons
+  and send key events; mouse-wheel zoom, pinch zoom, and drag panning were verified manually in the
+  harness. Exported images and diagrams are loaded by the test inside the webview rather than a
+  standalone browser.
+- **The PDF-generating browser.** One test swaps in a mock browser script that logs CLI arguments,
+  captures the HTML input, and writes a mock PDF—verifying flags, HTML output, temp-folder cleanup,
+  paper-size settings, browser failures, and missing-browser handling. Another test invokes the real
+  installed browser when present (Chrome here) and verifies the generated PDF's title, web links,
+  and absence of local machine paths; if no browser is installed, that test is skipped. Both pass
+  the output path directly without opening save dialogs or clicking Open. On Windows, the mock test
+  is skipped because the mock executable is a shell script. Page layout was inspected manually on a
+  sample PDF.
+- **Document Structure view.** Tree contents and active heading tracking are computed outside VS
+  Code (`structureModel.ts`) and verified by unit tests, including typing-debounce behavior. Inside
+  VS Code, tests inspect the tree items, indentation, message, and selection exposed by the provider
+  and run the jump command as a click would. The rendered Explorer tree UI and physical clicks on it
+  are not inspected visually.
+- **Deeply nested text.** Stack exhaustion thresholds depend on the host platform. With Node's ~1 MB
+  stack, unit tests reproduce the crashes guarded by the depth limits: syntax highlighting handles
+  nearly 4,000 levels, and the document guard caps at half that (leaving a 2× safety margin, though
+  a system with half the stack could still fail to highlight near the cap). The editor library's
+  Markdown parser exhausts Node's stack around 2,200–2,400 nested emphasis levels when parsed cold
+  (it gets deeper once warmed up), triggering the same plain-text fallback as the guard (and raw
+  text in single-pass export, copy, and heading extraction). Consequently, tests guarantee parsing
+  up to 1,500 emphasis levels and guarantee non-crashing behavior above that. In this Mac's VS Code
+  test host the stack is larger, allowing e2e tests to verify the explicit limits themselves (100
+  blocks, 32 rendered inline levels, 1,500 code levels, 2,000 document levels) independently of
+  stack size. Each limit was temporarily disabled once to verify its tests fail: without the two
+  document guards, a paragraph with 2,400 nested emphasis marks froze the editor.
+- **Real third-party extensions.** Diagnostics and quick fixes are supplied by a mock spell checker
+  registered by the test suite using VS Code's standard diagnostics/code-action APIs.
+- **Untrusted workspaces.** The e2e test window trusts the test workspace. The rule blocking file
+  writes outside an untrusted workspace is covered by unit tests.
+- **Menus.** Tests run both default-editor commands and verify settings and opened editor types. Which
+  command appears in menus and the Command Palette is controlled by VS Code via manifest `when`
+  clauses, which tests do not visually open. The same applies to the right-click context menu: tests
+  verify both ends—what context the webview reports on click (in text, table, link, reading mode) and
+  what each menu command does—while unit tests verify all manifest conditions. Real right-clicks were
+  verified manually in the macOS browser harness.
+- **The real clipboard.** Tests do not overwrite the user's OS clipboard. For **Copy as Formatted
+  Text**, they trigger the browser copy event on the webview and verify the generated rich HTML,
+  plain Markdown, marker metadata, selection restoration, and VS Code clipboard permissions. Actual
+  clipboard writes via the `…` menu or Command Palette and pasting into external apps are left to
+  manual verification.
+- **Mouse-wheel scrolling.** Tests scroll the text editor via VS Code's reveal-line API and scroll
+  the visual editor directly, checking exact line alignment in both directions with default settings
+  (`stickyScroll` on). The screen-row calculation aligning the text editor (`screenRows.ts`) is
+  fuzz-tested in unit tests against a simulated VS Code line wrapper across thousands of random
+  documents and viewport widths. Mouse wheels, keyboard scrolling, and scrollbars are not used by
+  automated tests.
+- **Two-key chords.** `Ctrl/Cmd+K Ctrl/Cmd+0` and `Ctrl/Cmd+K Ctrl/Cmd+J` are dispatched by VS Code
+  based on keyboard focus. Tests run both commands directly and check their keybindings and `when`
+  clauses in the manifest rather than pressing the chords physically.
+- **VS Code in other languages.** The test host ships without language packs and always runs in
+  English. Tests switch the extension's internal locale as if VS Code were set to each language and
+  verify webview and quick-pick strings. Manifest translations (`package.nls.<lang>.json`) are
+  checked by file validation: matching keys and non-empty values. VS Code's acceptance of
+  `"locale": "es-co"` while keeping Spanish UI was verified in VS Code's source code rather than in
+  a Spanish-language window.
 
-### Leveza
+### Keeping it lightweight
 
-A página do editor é refeita cada vez que a aba dela aparece (o VS Code não a guarda enquanto a aba
-está escondida), então o que a página carrega é pago a cada troca de aba; e o que o editor faz a
-cada alteração é pago a cada letra digitada. O que o editor faz para pesar pouco nas duas contas:
+Because VS Code destroys and recreates a webview every time its tab becomes visible, startup payload
+is paid on every tab switch, and per-edit work is paid on every keystroke. Here is how the editor
+keeps both costs small:
 
-- **A página carrega só o editor.** O script da página (`webview.js`) tem 0,9 MB. As linguagens dos
-  blocos de código (mais de cem, 1,05 MB) ficam em `languages.js`, que a página pede só quando o
-  documento tem um bloco de código numa linguagem conhecida, com o documento já na tela. O Mermaid,
-  o PlantUML e o KaTeX também são arquivos à parte, pedidos só quando o documento tem um diagrama
-  ou uma fórmula. Os dois scripts são montados em separado, e o que uma linguagem usa do editor tem
-  de ser a mesma cópia que o editor usa; por isso a página entrega a `languages.js`, ao carregá-lo,
-  os pacotes que os dois teriam. O build descobre quais são, e para se algum ficar nos dois.
-- **A cada alteração, só as linhas alcançadas são lidas de novo.** As tabelas, os diagramas, as
-  fórmulas, o HTML e as seções do documento não são procurados outra vez no documento inteiro:
-  valem os que já tinham sido encontrados, levados para onde estão agora, e lê-se de novo só o
-  trecho que mudou (`scanBlocks`, em `src/webview/livePreview/blocks.ts`). O trecho é achado
-  comparando o que o documento tinha antes com o que tem agora: os blocos que o analisador não
-  refez são os mesmos objetos. Um teste altera documentos de três mil maneiras e compara, a cada
-  uma, com a leitura do documento inteiro.
-- **As cores vão direto aos blocos que estão na tela.** A biblioteca que dá as cores anda pela
-  árvore do documento desde o primeiro bloco até os da tela, a cada alteração e a cada rolagem:
-  perto do fim de um documento de 20 mil linhas são dez mil passos. O editor chega aos blocos da
-  tela pela posição e entrega cada um a essa mesma biblioteca (`src/webview/colouring.ts`), de modo
-  que as cores são as que ela dá; um teste confere isso para trechos quaisquer de um documento.
-- **A contagem dos níveis da árvore** (a proteção contra documentos fundos demais, em
-  `src/shared/parseGuard.ts`) reconhece os blocos pela ordem em que os viu na contagem anterior,
-  antes de procurar cada um numa tabela.
+- **Webviews load only the editor.** The core webview bundle (`webview.js`) is 0.9 MB. Over a
+  hundred code block languages (1.05 MB) live in `languages.js`, loaded on demand only when a
+  document contains a fenced block with a recognized language—after the document is already on
+  screen. Mermaid, PlantUML, and KaTeX are also separate bundles fetched only when a document has a
+  diagram or formula. Because the language bundle is built separately, it must share the exact same
+  runtime instances of core editor packages as `webview.js`; the webview hands those shared packages
+  to `languages.js` when loading it, and the build checks for and fails on any accidental
+  duplication.
+- **Per-edit rescanning touches only changed lines.** Tables, diagrams, formulas, HTML blocks, and
+  foldable sections are not re-scanned across the entire document on each edit: previously parsed
+  blocks are shifted to their new offsets, and only the modified region is rescanned (`scanBlocks` in
+  `src/webview/livePreview/blocks.ts`), identified by comparing the old and new syntax trees so
+  unchanged subtrees stay identical objects. A unit test mutates documents in 3,000 ways and asserts
+  the incremental result matches a full-document scan every time.
+- **Highlighting jumps straight to visible blocks.** By default, the editor library's highlighter
+  walks the syntax tree from the very first block down to the viewport on every edit and scroll—ten
+  thousand steps near the end of a 20,000-line document. Instead, the editor seeks directly to blocks
+  in the viewport and hands each one to the same highlighter (`src/webview/colouring.ts`), producing
+  identical token colors; a test verifies parity across arbitrary document slices.
+- **Tree-depth counting** (the 2,000-level parse guard in `src/shared/parseGuard.ts`) matches
+  unchanged blocks sequentially against the previous pass before falling back to map lookups.
 
-Medido no mesmo computador, com o build de antes e o de depois testados em rodadas alternadas
-(`npm run e2e -- --only="the page of an editor|a long document"`), duas rodadas de cada, a janela
-de teste atrás de outra:
+Measured on the same machine comparing before and after builds across alternating runs
+(`npm run e2e -- --only="the page of an editor|a long document"`), two runs each, with the test
+window behind another window:
 
-| | Antes | Depois |
+| | Before | After |
 |---|---|---|
-| Script que toda página carrega | 1.904 KB | 899 KB |
-| Letra digitada no fim de um documento de 20 mil linhas (669 KB) | 7,1 e 7,2 ms | 4,6 e 4,3 ms |
-| Letra digitada no meio dele | 6,9 e 6,2 ms | 5,2 e 4,6 ms |
-| Letra digitada no começo dele | 2,9 e 3,0 ms | 2,6 e 3,2 ms |
-| Página pronta, documento de 20 mil linhas | 84 e 98 ms | 71 e 81 ms |
-| Página pronta, documento pequeno só de texto (meio de cinco cargas) | 72 e 86 ms | 69 e 85 ms |
-| Página pronta, documento pequeno com um bloco de código | 66 e 79 ms | 61 e 54 ms |
+| Script loaded by every webview | 1,904 KB | 899 KB |
+| Keystroke at end of a 20,000-line doc (669 KB) | 7.1 and 7.2 ms | 4.6 and 4.3 ms |
+| Keystroke in the middle | 6.9 and 6.2 ms | 5.2 and 4.6 ms |
+| Keystroke at the start | 2.9 and 3.0 ms | 2.6 and 3.2 ms |
+| Page ready, 20,000-line doc | 84 and 98 ms | 71 and 81 ms |
+| Page ready, small plain-text doc (median of 5 loads) | 72 and 86 ms | 69 and 85 ms |
+| Page ready, small doc with a code block | 66 and 79 ms | 61 and 54 ms |
 
-O que essas medições não mostram: a carga de uma página pequena quase não mudou. O script chega à
-página em 20 a 50 ms, mais pelo caminho que o VS Code faz para entregar um arquivo do que pelo
-tamanho dele; carregar menos da metade poupa ao navegador ler e guardar um megabyte de texto de
-programa em cada página (isso não foi medido), e pouco tempo. O pacote não ficou menor: os dois
-scripts juntos têm 47 KB a mais do que o script único tinha, porque a página guarda inteiros os
-pacotes que entrega às linguagens. E no fim de um documento de 100 mil linhas uma letra continua levando 23 ms, porque
-ali o analisador da biblioteca gasta sozinho os 20 ms que tem a cada alteração.
+What those numbers don't show: small-page load time barely moved. Fetching the script into the
+webview takes 20–50 ms regardless, dominated by VS Code's webview file-serving pipeline rather than
+file size; loading less than half as much JS saves the browser from parsing and retaining a megabyte
+of code per tab (unmeasured), though little wall time. Total package size did not shrink either: the
+two bundles combined are 47 KB larger than the single bundle was because `webview.js` keeps full
+copies of packages shared with `languages.js`. And at the end of a 100,000-line document, a
+keystroke still takes 23 ms because the library's Markdown parser uses its entire 20 ms per-edit
+budget there.
 
-No fim de um documento de 20 mil linhas, dos cerca de 4,5 ms de uma letra perto de 3 ms são do
-analisador de Markdown da biblioteca, que reaproveita os blocos que não mudaram mas passa por todos
-eles, e o resto é desenhar a linha. `npm run e2e -- --profile=pasta` mostra essa conta função por
-função.
+At the end of a 20,000-line document, out of the ~4.5 ms per keystroke, ~3 ms is spent inside the
+library's Markdown parser walking unchanged blocks, and the rest is rendering the line.
+`npm run e2e -- --profile=dir` breaks down the exact per-function cost.
 
-### Estrutura
+### Structure
 
-| Pasta | Conteúdo |
+| Folder | Contents |
 |---|---|
-| `src/extension.ts`, `src/host/` | Parte que roda no VS Code: registra o editor, sincroniza o documento, abre links, escolhe o idioma, monta o que entra num arrasto, grava os arquivos colados, diz ao editor o que há numa pasta do projeto e que seções um documento tem, repassa os avisos de outras extensões, leva o lugar de um editor para o outro, mantém a rolagem dos dois junta, conta as palavras para a barra de status, mostra a estrutura do documento na barra lateral (`structureView.ts`, com o que não depende do VS Code em `structureModel.ts`), roda o navegador que gera o PDF (`pdf.ts`, o único arquivo que inicia outro programa) e escreve, a pedido, o editor padrão dos arquivos Markdown. |
-| `src/webview/` | O editor em si (CodeMirror 6), que roda dentro da página do editor. |
-| `src/shared/` | O que as duas partes têm em comum: o protocolo de mensagens, os textos, as âncoras dos títulos, o Markdown que as duas leem (`syntax.ts`), com a sintaxe das notas de rodapé, a das fórmulas e o limite de blocos dentro de blocos (`nesting.ts`), a proteção dos analisadores (`parseGuard.ts`), a escrita de Markdown, a escrita de bytes como texto, a contagem de palavras, o ponto do documento que os dois editores mostram juntos, a conta das linhas da tela que leva o editor de texto à linha exata (`screenRows.ts`) e o pareamento das marcas de ênfase no tempo do tamanho do texto (`markPairing.ts`). |
-| `test/` | Testes de unidade, testes dentro do VS Code (`test/e2e`) e a bancada (`test/harness`). |
-| `scripts/` | Build, testes, empacotamento e geração do ícone, só com Node. |
-| `l10n/`, `package.nls*.json` | As traduções: textos usados pelo código e textos do manifesto. |
-| `dist/` | Gerado pelo build: `extension.js` (a parte do VS Code), `webview.js` e `webview.css` (o editor), `languages.js` (as linguagens dos blocos de código, carregadas só quando o documento tem um bloco numa linguagem conhecida), `mermaid.js` e `plantuml/` (os motores de diagramas, carregados só quando o documento tem um diagrama daquela linguagem) e `katex.js` (a biblioteca das fórmulas, com a folha de estilo e as fontes dentro, carregada só quando o documento tem uma fórmula). |
+| `src/extension.ts`, `src/host/` | Extension host code running in Node/VS Code: registers the custom editor, syncs document state, opens links, detects locale, builds drop payloads, saves pasted media, lists workspace files and headings, forwards diagnostics, transfers cursor/scroll on editor switch, drives scroll sync, computes status-bar word counts, powers the Document Structure sidebar view (`structureView.ts`, with VS Code–independent tree logic in `structureModel.ts`), launches the PDF browser (`pdf.ts`, the only file spawning an external process), and updates default-editor associations on request. |
+| `src/webview/` | The visual editor itself (CodeMirror 6), running inside the VS Code webview. |
+| `src/shared/` | Code shared between host and webview: message protocol, UI strings, heading anchors, Markdown parser configuration (`syntax.ts`) with footnotes, math, and block-nesting limits (`nesting.ts`), parse depth guards (`parseGuard.ts`), Markdown serializer, byte-to-text helpers, word counting, scroll-sync target mapping, wrapped screen-row calculation for exact text-editor sync (`screenRows.ts`), and linear-time emphasis delimiter pairing (`markPairing.ts`). |
+| `test/` | Unit tests, VS Code end-to-end tests (`test/e2e`), and the browser harness (`test/harness`). |
+| `scripts/` | Build, test, packaging, and icon generation scripts using Node only. |
+| `l10n/`, `package.nls*.json` | Translations: runtime UI strings and manifest strings. |
+| `dist/` | Build output: `extension.js` (host), `webview.js` and `webview.css` (editor), `languages.js` (code block grammars loaded when needed), `mermaid.js` and `plantuml/` (diagram engines loaded when needed), and `katex.js` (math engine with embedded stylesheet and fonts loaded when needed). |
 
-O documento do VS Code é a única fonte da verdade. O editor mantém uma cópia e as duas partes trocam
-só as alterações; quando duas alterações se cruzam (você digitando enquanto outro programa muda o
-arquivo), a sua é reaplicada sobre a outra, sem perder o que foi digitado.
+VS Code's document model is the single source of truth. The webview holds a mirror copy and both
+sides exchange incremental changes; if concurrent edits cross (typing while an external program
+modifies the file), your local edit is rebased onto the external change without losing keystrokes.
 
-Um arquivo colado vai da página para a extensão em bytes. O VS Code só os entrega assim a uma
-extensão instalada; rodando a partir do código, com `dist` num link simbólico (veja abaixo), ele os
-transforma em texto no caminho. A página descobre qual é o caso com um byte de teste na primeira
-mensagem e, quando os bytes não chegam como bytes, manda os arquivos em base64.
+Pasted files are sent from the webview to the host as raw bytes. VS Code preserves binary messages
+only in installed extensions; when running from source with `dist` symlinked (see below), it
+coerces them to strings in transit. The webview detects this via a probe byte on the initial
+handshake and falls back to base64 transfer when raw bytes aren't preserved.
 
-A página do editor carrega poucos arquivos de propósito. O VS Code entrega os arquivos das páginas de
-extensões por uma fila com um número limitado de pedidos ao mesmo tempo, e os pedidos de uma página
-fechada no meio do carregamento continuam ocupando a fila por algum tempo. Com a biblioteca de
-diagramas dividida em dezenas de arquivos, trocar de aba enquanto um diagrama carregava deixava o
-editor seguinte em branco por vários segundos. Por isso cada script é um arquivo só, e a biblioteca
-das fórmulas leva dentro dela a folha de estilo e as vinte fontes. Se mesmo assim a
-página não iniciar, a extensão percebe e a carrega de novo, até três vezes.
+The webview deliberately loads very few files. VS Code serves extension webview assets through a
+queue with limited concurrency, and cancelled requests from a quickly closed tab occupy queue slots
+for a while. When the diagram library was split across dozens of chunks, switching tabs mid-diagram
+load left the next editor blank for several seconds. Bundling each engine into a single file—and
+embedding KaTeX's stylesheet and 20 fonts inside `katex.js`—avoids this bottleneck. If a webview
+still fails to initialize, the extension detects it and reloads automatically up to three times.
 
-### Traduções
+### Translations
 
-Os textos estão em inglês no código. Cada tradução é um arquivo JSON com o texto em inglês como chave:
+All source strings in code are written in US English. Each translation is a JSON file keyed by the
+English string:
 
-| Arquivo | Conteúdo |
+| File | Contents |
 |---|---|
-| `package.nls.json` | Textos do manifesto em inglês: títulos dos comandos e descrições das configurações. |
-| `package.nls.<idioma>.json` | Os mesmos textos em `pt-br`, `es`, `fr`, `de` e `it`. O VS Code escolhe o arquivo. |
-| `l10n/bundle.l10n.<idioma>.json` | Todos os textos usados pelo código, em `pt-br`, `es`, `fr`, `de` e `it`. |
-| `l10n/bundle.l10n.es-<país>.json` | Só o que o espanhol daquele país diz de outro modo; o restante vem de `bundle.l10n.es.json`. |
+| `package.nls.json` | English manifest strings: command titles and setting descriptions. |
+| `package.nls.<lang>.json` | Same strings in `pt-br`, `es`, `fr`, `de`, and `it`. Loaded automatically by VS Code. |
+| `l10n/bundle.l10n.<lang>.json` | All runtime strings in `pt-br`, `es`, `fr`, `de`, and `it`. |
+| `l10n/bundle.l10n.es-<country>.json` | Only country-specific Spanish overrides; everything else inherits from `bundle.l10n.es.json`. |
 
-No código, um texto é pedido com `l10n.t('Texto em inglês')`, de `src/host/l10n.ts`; os textos da
-página do editor ficam em `src/shared/strings.ts` e chegam a ela já traduzidos. O formato dos arquivos
-é o das traduções do VS Code, mas quem os lê é a extensão, e não `vscode.l10n`: o VS Code carregaria
-um arquivo só, o do idioma de exibição, sem distinguir os países do espanhol. A escolha do idioma e do
-país está em `src/host/locale.ts`.
+In host code, strings are looked up via `l10n.t('English text')` from `src/host/l10n.ts`; webview
+strings live in `src/shared/strings.ts` and are sent pre-translated. While the file format matches
+VS Code's `l10n` format, the extension loads them itself instead of using `vscode.l10n`, because VS
+Code loads only a single display-language bundle without distinguishing Spanish country variants.
+Language and country detection lives in `src/host/locale.ts`.
 
-Para mudar ou acrescentar um texto, altere o código e todos os arquivos `bundle.l10n` completos; nos
-arquivos por país, só se aquele país disser diferente. `npm test` confere que cada tradução tem todos
-os textos e nenhum a mais, que os marcadores (`{0}`, `$`) foram mantidos, que um arquivo por país só
-tem diferenças e que não há caracteres invisíveis (um espaço não separável é escrito como `\u00a0`).
+To add or change a string, update the source code and every full `bundle.l10n` file; update
+country override files only when that country uses a different wording. `npm test` verifies that
+every translation has all keys and no extras, preserves placeholders (`{0}`, `$`), keeps only genuine
+overrides in country files, and contains no stray invisible characters (non-breaking spaces must be
+escaped as `\u00a0`).
 
-### Projeto em pasta sincronizada com a nuvem
+### Project in a cloud-synced folder
 
-Se o projeto fica numa pasta sincronizada (iCloud, Google Drive, OneDrive), deixe `node_modules` e
-`dist` fora dela: crie as duas pastas em outro lugar e, no projeto, links simbólicos com esses nomes.
-`npm run deps` percebe o link e instala no destino dele. Nesse arranjo não rode `npm install` nem
-`npm ci` direto na pasta do projeto, porque eles trocariam o link por uma pasta de verdade.
+If your repository sits inside a cloud-synced folder (iCloud, Google Drive, OneDrive), keep
+`node_modules` and `dist` outside it: create both directories elsewhere and symlink them into the
+project root. `npm run deps` detects the symlink and installs into its target. Under this setup, do
+not run `npm install` or `npm ci` directly in the project folder, as they would replace the symlink
+with a real directory.
 
-### Antes de publicar
+### Before publishing
 
-O `publisher` em `package.json` é `flaviomauro` e a licença é MIT (arquivo `LICENSE`). O passo a passo
-para publicar no Open VSX está em [OPENVSX.md](OPENVSX.md).
+`publisher` in `package.json` is `flaviomauro` and the license is MIT (`LICENSE`). Step-by-step
+instructions for publishing to Open VSX are in [OPENVSX.md](OPENVSX.md).
 
-## Componentes de terceiros
+## Third-party components
 
-O pacote inclui código de bibliotecas de código aberto (CodeMirror, Lezer, Mermaid, PlantUML, KaTeX
-e as dependências delas) e as fontes do KaTeX, que têm licença própria (SIL Open Font License 1.1).
-A lista completa, com as licenças, vai em `dist/THIRD_PARTY_NOTICES.txt` dentro do pacote.
+The packaged extension includes open-source libraries (CodeMirror, Lezer, Mermaid, PlantUML, KaTeX,
+and their dependencies) along with KaTeX's fonts under their own license (SIL Open Font License 1.1).
+The full list and license texts are included in `dist/THIRD_PARTY_NOTICES.txt` inside the package.

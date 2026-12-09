@@ -12,7 +12,7 @@ import * as vscode from 'vscode';
 import { countWords } from '../../src/shared/words';
 
 const EXTENSION_ID = 'flaviomauro.ayvumd';
-const VIEW_TYPE = 'markdownVisual.editor';
+const VIEW_TYPE = 'ayvumd.editor';
 
 interface Snapshot {
   text: string;
@@ -501,14 +501,14 @@ const tests: [string, () => Promise<void>][] = [
     async () => {
       const uri = fileUri('sample.md');
       const document = documentOf(uri);
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => {
         const snapshot = await probe(uri, 'snapshot');
         return snapshot.mode === 'read' && !snapshot.editable;
       }, 'the view is in reading mode');
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'the view is back in editing mode');
-      await vscode.commands.executeCommand('markdownVisual.insertTable');
+      await vscode.commands.executeCommand('ayvumd.insertTable');
       await until(() => document.getText().includes('| Column 1 | Column 2 |'), 'the new table is in the document');
       await inSync(uri);
     },
@@ -546,7 +546,7 @@ const tests: [string, () => Promise<void>][] = [
     async () => {
       const uri = fileUri('other.md');
       await vscode.window.showTextDocument(uri);
-      await vscode.commands.executeCommand('markdownVisual.openVisualEditor');
+      await vscode.commands.executeCommand('ayvumd.openVisualEditor');
       await api.whenReady(uri);
       const snapshot = await probe(uri, 'snapshot');
       assert.equal(snapshot.text, normalized(documentOf(uri)));
@@ -610,7 +610,7 @@ const tests: [string, () => Promise<void>][] = [
       assert.match(scripts[0]!, /^'nonce-[A-Za-z0-9+/=]{16,}'$/);
       assert.match(scripts[1]!, /^https:\/\/[^\s']+\/dist\/$/);
 
-      const settings = vscode.workspace.getConfiguration('markdownVisual');
+      const settings = vscode.workspace.getConfiguration('ayvumd');
       await checkpoint();
       await settings.update('allowRemoteImages', true, vscode.ConfigurationTarget.Global);
       try {
@@ -633,14 +633,14 @@ const tests: [string, () => Promise<void>][] = [
   [
     'a document opens for reading when the setting says so',
     async () => {
-      const settings = vscode.workspace.getConfiguration('markdownVisual');
+      const settings = vscode.workspace.getConfiguration('ayvumd');
       await settings.update('defaultMode', 'read', vscode.ConfigurationTarget.Global);
       try {
         const uri = await open('reading.md');
         const snapshot = await probe(uri, 'snapshot');
         assert.equal(snapshot.mode, 'read');
         assert.equal(snapshot.editable, false);
-        await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+        await vscode.commands.executeCommand('ayvumd.enterEditMode');
         await until(async () => {
           const now = await probe(uri, 'snapshot');
           return now.mode === 'edit' && now.editable;
@@ -992,7 +992,7 @@ const tests: [string, () => Promise<void>][] = [
       const uri = await open('ui.md');
       const document = documentOf(uri);
       const before = document.getText();
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
 
       assert.ok((await query(uri, '.mv-task input')).every((box) => box.disabled), 'task boxes are locked');
@@ -1009,7 +1009,7 @@ const tests: [string, () => Promise<void>][] = [
       assert.equal(document.getText(), before, 'the document did not change');
 
       await open('ui.md');
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
     },
   ],
@@ -1106,7 +1106,7 @@ const tests: [string, () => Promise<void>][] = [
         assert.equal(snapshot.mode, 'read');
         assert.equal(snapshot.editable, false);
 
-        await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+        await vscode.commands.executeCommand('ayvumd.enterEditMode');
         assert.equal((await probe(uri, 'snapshot')).mode, 'read', 'the command does not unlock it');
 
         // A view that changed its copy anyway is put back, and the document is untouched.
@@ -1157,7 +1157,7 @@ const tests: [string, () => Promise<void>][] = [
       const document = documentOf(uri);
       await probe(uri, 'select', { anchor: (await probe(uri, 'snapshot')).text.indexOf('Diagram here.') });
       api.answerPicks(['Class diagram · PlantUML']);
-      await vscode.commands.executeCommand('markdownVisual.insertDiagram');
+      await vscode.commands.executeCommand('ayvumd.insertDiagram');
       await until(() => document.getText().includes('```plantuml\n@startuml\nclass Animal {'), 'the block is in the document');
       await probe(uri, 'select', { anchor: 0 });
       await probe(uri, 'scroll', { at: 0 });
@@ -1249,20 +1249,20 @@ const tests: [string, () => Promise<void>][] = [
 
       await probe(uri, 'select', { anchor: (await place('Link here.')) + 10 });
       api.answerPicks(['setup.md · guide', 'Second Part']);
-      await vscode.commands.executeCommand('markdownVisual.insertDocumentLink');
+      await vscode.commands.executeCommand('ayvumd.insertDocumentLink');
       await until(() => document.getText().includes('Link here.[Second Part](guide/setup.md#second-part)'), 'the link to the section is written');
 
       // Selected words become the text of the link.
       const at = await place('Link here.');
       await probe(uri, 'select', { anchor: at, head: at + 4 });
       api.answerPicks(['other.md', 'The whole document']);
-      await vscode.commands.executeCommand('markdownVisual.insertDocumentLink');
+      await vscode.commands.executeCommand('ayvumd.insertDocumentLink');
       await until(() => document.getText().includes('[Link](other.md) here.'), 'the selection is the text of the link');
 
       // A section of the document itself.
       await probe(uri, 'select', { anchor: await place('To [a section]') });
       api.answerPicks(['links.md · this document', 'Far Away']);
-      await vscode.commands.executeCommand('markdownVisual.insertDocumentLink');
+      await vscode.commands.executeCommand('ayvumd.insertDocumentLink');
       await until(() => document.getText().includes('[Far Away](#far-away)To [a section]'), 'a section of the same document needs no path');
       await inSync(uri);
 
@@ -1270,7 +1270,7 @@ const tests: [string, () => Promise<void>][] = [
       const setup = await open('guide/setup.md');
       await probe(setup, 'select', { anchor: normalized(documentOf(setup)).indexOf('Here.') + 5 });
       api.answerPicks(['links.md', 'Far Away']);
-      await vscode.commands.executeCommand('markdownVisual.insertDocumentLink');
+      await vscode.commands.executeCommand('ayvumd.insertDocumentLink');
       await until(() => documentOf(setup).getText().includes('Here.[Far Away](../links.md#far-away)'), 'the path leads out of the folder');
       await inSync(setup);
       api.answerPicks([]);
@@ -1341,10 +1341,10 @@ const tests: [string, () => Promise<void>][] = [
       await vscode.commands.executeCommand('notifications.clearAll');
 
       // Reading mode takes no drop.
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
       assert.equal(await drop({ 'text/uri-list': 'https://example.org/page' }), false);
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'the view is back in editing mode');
 
       assert.deepEqual(files(), before, 'nothing was copied into the workspace or written next to the document');
@@ -1453,11 +1453,11 @@ const tests: [string, () => Promise<void>][] = [
       }
 
       // Reading mode takes no paste.
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
       await paste({ files: [{ ...picture, name: 'while-reading.png' }] });
       await unchanged('while-reading.png', 'nothing is pasted while reading');
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'the view is back in editing mode');
 
       // And with everything as it was, files are pasted again.
@@ -1529,7 +1529,7 @@ const tests: [string, () => Promise<void>][] = [
       await until(() => document.getText().startsWith('# Clipboard x\n'), 'text copied in VS Code is pasted as text');
 
       // And everything, when the setting of the extension is off.
-      const own = vscode.workspace.getConfiguration('markdownVisual');
+      const own = vscode.workspace.getConfiguration('ayvumd');
       await own.update('pasteAsMarkdown', false, user);
       try {
         await select('# Clipboard x');
@@ -1546,7 +1546,7 @@ const tests: [string, () => Promise<void>][] = [
       api.useClipboard('**as it is** <b>');
       try {
         await select('Here:');
-        await vscode.commands.executeCommand('markdownVisual.pasteAsPlainText');
+        await vscode.commands.executeCommand('ayvumd.pasteAsPlainText');
         await written('Here:**as it is** <b>https', 'the command pastes the text unchanged');
       } finally {
         api.useClipboard();
@@ -1568,7 +1568,7 @@ const tests: [string, () => Promise<void>][] = [
       const lineOf = async (text: string): Promise<number> => (await probe(uri, 'snapshot')).text.split('\n').indexOf(text) + 1;
 
       api.answerPicks(['Second Section']);
-      await vscode.commands.executeCommand('markdownVisual.goToHeading');
+      await vscode.commands.executeCommand('ayvumd.goToHeading');
       assert.equal(api.lastPick()?.placeHolder, 'Select the heading to go to');
       assert.deepEqual(api.lastPick()?.labels, ['Outline', 'Second Section', 'Deep Part'], 'every heading is listed, in the order of the document');
       assert.deepEqual(api.lastPick()?.indents, [0, 3, 6], 'each one set in according to its level');
@@ -1582,7 +1582,7 @@ const tests: [string, () => Promise<void>][] = [
       const end = (await probe(uri, 'snapshot')).text.length;
       await probe(uri, 'type', { text: '\n## Just Typed\n', at: end, flush: false });
       api.answerPicks(['Just Typed']);
-      await vscode.commands.executeCommand('markdownVisual.goToHeading');
+      await vscode.commands.executeCommand('ayvumd.goToHeading');
       assert.deepEqual(api.lastPick()?.labels, ['Outline', 'Second Section', 'Deep Part', 'Just Typed']);
       await until(async () => (await cursor()).before === '## Just Typed', 'the cursor is on the heading typed a moment ago');
 
@@ -1624,12 +1624,12 @@ const tests: [string, () => Promise<void>][] = [
       assert.equal(api.structure().message, '');
 
       // The command brings the view in sight, and the editor stays the one in front.
-      await vscode.commands.executeCommand('markdownVisual.showStructure');
+      await vscode.commands.executeCommand('ayvumd.showStructure');
       await until(() => api.structure().visible, 'the view of the structure is in sight');
       assert.deepEqual(api.structure().items, LISTED, 'with the side bar in use, the editor is still the one in front');
 
       // A heading chosen in the view is shown at the top of the editor, with the cursor on it.
-      await vscode.commands.executeCommand('markdownVisual.revealHeading', 3, lineOf('## Second Part'), 'Second Part');
+      await vscode.commands.executeCommand('ayvumd.revealHeading', 3, lineOf('## Second Part'), 'Second Part');
       await at('## Second Part', 'the heading chosen is at the top of the editor, with the cursor at its end');
       await until(() => api.structure().selected.includes('Second Part'), 'and it is the one selected in the view');
 
@@ -1641,7 +1641,7 @@ const tests: [string, () => Promise<void>][] = [
 
       // What was typed a moment ago, and not yet sent to the document, is found.
       await probe(uri, 'type', { text: '\n## Just Typed\n', at: normalized(document).length, flush: false });
-      await vscode.commands.executeCommand('markdownVisual.revealHeading', 4, 0, 'Just Typed');
+      await vscode.commands.executeCommand('ayvumd.revealHeading', 4, 0, 'Just Typed');
       await at('## Just Typed', 'a heading typed a moment ago is gone to', false);
       await until(() => api.structure().items.includes('  Just Typed'), 'and the view lists it');
 
@@ -1655,7 +1655,7 @@ const tests: [string, () => Promise<void>][] = [
         })(),
       );
       await inSync(uri);
-      await vscode.commands.executeCommand('markdownVisual.revealHeading', 1, stale, 'First Part');
+      await vscode.commands.executeCommand('ayvumd.revealHeading', 1, stale, 'First Part');
       await at('## First Part', 'a heading that moved since it was listed is gone to where it is now');
       await until(() => api.structure().items[0] === 'Before All', 'the view lists the heading written at the top');
       assert.deepEqual(api.structure().items, ['Before All', 'Structure', '  First Part', '    Detail', '  Second Part', '  Just Typed']);
@@ -1663,7 +1663,7 @@ const tests: [string, () => Promise<void>][] = [
       // Run with anything that is not a heading of a list, the command does nothing.
       const before = await cursor();
       for (const wrong of [[], ['x'], [-1, 0, 'a'], [0, 1.5, 'a'], [0, 0], [0, 0, 7], [Number.NaN, 0, 'a']] as unknown[][]) {
-        await vscode.commands.executeCommand('markdownVisual.revealHeading', ...wrong);
+        await vscode.commands.executeCommand('ayvumd.revealHeading', ...wrong);
       }
       await new Promise((resolve) => setTimeout(resolve, 300));
       assert.deepEqual(await cursor(), before, 'the editor is where it was');
@@ -1717,7 +1717,7 @@ const tests: [string, () => Promise<void>][] = [
         // The list of fixes offers what the other extension offers for the word at the cursor.
         await probe(uri, 'select', { anchor: (await probe(uri, 'snapshot')).text.indexOf('mispeled') + 3 });
         api.answerPicks(['Replace with "misspelled"']);
-        await vscode.commands.executeCommand('markdownVisual.quickFix');
+        await vscode.commands.executeCommand('ayvumd.quickFix');
         assert.equal(api.lastPick()?.placeHolder, 'Select the fix to apply');
         assert.deepEqual(api.lastPick()?.labels, ['Replace with "misspelled"', 'Replace with "mislabeled"']);
         await until(() => document.getText().includes('Now: A misspelled word and anuther one.'), 'the fix chosen is applied to the document');
@@ -1728,7 +1728,7 @@ const tests: [string, () => Promise<void>][] = [
         const asked = api.lastPick();
         await probe(uri, 'select', { anchor: (await probe(uri, 'snapshot')).text.indexOf('anuther') + 2 });
         api.answerPicks(['(nothing)']);
-        await vscode.commands.executeCommand('markdownVisual.quickFix');
+        await vscode.commands.executeCommand('ayvumd.quickFix');
         assert.equal(api.lastPick(), asked, 'no list was shown');
         api.answerPicks([]);
         await vscode.commands.executeCommand('notifications.clearAll');
@@ -1892,11 +1892,11 @@ const tests: [string, () => Promise<void>][] = [
       // What the user chose for other files is not the extension's to change.
       await choose({ '*.csv': 'default' }, Global);
       try {
-        assert.equal(await vscode.commands.executeCommand('markdownVisual.setAsDefaultEditor'), true);
+        assert.equal(await vscode.commands.executeCommand('ayvumd.setAsDefaultEditor'), true);
         assert.deepEqual(written().globalValue, { '*.csv': 'default', ...visual });
         assert.equal(written().workspaceValue, undefined, 'only the setting of the user is written');
         assert.equal(await opensIn(), VIEW_TYPE);
-        assert.equal(await vscode.commands.executeCommand('markdownVisual.setAsDefaultEditor'), true, 'asked again, it stays');
+        assert.equal(await vscode.commands.executeCommand('ayvumd.setAsDefaultEditor'), true, 'asked again, it stays');
         assert.deepEqual(written().globalValue, { '*.csv': 'default', ...visual });
         // What asks for the text of a document still gets the text editor: other extensions do, with this call...
         const activeInput = (): unknown => vscode.window.tabGroups.activeTabGroup.activeTab?.input;
@@ -1914,13 +1914,13 @@ const tests: [string, () => Promise<void>][] = [
         await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
         await until(() => !(activeInput() instanceof vscode.TabInputTextDiff), 'the comparison is closed');
 
-        assert.equal(await vscode.commands.executeCommand('markdownVisual.unsetAsDefaultEditor'), true);
+        assert.equal(await vscode.commands.executeCommand('ayvumd.unsetAsDefaultEditor'), true);
         assert.deepEqual(written().globalValue, { '*.csv': 'default' });
         assert.equal(await opensIn(), 'text');
 
         // A workspace with a choice of its own comes first: the user's is written and decides nothing here.
         await choose({ '*.md': 'default' }, Workspace);
-        assert.equal(await vscode.commands.executeCommand('markdownVisual.setAsDefaultEditor'), false);
+        assert.equal(await vscode.commands.executeCommand('ayvumd.setAsDefaultEditor'), false);
         assert.deepEqual(written().globalValue, { '*.csv': 'default', ...visual });
         assert.deepEqual(written().workspaceValue, { '*.md': 'default' }, 'the setting of the workspace is left alone');
         assert.equal(await opensIn(), 'text');
@@ -1928,20 +1928,20 @@ const tests: [string, () => Promise<void>][] = [
         assert.equal(await opensIn(), VIEW_TYPE, 'without it, the choice of the user counts');
         // The other way around: the workspace asks for the visual editor, and the user cannot undo that from here.
         await choose({ '*.md': VIEW_TYPE }, Workspace);
-        assert.equal(await vscode.commands.executeCommand('markdownVisual.unsetAsDefaultEditor'), false);
+        assert.equal(await vscode.commands.executeCommand('ayvumd.unsetAsDefaultEditor'), false);
         assert.deepEqual(written().globalValue, { '*.csv': 'default' });
         assert.equal(await opensIn(), VIEW_TYPE);
         await choose(undefined, Workspace);
 
         // With nothing else in it, the setting goes away instead of staying empty.
         await choose(visual, Global);
-        assert.equal(await vscode.commands.executeCommand('markdownVisual.unsetAsDefaultEditor'), true);
+        assert.equal(await vscode.commands.executeCommand('ayvumd.unsetAsDefaultEditor'), true);
         assert.equal(written().globalValue, undefined);
         assert.equal(await opensIn(), 'text');
 
         // The setting names an editor: one VS Code does not have, as this one after the extension
         // is uninstalled, leaves the file to the text editor.
-        await choose({ '*.md': 'markdownVisual.uninstalled' }, Global);
+        await choose({ '*.md': 'ayvumd.uninstalled' }, Global);
         assert.equal(await opensIn(), 'text');
       } finally {
         await choose(undefined, Workspace);
@@ -1976,7 +1976,7 @@ const tests: [string, () => Promise<void>][] = [
       };
       /** The text editor of the document, once "Open in Text Editor" has put it in front. */
       const textEditor = async (): Promise<vscode.TextEditor> => {
-        await vscode.commands.executeCommand('markdownVisual.openTextEditor');
+        await vscode.commands.executeCommand('ayvumd.openTextEditor');
         await until(() => {
           const input = vscode.window.tabGroups.activeTabGroup.activeTab?.input;
           return input instanceof vscode.TabInputText && vscode.window.activeTextEditor?.document === document;
@@ -1990,7 +1990,7 @@ const tests: [string, () => Promise<void>][] = [
       text.selection = new vscode.Selection(122, 9, 120, 4);
       text.revealRange(new vscode.Range(100, 0, 100, 0), vscode.TextEditorRevealType.AtTop);
       const first = await firstShown(text, 100);
-      await vscode.commands.executeCommand('markdownVisual.openVisualEditor');
+      await vscode.commands.executeCommand('ayvumd.openVisualEditor');
       await api.whenReady(uri);
       await visualAt(offsetOf(122, 9), offsetOf(120, 4), first);
 
@@ -2011,7 +2011,7 @@ const tests: [string, () => Promise<void>][] = [
 
       // Back and forth without moving: each editor returns to where it was, however many times.
       for (let round = 1; round <= 2; round++) {
-        await vscode.commands.executeCommand('markdownVisual.openVisualEditor');
+        await vscode.commands.executeCommand('ayvumd.openVisualEditor');
         await visualAt(offsetOf(274, 3), offsetOf(272, 1), top);
         opened = await textEditor();
         assert.deepEqual(selectionOf(opened), [274, 3, 272, 1]);
@@ -2026,7 +2026,7 @@ const tests: [string, () => Promise<void>][] = [
         opened.selection = new vscode.Selection(10, 2, 10, 2);
         opened.revealRange(new vscode.Range(140, 0, 140, 0), vscode.TextEditorRevealType.AtTop);
         assert.equal(await firstShown(opened, 140), 140);
-        await vscode.commands.executeCommand('markdownVisual.openVisualEditor');
+        await vscode.commands.executeCommand('ayvumd.openVisualEditor');
         const shown = await visualAt(offsetOf(10, 2), offsetOf(10, 2), 140);
         opened = await textEditor();
         assert.deepEqual(selectionOf(opened), [10, 2, 10, 2]);
@@ -2246,14 +2246,14 @@ const tests: [string, () => Promise<void>][] = [
       assert.equal(document.getText().includes('DISCARDED'), false, 'and gives up what was typed');
 
       // Reading.
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
       assert.equal(await rows(), 12, 'in reading mode the properties are still shown');
       assert.equal((await query(uri, `${FRONT_MATTER} .mv-menu-button`)).length, 0, 'without a menu');
       assert.ok((await boxes()).every((box) => box.disabled), 'with the check box locked');
       await act(uri, 'click', { selector: property(0, PROPERTY_VALUE), events: ['mousedown'] });
       assert.equal(await editingCell(uri), null, 'and a field does not open');
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
       await inSync(uri);
 
@@ -2271,7 +2271,7 @@ const tests: [string, () => Promise<void>][] = [
       const document = documentOf(uri);
       assert.equal((await probe(uri, 'snapshot')).properties, 0);
 
-      await vscode.commands.executeCommand('markdownVisual.insertFrontMatter');
+      await vscode.commands.executeCommand('ayvumd.insertFrontMatter');
       await until(
         () => document.getText() === '---\nproperty:\n---\n\n# No front matter\n\nText.\n',
         'the front matter is written above the first line, with an empty line between them',
@@ -2286,7 +2286,7 @@ const tests: [string, () => Promise<void>][] = [
       assert.equal(await editingCell(uri), null, 'Enter in the last field leaves the table');
       assert.equal((await query(uri, property(0, PROPERTY_VALUE)))[0]?.text, 'Notes: one', 'and is shown without them');
 
-      await vscode.commands.executeCommand('markdownVisual.insertFrontMatter');
+      await vscode.commands.executeCommand('ayvumd.insertFrontMatter');
       await until(async () => (await editingCell(uri)) === '0,0', 'asked again, the command goes to the first field');
       assert.equal(document.getText().split('---').length, 3, 'and writes no second front matter');
 
@@ -2391,7 +2391,7 @@ const tests: [string, () => Promise<void>][] = [
 
       // Reading: the notes the text refers to are at the end of the page, in the order of their
       // numbers, and a plain click is enough.
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
       await probe(uri, 'scroll', { at: 0 });
       await until(async () => (await lit()) === '', 'no line is lit', 5_000);
@@ -2416,7 +2416,7 @@ const tests: [string, () => Promise<void>][] = [
       await click(NUMBER, 1, false);
       await until(async () => (await lit()).startsWith('A first'), 'and a plain click on its number leads back');
       await until(() => inView(claims), 'to the text');
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
       assert.equal((await query(uri, '.mv-footnotes')).length, 0, 'edited, each note is where it is written');
       assert.equal(document.getText(), before, 'none of this changed the document');
@@ -2586,7 +2586,7 @@ const tests: [string, () => Promise<void>][] = [
 
       // The settings of VS Code are followed. The list "/" opens has a switch of its own.
       assert.deepEqual(await settings(), { onType: true, acceptOnEnter: true, paths: true, slash: true, math: true });
-      const own = vscode.workspace.getConfiguration('markdownVisual');
+      const own = vscode.workspace.getConfiguration('ayvumd');
       await own.update('slashCommands', false, vscode.ConfigurationTarget.Global);
       try {
         await until(async () => !(await settings()).slash, 'the editor is told that "/" is off');
@@ -3040,7 +3040,7 @@ const tests: [string, () => Promise<void>][] = [
 
       // Where nothing is edited, the whole line of a summary opens and closes its section, a block
       // does not open and a plain click follows its link.
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
       const summary = (index: number): Promise<unknown> => act(uri, 'click', { selector: '.mv-details-summary', index, events: ['mousedown'] });
       await summary(0);
@@ -3055,7 +3055,7 @@ const tests: [string, () => Promise<void>][] = [
       await summary(0);
       await until(async () => (await tables()) === 1, 'and the section closes again');
       unchanged('none of this changed the document');
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
 
       // A section typed by hand is open while it is written, and stays open.
@@ -3192,13 +3192,13 @@ const tests: [string, () => Promise<void>][] = [
       assert.equal(/onclick|<span/.test(page), false, 'with nothing of the document but what is on the list');
 
       // Where nothing is edited, a click opens nothing.
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
       assert.equal((await found('.mv-html-block'))[0]?.title, '', 'what is drawn does not offer to be edited');
       await act(uri, 'click', { selector: '.mv-html-table td', index: 0, events: ['mousedown'] });
       assert.equal(await count('.mv-html-live'), 0);
       assert.equal(await count('.mv-html-block'), 3);
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
       assert.equal((await probe(uri, 'snapshot')).violations, 0, 'none of this broke a rule of the page');
 
@@ -3568,20 +3568,20 @@ const tests: [string, () => Promise<void>][] = [
       const LIST = '- [Install](#install)\n  - [On Linux](#on-linux)\n- [Use it](#use-it)';
       // This is about the command: the setting that has the list follow the headings by itself
       // is turned off, and that it then stays as it is until asked is part of what is checked.
-      const own = vscode.workspace.getConfiguration('markdownVisual');
+      const own = vscode.workspace.getConfiguration('ayvumd');
       await own.update('updateTableOfContents', false, vscode.ConfigurationTarget.Global);
       await new Promise((resolve) => setTimeout(resolve, 300)); // the page is told of the setting
 
       // Asked for under the title: the headings that come after the cursor, between the two marks.
       await probe(uri, 'select', { anchor: before.indexOf('Intro.') });
-      await vscode.commands.executeCommand('markdownVisual.tableOfContents');
+      await vscode.commands.executeCommand('ayvumd.tableOfContents');
       const written = before.replace('Intro.\n', `Intro.\n\n${marked(LIST)}\n`);
       await until(() => text() === written, 'the list is written below the line of the cursor, the title left out of it');
       await until(async () => (await query(uri, '.mv-link')).map((link) => link.text).join() === 'Install,On Linux,Use it', 'and drawn as a list of links');
       assert.equal(await notice(), '', 'nothing needs saying about what is seen being written');
 
       // Asked again with nothing changed: nothing is written, and the user is told why.
-      await vscode.commands.executeCommand('markdownVisual.tableOfContents');
+      await vscode.commands.executeCommand('ayvumd.tableOfContents');
       await until(async () => (await notice()) === 'The table of contents is already up to date.', 'the user is told it is up to date');
       await inSync(uri);
       assert.equal(text(), written);
@@ -3592,7 +3592,7 @@ const tests: [string, () => Promise<void>][] = [
       await until(() => text().includes('### On a Mac') && text().endsWith('## Last one\n'), 'the headings are changed');
       await new Promise((resolve) => setTimeout(resolve, 1500)); // longer than the list takes to follow, where it does
       assert.ok(text().includes(marked(LIST)), 'with the setting off, the list does not follow by itself');
-      await vscode.commands.executeCommand('markdownVisual.tableOfContents');
+      await vscode.commands.executeCommand('ayvumd.tableOfContents');
       const UPDATED = '- [Install](#install)\n  - [On a Mac](#on-a-mac)\n- [Use it](#use-it)\n- [Last one](#last-one)';
       await until(() => text().includes(marked(UPDATED)), 'the list says what the headings now say');
       await until(async () => (await notice()) === 'Table of contents updated.', 'and the user is told, as the list may be out of sight');
@@ -3609,13 +3609,13 @@ const tests: [string, () => Promise<void>][] = [
       }
 
       // What is read only is not written to: in reading mode the command does nothing.
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'reading mode');
       const reading = text();
-      await vscode.commands.executeCommand('markdownVisual.tableOfContents');
+      await vscode.commands.executeCommand('ayvumd.tableOfContents');
       await checkpoint();
       assert.equal(text(), reading, 'the list is left as it is');
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
 
       // From the list of "/": a table of contents where the cursor is, whatever the document has.
@@ -3638,7 +3638,7 @@ const tests: [string, () => Promise<void>][] = [
       await inSync(uri);
       // And the command brings both up to date.
       await probe(uri, 'type', { text: '\n## Appendix\n', at: text().length });
-      await vscode.commands.executeCommand('markdownVisual.tableOfContents');
+      await vscode.commands.executeCommand('ayvumd.tableOfContents');
       await until(() => text().split('- [Appendix](#appendix)').length === 3, 'each of the two lists the new heading');
       assert.equal((await probe(uri, 'snapshot')).violations, 0, 'none of this broke a rule of the page');
       await own.update('updateTableOfContents', undefined, vscode.ConfigurationTarget.Global);
@@ -3655,7 +3655,7 @@ const tests: [string, () => Promise<void>][] = [
     'a table of contents follows the headings as they are typed, a moment later and without a word',
     async () => {
       // As the extension comes: an earlier test that failed may have left the setting off.
-      const own = vscode.workspace.getConfiguration('markdownVisual');
+      const own = vscode.workspace.getConfiguration('ayvumd');
       await own.update('updateTableOfContents', undefined, vscode.ConfigurationTarget.Global);
       const uri = await open('toc.md');
       const document = documentOf(uri);
@@ -3673,7 +3673,7 @@ const tests: [string, () => Promise<void>][] = [
 
       // A table of contents under the title, written by the command.
       await probe(uri, 'select', { anchor: before.indexOf('Intro.') });
-      await vscode.commands.executeCommand('markdownVisual.tableOfContents');
+      await vscode.commands.executeCommand('ayvumd.tableOfContents');
       await until(() => text().includes(list(INSTALL, LINUX, USE)), 'the list is written');
       await inSync(uri);
 
@@ -3745,7 +3745,7 @@ const tests: [string, () => Promise<void>][] = [
         await probe(uri, 'type', { text: '\n## Off\n', at: text().length });
         await pause(LONGER);
         assert.ok(!text().includes('(#off)'), 'with the setting off, the list does not follow');
-        await vscode.commands.executeCommand('markdownVisual.tableOfContents');
+        await vscode.commands.executeCommand('ayvumd.tableOfContents');
         await until(() => text().includes('- [Off](#off)'), 'and the command still writes it');
         await until(async () => (await notice()) === 'Table of contents updated.', 'saying so');
       } finally {
@@ -3849,7 +3849,7 @@ const tests: [string, () => Promise<void>][] = [
         await settings.update('macros', undefined, vscode.ConfigurationTarget.Global);
       }
       await shown(IN_TEXT, 'ready,ready,error,error', 'and no longer once it is taken away');
-      const MATH = 'markdownVisual.math';
+      const MATH = 'ayvumd.math';
       /** What VS Code is told about a right click on the first line: what its menu offers goes by it. */
       const rightClick = (): Promise<Record<string, unknown>> => api.request(uri, 'context', { selector: '.cm-line', index: 0 }) as Promise<Record<string, unknown>>;
       assert.equal((await rightClick())[MATH], true, 'a right click says that formulas are read');
@@ -3881,7 +3881,7 @@ const tests: [string, () => Promise<void>][] = [
       // The command writes the marks of a formula below the line of the cursor, ready to be typed in.
       await inSync(uri);
       await probe(uri, 'select', { anchor: at('The end.') });
-      await vscode.commands.executeCommand('markdownVisual.insertMath');
+      await vscode.commands.executeCommand('ayvumd.insertMath');
       await ends('The end.\n\n$$\n\n$$\n', 'the command writes a formula below the line of the cursor');
       await inSync(uri);
       assert.equal(await cursor(), text().length - '\n$$\n'.length, 'and leaves the cursor between its marks');
@@ -3901,16 +3901,16 @@ const tests: [string, () => Promise<void>][] = [
 
       // Where nothing is edited a formula does not open, and the command writes nothing.
       await probe(uri, 'select', { anchor: 0 });
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
       const reading = text();
       assert.equal((await found(OWN_LINES))[0]?.title, '', 'a formula does not offer to be edited');
       await act(uri, 'click', { selector: OWN_LINES, index: 0, events: ['mousedown'] });
-      await vscode.commands.executeCommand('markdownVisual.insertMath');
+      await vscode.commands.executeCommand('ayvumd.insertMath');
       await checkpoint();
       assert.equal(await count(LIVE), 0, 'and does not open');
       assert.equal(text(), reading, 'nothing is written');
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
 
       await inSync(uri);
@@ -3930,16 +3930,16 @@ const tests: [string, () => Promise<void>][] = [
       const document = documentOf(uri);
       const text = (): string => normalized(document);
       const before = text();
-      const MODE = 'markdownVisual.mode';
-      const LINK = 'markdownVisual.link';
+      const MODE = 'ayvumd.mode';
+      const LINK = 'ayvumd.link';
       // Whether formulas are read in the document: what writes one is offered only where they are.
-      const MATH = 'markdownVisual.math';
+      const MATH = 'ayvumd.math';
       /** What VS Code is told about a right click on the n-th element that matches. */
       const context = (selector: string, index = 0): Promise<Record<string, string | boolean>> =>
         api.request(uri, 'context', { selector, index }) as Promise<Record<string, string | boolean>>;
       /** The command VS Code runs for an entry of its menu: it hands it what the page said, and the editor it was said in. */
       const fromMenu = (command: string, said: Record<string, unknown>): Thenable<unknown> =>
-        vscode.commands.executeCommand(`markdownVisual.${command}`, { ...said, webview: VIEW_TYPE });
+        vscode.commands.executeCommand(`ayvumd.${command}`, { ...said, webview: VIEW_TYPE });
       await probe(uri, 'select', { anchor: 0 });
       await probe(uri, 'scroll', { at: 0 });
       await probe(uri, 'settle');
@@ -3962,12 +3962,12 @@ const tests: [string, () => Promise<void>][] = [
       try {
         await fromMenu('copyLinkAddress', toDocument);
         await probe(uri, 'select', { anchor: text().length });
-        await vscode.commands.executeCommand('markdownVisual.pasteAsPlainText');
+        await vscode.commands.executeCommand('ayvumd.pasteAsPlainText');
         await until(() => text() === `${before}other.md`, 'the address of the link was copied');
         // Run without a link to act on, as from a key binding, the commands do nothing.
-        await vscode.commands.executeCommand('markdownVisual.copyLinkAddress');
+        await vscode.commands.executeCommand('ayvumd.copyLinkAddress');
         await fromMenu('copyLinkAddress', { [LINK]: 42 });
-        await vscode.commands.executeCommand('markdownVisual.pasteAsPlainText');
+        await vscode.commands.executeCommand('ayvumd.pasteAsPlainText');
         await until(() => text() === `${before}other.mdother.md`, 'what was copied is still there');
       } finally {
         api.useClipboard(undefined);
@@ -3979,18 +3979,18 @@ const tests: [string, () => Promise<void>][] = [
       await probe(uri, 'select', { anchor: 0 });
       await probe(uri, 'scroll', { at: 0 }); // what was pasted at the end took the view there
       assert.ok((await probe(uri, 'snapshot')).topLine < second);
-      await vscode.commands.executeCommand('markdownVisual.openLink');
+      await vscode.commands.executeCommand('ayvumd.openLink');
       assert.ok((await probe(uri, 'snapshot')).topLine < second, 'without a link, nothing is followed');
       await fromMenu('openLink', toSection);
       await until(async () => Math.abs((await probe(uri, 'snapshot')).topLine - second) <= 1, 'the section the link names is at the top of the view');
 
       // Where nothing is edited the page says so, and the link is still followed: to another document.
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
       await probe(uri, 'scroll', { at: 0 });
       const reading = await context('.cm-line .mv-link', 0);
       assert.deepEqual(reading, { [MODE]: 'read', webviewSection: 'text', [MATH]: true, [LINK]: 'other.md' });
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
       assert.equal((await probe(uri, 'snapshot')).violations, 0, 'none of this broke a rule of the page');
 
@@ -4042,7 +4042,7 @@ const tests: [string, () => Promise<void>][] = [
       await probe(uri, 'select', { anchor: 0 });
       await probe(uri, 'scroll', { at: 0 });
       await probe(uri, 'settle');
-      await vscode.commands.executeCommand('markdownVisual.unfoldAll');
+      await vscode.commands.executeCommand('ayvumd.unfoldAll');
       await foldedAre([], 'nothing is folded in a document just opened');
 
       // In the margin, a mark for each heading that has something under it, of the size of its heading.
@@ -4094,13 +4094,13 @@ const tests: [string, () => Promise<void>][] = [
       unchanged('nor do the keys change the document');
 
       // The commands fold every heading and unfold them all.
-      await vscode.commands.executeCommand('markdownVisual.unfoldAll');
+      await vscode.commands.executeCommand('ayvumd.unfoldAll');
       await foldedAre([], 'everything is unfolded');
-      await vscode.commands.executeCommand('markdownVisual.foldAll');
+      await vscode.commands.executeCommand('ayvumd.foldAll');
       await foldedAre(['# Folds', '## First', '### Deeper', '## Second'], 'every heading is folded');
       assert.deepEqual((await lines()).filter((line) => line !== ''), ['# Folds…'], 'the title is all that is left in sight');
       // A link to a section that is out of sight opens what hides it, and leaves the rest folded.
-      await vscode.commands.executeCommand('markdownVisual.openLink', { 'markdownVisual.link': '#second', webview: VIEW_TYPE });
+      await vscode.commands.executeCommand('ayvumd.openLink', { 'ayvumd.link': '#second', webview: VIEW_TYPE });
       await foldedAre(['## First', '### Deeper', '## Second'], 'a link to a hidden section opens what hides it');
       // So does a cursor put inside what is hidden, as a search does.
       await probe(uri, 'select', { anchor: at('First text.') + 3 });
@@ -4143,18 +4143,18 @@ const tests: [string, () => Promise<void>][] = [
       await foldedAre(['## First'], 'shown again, the page folds what was folded');
 
       // Where nothing is edited the marks fold all the same: folding changes nothing in the document.
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await snapshot()).mode === 'read', 'the view is in reading mode');
       const reading = text();
       await probe(uri, 'scroll', { at: 0 });
       await act(uri, 'click', { selector: MARK, index: 1, events: ['mousedown'] });
       await foldedAre([], 'a click on the mark unfolds in reading mode');
-      await vscode.commands.executeCommand('markdownVisual.foldAll');
+      await vscode.commands.executeCommand('ayvumd.foldAll');
       await foldedAre(['# Folds', '## First', '### Deeper', '## Second!'], 'and the command folds');
-      await vscode.commands.executeCommand('markdownVisual.unfoldAll');
+      await vscode.commands.executeCommand('ayvumd.unfoldAll');
       await foldedAre([], 'and unfolds');
       assert.equal(text(), reading);
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await snapshot()).mode === 'edit', 'back to editing');
       assert.equal((await snapshot()).violations, 0, 'none of this broke a rule of the page');
 
@@ -4231,10 +4231,10 @@ const tests: [string, () => Promise<void>][] = [
       await says('Words: 1,215 · 6 min read', 'back to the language VS Code is shown in');
 
       // Where nothing is edited the words are told all the same.
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
       assert.equal(api.wordCount()?.text, 'Words: 1,215 · 6 min read');
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
 
       // The item is about the visual editor in front: with a text editor there, it is gone.
@@ -4546,7 +4546,7 @@ const tests: [string, () => Promise<void>][] = [
       ].join('\n');
 
       // The command is one of the extension, for a document that is edited or only read.
-      assert.ok((await vscode.commands.getCommands(true)).includes('markdownVisual.copyAsFormattedText'));
+      assert.ok((await vscode.commands.getCommands(true)).includes('ayvumd.copyAsFormattedText'));
 
       // With nothing selected: the whole document, without its front matter. The address of a
       // link by reference is the one the document defines; a link to a file of the project is text.
@@ -4573,10 +4573,10 @@ const tests: [string, () => Promise<void>][] = [
       assert.equal(part.html, `<p>${paragraph}</p>`);
 
       // Where nothing is edited it is copied all the same.
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
       assert.deepEqual(await copied(), part);
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
 
       // Pasted back into the editor, such a copy is the Markdown it was made from...
@@ -4627,7 +4627,7 @@ const tests: [string, () => Promise<void>][] = [
       const unasked = (): Promise<string> => api.request(uri, 'exportPage', { name: 'export' }) as Promise<string>;
 
       // The command is one of the extension.
-      assert.ok((await vscode.commands.getCommands(true)).includes('markdownVisual.exportHtml'));
+      assert.ok((await vscode.commands.getCommands(true)).includes('ayvumd.exportHtml'));
 
       // A page put together without the extension having been asked for an export is given no
       // file of the project: its picture stays the path the document has for it.
@@ -4636,7 +4636,7 @@ const tests: [string, () => Promise<void>][] = [
       // Asked for, the page is saved where the user says. Nobody is there to say: the test does.
       const target = fileUri('exported.html');
       api.answerSaves([target]);
-      await vscode.commands.executeCommand('markdownVisual.exportHtml');
+      await vscode.commands.executeCommand('ayvumd.exportHtml');
       const page = await saved(target);
 
       // What a browser needs to open it by itself: the language and the name the front matter
@@ -4742,14 +4742,14 @@ const tests: [string, () => Promise<void>][] = [
       assert.ok((await unasked()).includes('<img src="img/pixel.png" alt="A picture">'), 'the leave to read files ended with the export');
 
       // Where nothing is edited, the document is exported all the same, and is the same page.
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
       const again = fileUri('exported in reading.html');
       api.answerSaves([again]);
-      await vscode.commands.executeCommand('markdownVisual.exportHtml');
+      await vscode.commands.executeCommand('ayvumd.exportHtml');
       const other = await saved(again);
       assert.equal(other.replace(DRAWING, 'drawing'), page.replace(DRAWING, 'drawing'));
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
       assert.equal((await probe(uri, 'snapshot')).violations, 0, 'none of this broke a rule of the page');
 
@@ -4767,7 +4767,7 @@ const tests: [string, () => Promise<void>][] = [
       const document = documentOf(uri);
       const before = normalized(document);
       await until(async () => (await probe(uri, 'snapshot')).diagrams === 2 && (await probe(uri, 'snapshot')).formulas === 2, 'the diagrams and the formulas are drawn', 60_000);
-      assert.ok((await vscode.commands.getCommands(true)).includes('markdownVisual.exportPdf'));
+      assert.ok((await vscode.commands.getCommands(true)).includes('ayvumd.exportPdf'));
 
       // In the place of the browser: a script that notes what it was started with, keeps the page
       // it was handed and writes a PDF of its own; started with "fail" in its name, it writes none.
@@ -4800,7 +4800,7 @@ const tests: [string, () => Promise<void>][] = [
       const forget = (): void => {
         for (const file of [noted, seen]) fs.rmSync(file, { force: true });
       };
-      const settings = vscode.workspace.getConfiguration('markdownVisual');
+      const settings = vscode.workspace.getConfiguration('ayvumd');
 
       api.usePdfBrowser(browser);
       try {
@@ -4808,7 +4808,7 @@ const tests: [string, () => Promise<void>][] = [
         const target = fileUri('exported.pdf');
         made.push(target.fsPath);
         api.answerSaves([target]);
-        await vscode.commands.executeCommand('markdownVisual.exportPdf');
+        await vscode.commands.executeCommand('ayvumd.exportPdf');
         await until(() => fs.existsSync(target.fsPath) && fs.readFileSync(target.fsPath, 'utf8').endsWith('%%EOF\n'), 'the PDF is saved', 60_000);
         assert.equal(fs.readFileSync(target.fsPath, 'utf8'), '%PDF-1.4\nstand-in\n%%EOF\n', 'what is saved is what the program wrote');
         assert.equal(api.pdfProblem(), undefined);
@@ -4859,18 +4859,18 @@ const tests: [string, () => Promise<void>][] = [
         forget();
         await settings.update('pdfPaperSize', 'Letter', vscode.ConfigurationTarget.Global);
         try {
-          await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+          await vscode.commands.executeCommand('ayvumd.enterReadingMode');
           await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
           const again = fileUri('exported in reading.pdf');
           made.push(again.fsPath);
           api.answerSaves([again]);
-          await vscode.commands.executeCommand('markdownVisual.exportPdf');
+          await vscode.commands.executeCommand('ayvumd.exportPdf');
           await until(() => fs.existsSync(again.fsPath), 'the PDF is saved from reading mode', 60_000);
           await startedWith();
           assert.match(fs.readFileSync(seen, 'utf8'), /^@page\{size:letter;margin:/m);
         } finally {
           await settings.update('pdfPaperSize', undefined, vscode.ConfigurationTarget.Global);
-          await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+          await vscode.commands.executeCommand('ayvumd.enterEditMode');
           await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
         }
 
@@ -4879,7 +4879,7 @@ const tests: [string, () => Promise<void>][] = [
         api.usePdfBrowser(failing);
         const none = fileUri('not exported.pdf');
         api.answerSaves([none]);
-        await vscode.commands.executeCommand('markdownVisual.exportPdf');
+        await vscode.commands.executeCommand('ayvumd.exportPdf');
         await until(() => api.pdfProblem() === 'failed', 'the export is given up when the browser writes no PDF', 60_000);
         assert.equal(fs.existsSync(none.fsPath), false);
         const failedIn = path.dirname((await startedWith()).find((arg) => arg.startsWith('--print-to-pdf='))!.slice('--print-to-pdf='.length));
@@ -4889,7 +4889,7 @@ const tests: [string, () => Promise<void>][] = [
         forget();
         api.usePdfBrowser(null);
         api.answerSaves([none]);
-        await vscode.commands.executeCommand('markdownVisual.exportPdf');
+        await vscode.commands.executeCommand('ayvumd.exportPdf');
         await until(() => api.pdfProblem() === 'no browser', 'with no browser, the user is told there is none');
         await new Promise((resolve) => setTimeout(resolve, 500));
         assert.equal(fs.existsSync(none.fsPath), false);
@@ -4919,7 +4919,7 @@ const tests: [string, () => Promise<void>][] = [
       const target = fileUri('exported by the browser.pdf');
       api.answerSaves([target]);
       try {
-        await vscode.commands.executeCommand('markdownVisual.exportPdf');
+        await vscode.commands.executeCommand('ayvumd.exportPdf');
         const whole = (): boolean => fs.existsSync(target.fsPath) && fs.readFileSync(target.fsPath, 'latin1').trimEnd().endsWith('%%EOF');
         await until(() => whole() || api.pdfProblem() !== undefined, 'the PDF is saved, or the export is given up', 150_000);
         assert.equal(api.pdfProblem(), undefined, `${browser} made the PDF`);
@@ -4979,7 +4979,7 @@ const tests: [string, () => Promise<void>][] = [
 
       // The commands are the extension's, and each drawn diagram has its two buttons.
       const commands = await vscode.commands.getCommands(true);
-      assert.ok(commands.includes('markdownVisual.enlargeDiagram') && commands.includes('markdownVisual.saveDiagram'));
+      assert.ok(commands.includes('ayvumd.enlargeDiagram') && commands.includes('ayvumd.saveDiagram'));
       const tools = await query(uri, '.mv-diagram [data-diagram-action]');
       assert.deepEqual(
         tools.map((tool) => [tool.data.diagramAction, tool.title]),
@@ -4994,10 +4994,10 @@ const tests: [string, () => Promise<void>][] = [
       // A right click on a diagram tells VS Code which one it is, by the line it starts on; on the
       // text it tells of none, and the menu has nothing for a diagram.
       const said = (selector: string, index = 0): Promise<Record<string, string>> => api.request(uri, 'context', { selector, index }) as Promise<Record<string, string>>;
-      assert.equal((await said('.mv-diagram', 0))['markdownVisual.diagram'], String(mermaidLine));
-      assert.equal((await said('.mv-diagram', 1))['markdownVisual.diagram'], String(plantUmlLine));
-      assert.equal((await said('.mv-diagram .mv-drawing', 0))['markdownVisual.diagram'], String(mermaidLine), 'on the drawing itself too');
-      assert.equal('markdownVisual.diagram' in (await said('.mv-heading')), false);
+      assert.equal((await said('.mv-diagram', 0))['ayvumd.diagram'], String(mermaidLine));
+      assert.equal((await said('.mv-diagram', 1))['ayvumd.diagram'], String(plantUmlLine));
+      assert.equal((await said('.mv-diagram .mv-drawing', 0))['ayvumd.diagram'], String(mermaidLine), 'on the drawing itself too');
+      assert.equal('ayvumd.diagram' in (await said('.mv-heading')), false);
 
       // Its first button shows the diagram large, over the whole editor, whole and in the middle.
       assert.equal(await zoom(), null);
@@ -5046,7 +5046,7 @@ const tests: [string, () => Promise<void>][] = [
       assert.equal(normalized(document), before);
 
       // From the menu of a right click, the command is given the diagram the click was on.
-      await vscode.commands.executeCommand('markdownVisual.enlargeDiagram', { 'markdownVisual.diagram': String(plantUmlLine) });
+      await vscode.commands.executeCommand('ayvumd.enlargeDiagram', { 'ayvumd.diagram': String(plantUmlLine) });
       const second = await shown('the PlantUML diagram is shown large');
       assert.equal(second.drawing, 'img', 'a PlantUML drawing is a picture, here too');
       assert.ok(second.width > 20 && second.height > 20);
@@ -5054,16 +5054,16 @@ const tests: [string, () => Promise<void>][] = [
 
       // By name it is the diagram the cursor is in; with the cursor anywhere else, the user is told.
       await probe(uri, 'select', { anchor: before.indexOf('# Export') + 3 });
-      await vscode.commands.executeCommand('markdownVisual.enlargeDiagram');
+      await vscode.commands.executeCommand('ayvumd.enlargeDiagram');
       await until(async () => (await probe(uri, 'snapshot')).notice === 'There is no diagram at the cursor.', 'the user is told there is no diagram there');
       assert.equal(await zoom(), null);
-      await vscode.commands.executeCommand('markdownVisual.enlargeDiagram', { 'markdownVisual.diagram': '2' });
-      await vscode.commands.executeCommand('markdownVisual.enlargeDiagram', { 'markdownVisual.diagram': '99999' });
-      await vscode.commands.executeCommand('markdownVisual.enlargeDiagram', { 'markdownVisual.diagram': 'x' });
+      await vscode.commands.executeCommand('ayvumd.enlargeDiagram', { 'ayvumd.diagram': '2' });
+      await vscode.commands.executeCommand('ayvumd.enlargeDiagram', { 'ayvumd.diagram': '99999' });
+      await vscode.commands.executeCommand('ayvumd.enlargeDiagram', { 'ayvumd.diagram': 'x' });
       await inSync(uri);
       assert.equal(await zoom(), null, 'a line that has no diagram shows none');
       await probe(uri, 'select', { anchor: before.indexOf('graph TD') + 2 });
-      await vscode.commands.executeCommand('markdownVisual.enlargeDiagram');
+      await vscode.commands.executeCommand('ayvumd.enlargeDiagram');
       assert.equal((await shown('the diagram whose code the cursor is in is shown large')).drawing, 'svg');
       assert.equal(await zoom({ key: 'Escape' }), null);
       await probe(uri, 'select', { anchor: before.indexOf('# Export') });
@@ -5084,7 +5084,7 @@ const tests: [string, () => Promise<void>][] = [
       // Named as an SVG, it is the drawing itself: a picture any program reads, in which nothing runs.
       const svg = fileUri('saved diagram.svg');
       api.answerSaves([svg]);
-      await vscode.commands.executeCommand('markdownVisual.saveDiagram', { 'markdownVisual.diagram': String(plantUmlLine) });
+      await vscode.commands.executeCommand('ayvumd.saveDiagram', { 'ayvumd.diagram': String(plantUmlLine) });
       await until(() => fs.existsSync(svg.fsPath) && fs.readFileSync(svg.fsPath, 'utf8').trimEnd().endsWith('</svg>'), 'the drawing is saved', 60_000);
       const drawing = fs.readFileSync(svg.fsPath, 'utf8');
       assert.ok(drawing.startsWith('<svg'), drawing.slice(0, 80));
@@ -5107,7 +5107,7 @@ const tests: [string, () => Promise<void>][] = [
       // The Mermaid drawing, as an SVG of its own: twice its size is the size of its PNG.
       const mermaidSvg = fileUri('saved mermaid.SVG');
       api.answerSaves([mermaidSvg]);
-      await vscode.commands.executeCommand('markdownVisual.saveDiagram', { 'markdownVisual.diagram': String(mermaidLine) });
+      await vscode.commands.executeCommand('ayvumd.saveDiagram', { 'ayvumd.diagram': String(mermaidLine) });
       await until(() => fs.existsSync(mermaidSvg.fsPath) && fs.readFileSync(mermaidSvg.fsPath, 'utf8').trimEnd().endsWith('</svg>'), 'the Mermaid drawing is saved', 60_000);
       const [asMermaid] = (await api.request(uri, 'loadPictures', { addresses: [address(mermaidSvg, 'image/svg+xml')] })) as Loaded[];
       assert.ok(asMermaid!.loaded && asMermaid!.wellFormed);
@@ -5115,7 +5115,7 @@ const tests: [string, () => Promise<void>][] = [
       assert.ok(['Start', 'Finish'].every((label) => asMermaid!.texts!.some((text) => text.includes(label))), JSON.stringify(asMermaid!.texts));
 
       // Where nothing is edited the diagrams are looked at and saved all the same.
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
       await until(async () => (await query(uri, '.mv-diagram [data-diagram-action]')).length === 4, 'the diagrams have their buttons in reading mode');
       await act(uri, 'click', { selector: '.mv-diagram [data-diagram-action="enlarge"]', index: 1 });
@@ -5127,7 +5127,7 @@ const tests: [string, () => Promise<void>][] = [
       await until(() => fs.existsSync(fromView.fsPath) && fs.statSync(fromView.fsPath).size > 100, 'the picture is saved from the large view', 60_000);
       assert.deepEqual([...fs.readFileSync(fromView.fsPath).subarray(0, 4)], [0x89, 0x50, 0x4e, 0x47]);
       assert.equal(await zoom({ key: 'Escape' }), null);
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
 
       assert.equal(normalized(document), before, 'none of this changed the document');
@@ -5148,13 +5148,13 @@ const tests: [string, () => Promise<void>][] = [
       const head = async (): Promise<number> => (await probe(uri, 'snapshot')).head;
       const lit = async (): Promise<string> => (await query(uri, '.cm-line.mv-flash'))[0]?.text ?? '';
       const said = async (): Promise<string> => (await probe(uri, 'snapshot')).notice;
-      const go = (): Thenable<unknown> => vscode.commands.executeCommand('markdownVisual.goToFootnote');
+      const go = (): Thenable<unknown> => vscode.commands.executeCommand('ayvumd.goToFootnote');
       const inView = async (position: number): Promise<boolean> => {
         const line = before.slice(0, position).split('\n').length;
         const now = await probe(uri, 'snapshot');
         return now.topLine <= line && line <= now.bottomLine;
       };
-      assert.ok((await vscode.commands.getCommands(true)).includes('markdownVisual.goToFootnote'));
+      assert.ok((await vscode.commands.getCommands(true)).includes('ayvumd.goToFootnote'));
 
       // With the cursor on a reference (the second one to this note), to the text of its note,
       // far below: the cursor goes there, the line is in view and lit.
@@ -5199,7 +5199,7 @@ const tests: [string, () => Promise<void>][] = [
 
       // Where nothing is edited there is no cursor to move: the command does nothing.
       await probe(uri, 'select', { anchor: secondB + 2 });
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
       await inSync(uri);
       // Read, a reference is drawn whole: a window that has the focus rests the cursor at its end.
@@ -5209,7 +5209,7 @@ const tests: [string, () => Promise<void>][] = [
       await inSync(uri);
       assert.equal(await head(), resting);
       assert.equal(await inView(noteB), false, 'and the view stays where it is');
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
 
       assert.equal(normalized(document), before, 'going about changed nothing');
@@ -5229,7 +5229,7 @@ const tests: [string, () => Promise<void>][] = [
       const texts = async (selector: string): Promise<string[]> => (await query(uri, selector)).map((found) => found.text);
       const head = async (): Promise<number> => (await probe(uri, 'snapshot')).head;
       const said = async (): Promise<string> => (await probe(uri, 'snapshot')).notice;
-      const go = (): Thenable<unknown> => vscode.commands.executeCommand('markdownVisual.goToFootnote');
+      const go = (): Thenable<unknown> => vscode.commands.executeCommand('ayvumd.goToFootnote');
       await probe(uri, 'select', { anchor: 0 });
 
       // Each reference is the number of its note: also of the note written four columns in, in a
@@ -5299,7 +5299,7 @@ const tests: [string, () => Promise<void>][] = [
       assert.equal(await count('.mv-footnotes'), 0, 'nothing is added at the end of the page');
 
       // Read, the notes the text refers to are at the end of the page, in the order of their numbers.
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
       await until(async () => (await count(NOTE)) === 3, 'the notes are drawn at the end of the page');
       assert.equal(await count('.mv-footnotes'), 1);
@@ -5345,7 +5345,7 @@ const tests: [string, () => Promise<void>][] = [
       assert.equal(await count(`${NOTE}.mv-flash`), 0, 'and the note no longer is');
 
       // Edited again, the notes are back where they are written.
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
       await until(async () => (await count('.cm-line.mv-footnote')) === 11, 'the lines of the notes are drawn again');
       assert.equal(await count('.mv-footnotes'), 0);
@@ -5369,7 +5369,7 @@ const tests: [string, () => Promise<void>][] = [
       const NOTE = '.mv-footnotes .mv-footnotes-note';
       await probe(uri, 'select', { anchor: 0 });
       await probe(uri, 'scroll', { at: 0 });
-      await vscode.commands.executeCommand('markdownVisual.enterReadingMode');
+      await vscode.commands.executeCommand('ayvumd.enterReadingMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'read', 'the view is in reading mode');
       // The editor reads ahead of the view, and no further: the end of this document is not read yet.
       assert.ok((await tree()).length < before.length, 'the note is written beyond what was read');
@@ -5394,7 +5394,7 @@ const tests: [string, () => Promise<void>][] = [
       await until(async () => ((await query(uri, '.cm-line.mv-flash'))[0]?.text ?? '').startsWith('A claim'), 'the line that refers to the note is lit');
       await until(async () => (await probe(uri, 'snapshot')).topLine <= 3, 'at the top of the document');
 
-      await vscode.commands.executeCommand('markdownVisual.enterEditMode');
+      await vscode.commands.executeCommand('ayvumd.enterEditMode');
       await until(async () => (await probe(uri, 'snapshot')).mode === 'edit', 'back to editing');
       assert.equal(normalized(document), before, 'reading changed nothing of it');
       assert.equal(document.isDirty, false);
@@ -5515,7 +5515,7 @@ const tests: [string, () => Promise<void>][] = [
       const before = isDark();
       assert.equal((await probe(uri, 'snapshot')).dark, before);
 
-      await vscode.commands.executeCommand('markdownVisual.toggleTheme');
+      await vscode.commands.executeCommand('ayvumd.toggleTheme');
       await until(() => isDark() === !before, 'VS Code changes theme');
       await until(async () => (await probe(uri, 'snapshot')).dark === !before, 'the editor follows');
       await until(async () => {
@@ -5523,7 +5523,7 @@ const tests: [string, () => Promise<void>][] = [
         return now.diagrams >= 1 && now.diagramErrors === 0;
       }, 'the diagrams are drawn again for the new theme');
 
-      await vscode.commands.executeCommand('markdownVisual.toggleTheme');
+      await vscode.commands.executeCommand('ayvumd.toggleTheme');
       await until(() => isDark() === before, 'VS Code changes back');
       await until(async () => (await probe(uri, 'snapshot')).dark === before, 'and so does the editor');
       assert.equal((await probe(uri, 'snapshot')).violations, 0);
@@ -5583,7 +5583,7 @@ const tests: [string, () => Promise<void>][] = [
 
           // So are the lists of the host. No entry has this label: nothing is chosen, nothing inserted.
           api.answerPicks(['(nothing)']);
-          await vscode.commands.executeCommand('markdownVisual.insertDiagram');
+          await vscode.commands.executeCommand('ayvumd.insertDiagram');
           const asked = api.lastPick();
           assert.equal(asked?.placeHolder, prompt, where);
           assert.ok(asked?.labels.includes(entry), `${where}: "${entry}" among ${asked?.labels.join(', ')}`);

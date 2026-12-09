@@ -230,7 +230,7 @@ describe('manifest', () => {
   it('gives every command a category and uses one prefix for all of them', () => {
     assert.equal(new Set(commands).size, commands.length);
     for (const entry of manifest.contributes.commands) {
-      assert.match(entry.command, /^markdownVisual\.[A-Za-z]+$/);
+      assert.match(entry.command, /^ayvumd\.[A-Za-z]+$/);
       assert.equal(entry.category, '%command.category%', entry.command);
     }
   });
@@ -239,7 +239,7 @@ describe('manifest', () => {
     const icon = (name: string | undefined): string => manifest.contributes.commands.find((entry) => entry.command === name)?.icon ?? '';
     // In the title bar of a Markdown file this button stands beside "Open Preview to the Side" of
     // VS Code, which is drawn as "$(open-preview)": drawn alike, one is taken for the other.
-    assert.equal(icon('markdownVisual.openVisualEditor'), '$(markdown)');
+    assert.equal(icon('ayvumd.openVisualEditor'), '$(markdown)');
     const buttons = (manifest.contributes.menus['editor/title'] ?? []).filter((entry) => entry.group?.startsWith('navigation@'));
     assert.ok(buttons.length >= 7);
     for (const button of buttons) {
@@ -252,20 +252,20 @@ describe('manifest', () => {
 
   it('lets the editor ask only for commands it declares, the ones that insert something', () => {
     for (const name of HOST_COMMANDS) {
-      assert.ok(commands.includes(`markdownVisual.${name}`), name);
+      assert.ok(commands.includes(`ayvumd.${name}`), name);
       assert.match(name, /^insert[A-Z]/, name);
     }
   });
 
   it('has a switch, on by default, for the list "/" opens', () => {
     const { properties } = manifest.contributes.configuration;
-    assert.equal(properties['markdownVisual.slashCommands']?.default, true);
+    assert.equal(properties['ayvumd.slashCommands']?.default, true);
   });
 
   it('has a switch, on by default, for the tables of contents that follow the headings as they are typed', () => {
     const { properties } = manifest.contributes.configuration;
-    assert.equal(properties['markdownVisual.updateTableOfContents']?.default, true);
-    assert.equal(properties['markdownVisual.updateTableOfContents']?.scope, properties['markdownVisual.slashCommands']?.scope);
+    assert.equal(properties['ayvumd.updateTableOfContents']?.default, true);
+    assert.equal(properties['ayvumd.updateTableOfContents']?.scope, properties['ayvumd.slashCommands']?.scope);
   });
 
   it('places in menus only commands it declares, and limits each one in the command palette', () => {
@@ -288,7 +288,7 @@ describe('manifest', () => {
     const { submenus, menus } = manifest.contributes;
     assert.equal(new Set(submenus.map((entry) => entry.id)).size, submenus.length);
     for (const { id, label } of submenus) {
-      assert.match(id, /^markdownVisual\.[A-Za-z]+$/);
+      assert.match(id, /^ayvumd\.[A-Za-z]+$/);
       assert.match(label, /^%menu\.[A-Za-z]+%$/, id);
       assert.ok((menus[id] ?? []).length > 0, `${id} is empty`);
       // A menu that is opened from nowhere is never seen.
@@ -299,8 +299,8 @@ describe('manifest', () => {
   it('adds to the menu of a right click only in its own editor, by what the page says of the click', () => {
     const entries = manifest.contributes.menus['webview/context'] ?? [];
     assert.ok(entries.length > 0);
-    const HERE = "webviewId == 'markdownVisual.editor'";
-    const whenOf = (name: string): string => entries.find((entry) => (entry.command ?? entry.submenu) === `markdownVisual.${name}`)?.when ?? '';
+    const HERE = "webviewId == 'ayvumd.editor'";
+    const whenOf = (name: string): string => entries.find((entry) => (entry.command ?? entry.submenu) === `ayvumd.${name}`)?.when ?? '';
     for (const entry of entries) assert.ok(entry.when?.startsWith(`${HERE}`), `${entry.command ?? entry.submenu}: ${entry.when}`);
     // What changes the document is offered for the text of a document that is being edited.
     const edited = `${HERE} && ${CONTEXT_MODE} == 'edit' && webviewSection == 'text'`;
@@ -311,7 +311,7 @@ describe('manifest', () => {
     const palette = manifest.contributes.menus.commandPalette ?? [];
     for (const name of ['openLink', 'copyLinkAddress']) {
       assert.equal(whenOf(name), `${HERE} && ${CONTEXT_LINK}`, name);
-      assert.equal(palette.find((entry) => entry.command === `markdownVisual.${name}`)?.when, 'false', name);
+      assert.equal(palette.find((entry) => entry.command === `ayvumd.${name}`)?.when, 'false', name);
     }
     // The page says nothing else: every other name in these conditions is one VS Code has.
     const names = new Set(entries.flatMap((entry) => [...(entry.when ?? '').matchAll(/[A-Za-z][\w.]*(?= *(?:==|&&|$))/g)].map((match) => match[0])));
@@ -320,7 +320,7 @@ describe('manifest', () => {
     // by name for the diagram the cursor is in.
     for (const name of ['enlargeDiagram', 'saveDiagram']) {
       assert.equal(whenOf(name), `${HERE} && ${CONTEXT_DIAGRAM}`, name);
-      assert.equal(palette.find((entry) => entry.command === `markdownVisual.${name}`)?.when, "activeCustomEditorId == 'markdownVisual.editor'", name);
+      assert.equal(palette.find((entry) => entry.command === `ayvumd.${name}`)?.when, "activeCustomEditorId == 'ayvumd.editor'", name);
       assert.equal((HOST_COMMANDS as readonly string[]).includes(name), false, name);
     }
     // Cut, copy and paste are VS Code's, in a group this menu adds two entries to: one after
@@ -328,8 +328,8 @@ describe('manifest', () => {
     assert.deepEqual(
       entries.filter((entry) => entry.group?.startsWith('5_cutcopypaste')).map((entry) => [entry.command, entry.group]),
       [
-        ['markdownVisual.copyAsFormattedText', '5_cutcopypaste@2.5'],
-        ['markdownVisual.pasteAsPlainText', '5_cutcopypaste@4'],
+        ['ayvumd.copyAsFormattedText', '5_cutcopypaste@2.5'],
+        ['ayvumd.pasteAsPlainText', '5_cutcopypaste@4'],
       ],
     );
   });
@@ -337,11 +337,11 @@ describe('manifest', () => {
   it('has a place in the menus for the commands that change nothing in the document, and a key for those that fold', () => {
     const { menus, keybindings } = manifest.contributes;
     for (const name of VIEW_COMMANDS) {
-      const command = `markdownVisual.${name}`;
+      const command = `ayvumd.${name}`;
       // Not limited to a document that is being edited: they change nothing in it.
       const shownIn = (menu: string): string => (menus[menu] ?? []).find((entry) => entry.command === command)?.when ?? '(missing)';
       for (const menu of ['commandPalette', 'editor/title', 'webview/context']) {
-        assert.equal(shownIn(menu).includes('markdownVisual.mode'), false, `${menu}: ${name}`);
+        assert.equal(shownIn(menu).includes('ayvumd.mode'), false, `${menu}: ${name}`);
         assert.notEqual(shownIn(menu), '(missing)', `${menu}: ${name}`);
       }
       const key = keybindings.find((entry) => entry.command === command);
@@ -354,20 +354,20 @@ describe('manifest', () => {
       // The keys the text editor of VS Code has for the same thing, with Cmd where a Mac has it.
       assert.match(key.key, /^ctrl\+k ctrl\+[0j]$/, name);
       assert.equal(key.mac, key.key.replace(/ctrl/g, 'cmd'), name);
-      assert.ok(key.when?.includes("activeCustomEditorId == 'markdownVisual.editor'"), name);
+      assert.ok(key.when?.includes("activeCustomEditorId == 'ayvumd.editor'"), name);
     }
   });
 
   it('offers what writes a formula only where formulas are read', () => {
     const { menus } = manifest.contributes;
-    const command = 'markdownVisual.insertMath';
+    const command = 'ayvumd.insertMath';
     const whenIn = (menu: string): string | undefined => (menus[menu] ?? []).find((entry) => entry.command === command)?.when;
     // In the menu of the title and in the palette, by what the extension says of the editor in front.
-    const edited = `activeCustomEditorId == 'markdownVisual.editor' && ${CONTEXT_MODE} == 'edit' && ${CONTEXT_MATH}`;
+    const edited = `activeCustomEditorId == 'ayvumd.editor' && ${CONTEXT_MODE} == 'edit' && ${CONTEXT_MATH}`;
     assert.equal(whenIn('editor/title'), edited);
     assert.equal(whenIn('commandPalette'), edited);
     // In the menu of a right click, by what the page says of the document that was clicked.
-    assert.equal(whenIn('markdownVisual.insertMenu'), `webviewId == 'markdownVisual.editor' && ${CONTEXT_MATH}`);
+    assert.equal(whenIn('ayvumd.insertMenu'), `webviewId == 'ayvumd.editor' && ${CONTEXT_MATH}`);
     // Nothing else is held back by it.
     const others = Object.values(menus)
       .flat()
@@ -378,10 +378,10 @@ describe('manifest', () => {
   it('offers the export where the tools of the editor are, for a document that is edited or only read', () => {
     const { menus } = manifest.contributes;
     for (const name of ['exportHtml', 'exportPdf']) {
-      const command = `markdownVisual.${name}`;
+      const command = `ayvumd.${name}`;
       for (const menu of ['commandPalette', 'editor/title']) {
         const entry = (menus[menu] ?? []).find((candidate) => candidate.command === command);
-        assert.equal(entry?.when, "activeCustomEditorId == 'markdownVisual.editor'", `${name} in ${menu}`);
+        assert.equal(entry?.when, "activeCustomEditorId == 'ayvumd.editor'", `${name} in ${menu}`);
       }
       // It is asked of the document, not of a place in it: the menu of a right click does not have it.
       assert.equal((menus['webview/context'] ?? []).some((entry) => entry.command === command), false, name);
@@ -394,14 +394,14 @@ describe('manifest', () => {
   it('lets only the user, and no workspace, name the program that makes a PDF', () => {
     const { properties } = manifest.contributes.configuration;
     // A setting of the machine is read from the settings of the user: a workspace cannot give it a value.
-    assert.equal(properties['markdownVisual.pdfBrowserPath']?.scope, 'machine');
-    assert.equal(properties['markdownVisual.pdfBrowserPath']?.default, '');
+    assert.equal(properties['ayvumd.pdfBrowserPath']?.scope, 'machine');
+    assert.equal(properties['ayvumd.pdfBrowserPath']?.default, '');
     // The extension reads it from there alone, whatever VS Code makes of the scope.
     assert.match(read('src/host/provider.ts'), /inspect<unknown>\('pdfBrowserPath'\)\?\.globalValue/);
     assert.equal(/get<[^>]*>\('pdfBrowserPath'\)/.test(read('src/host/provider.ts')), false);
     // The paper is one of two, the one most of the world uses unless told otherwise.
-    assert.deepEqual(properties['markdownVisual.pdfPaperSize']?.enum, [...PDF_PAPERS]);
-    assert.equal(properties['markdownVisual.pdfPaperSize']?.default, 'A4');
+    assert.deepEqual(properties['ayvumd.pdfPaperSize']?.enum, [...PDF_PAPERS]);
+    assert.equal(properties['ayvumd.pdfPaperSize']?.default, 'A4');
   });
 
   it('starts another program in one place only, by its path and with no shell', () => {
@@ -420,27 +420,27 @@ describe('manifest', () => {
     assert.deepEqual(Object.keys(views), ['explorer']);
     assert.deepEqual(views.explorer, [
       {
-        id: 'markdownVisual.structure',
+        id: 'ayvumd.structure',
         name: '%view.structure.name%',
         contextualTitle: '%customEditor.displayName%',
-        when: 'markdownVisual.hasEditors',
+        when: 'ayvumd.hasEditors',
         visibility: 'collapsed',
       },
     ]);
-    const command = 'markdownVisual.showStructure';
+    const command = 'ayvumd.showStructure';
     for (const menu of ['commandPalette', 'editor/title']) {
-      assert.equal((menus[menu] ?? []).find((entry) => entry.command === command)?.when, "activeCustomEditorId == 'markdownVisual.editor'", menu);
+      assert.equal((menus[menu] ?? []).find((entry) => entry.command === command)?.when, "activeCustomEditorId == 'ayvumd.editor'", menu);
     }
-    assert.equal((menus['webview/context'] ?? []).find((entry) => entry.command === command)?.when, "webviewId == 'markdownVisual.editor'");
+    assert.equal((menus['webview/context'] ?? []).find((entry) => entry.command === command)?.when, "webviewId == 'ayvumd.editor'");
     // What a heading of the view runs is not offered anywhere: it is nothing without a heading.
-    assert.equal(commands.some((entry) => entry.command === 'markdownVisual.revealHeading'), false);
+    assert.equal(commands.some((entry) => entry.command === 'ayvumd.revealHeading'), false);
     assert.match(read('src/extension.ts'), /command\('revealHeading'/);
   });
 
   it('goes to a footnote and back with the key VS Code has for going to where something is defined', () => {
     const { menus, keybindings } = manifest.contributes;
-    const command = 'markdownVisual.goToFootnote';
-    const edited = "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'";
+    const command = 'ayvumd.goToFootnote';
+    const edited = "activeCustomEditorId == 'ayvumd.editor' && ayvumd.mode == 'edit'";
     // It moves the cursor: where nothing is edited there is none, and a click on the number does it.
     assert.equal((menus.commandPalette ?? []).find((entry) => entry.command === command)?.when, edited);
     assert.deepEqual(
@@ -452,7 +452,7 @@ describe('manifest', () => {
   it('offers the editor for the file names the links recognise as Markdown, as an option', () => {
     const [editor] = manifest.contributes.customEditors;
     assert.ok(editor);
-    assert.equal(editor.viewType, 'markdownVisual.editor');
+    assert.equal(editor.viewType, 'ayvumd.editor');
     assert.equal(editor.priority, 'option', 'never takes over Markdown files by itself');
     for (const { filenamePattern } of editor.selector) {
       assert.match(filenamePattern, /^\*\.[a-z]+$/);
@@ -467,9 +467,9 @@ describe('manifest', () => {
 
   it('keeps remote images off by default and out of reach of an untrusted workspace', () => {
     const { properties } = manifest.contributes.configuration;
-    for (const name of Object.keys(properties)) assert.match(name, /^markdownVisual\.[A-Za-z]+$/);
-    assert.equal(properties['markdownVisual.allowRemoteImages']?.default, false);
-    assert.deepEqual(manifest.capabilities.untrustedWorkspaces.restrictedConfigurations, ['markdownVisual.allowRemoteImages']);
+    for (const name of Object.keys(properties)) assert.match(name, /^ayvumd\.[A-Za-z]+$/);
+    assert.equal(properties['ayvumd.allowRemoteImages']?.default, false);
+    assert.deepEqual(manifest.capabilities.untrustedWorkspaces.restrictedConfigurations, ['ayvumd.allowRemoteImages']);
   });
 });
 

@@ -16,7 +16,7 @@ Only the latest published version receives fixes.
 
 - The visual editor runs in a VS Code webview with a strict Content Security Policy: no `eval`, no
   network, scripts only from the extension's own `dist/` folder or by a per-document nonce.
-- Remote images are **off** by default (`markdownVisual.allowRemoteImages`). Exported HTML follows
+- Remote images are **off** by default (`ayvumd.allowRemoteImages`). Exported HTML follows
   the same setting and never loads anything over plain `http:`.
 - Links leaving the editor are limited to `http`, `https` and `mailto`; `command:`, `vscode:`,
   `file:` and `javascript:` are blocked.
