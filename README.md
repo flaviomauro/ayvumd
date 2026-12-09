@@ -6,13 +6,13 @@
 
 ## Why "AyvuMD"?
 
-**Ayvu** (pronounced *ai-VOO*) comes from the Guarani Mbyá language and cosmology (*Ayvú Rapyta*). It means **word**, **language**, and **soul** — representing the foundational essence of human expression. **AyvuMD** brings that focus to Markdown: turning plain text into a clear, visual, and fluid writing experience.
+**Ayvu** (pronounced *ai-VOO*) comes from the Guarani Mbyá language and cosmology (*Ayvú Rapyta*), spoken by an Indigenous people in Brazil. It means **word**, **language**, and **soul** — representing the foundational essence of human expression. Created in Brazil, **AyvuMD** brings that focus to Markdown: turning plain text into a clear, visual, and fluid writing experience.
 
 ---
 
 ## Por que "AyvuMD"?
 
-**Ayvu** (pronuncia-se *ai-VÚ*) vem da língua e cosmologia Guarani Mbyá (*Ayvú Rapyta*). A palavra significa simultaneamente **palavra**, **linguagem** e **alma** — representando o fundamento da expressão humana. O **AyvuMD** traz esse conceito para o Markdown, transformando texto puro em uma experiência de escrita visual, clara e fluida.
+**Ayvu** (pronuncia-se *ai-VÚ*) vem da língua e cosmologia Guarani Mbyá (*Ayvú Rapyta*), povo indígena originário do Brasil. A palavra significa simultaneamente **palavra**, **linguagem** e **alma** — representando o fundamento da expressão humana. Criado no Brasil, o **AyvuMD** traz esse conceito para o Markdown, transformando texto puro em uma experiência de escrita visual, clara e fluida.
 
 ---
 
