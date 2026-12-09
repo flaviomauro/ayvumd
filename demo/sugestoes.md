@@ -138,7 +138,7 @@ vale na hora, sem reabrir o editor.
 
 | Configuração | O que muda aqui |
 |---|---|
-| `markdownVisual.slashCommands` | Desligada, `/` deixa de abrir a lista; pedida numa linha vazia, ela ainda aparece |
+| `ayvumd.slashCommands` | Desligada, `/` deixa de abrir a lista; pedida numa linha vazia, ela ainda aparece |
 | `markdown.suggest.paths.enabled` | Desligada, arquivos e seções deixam de ser sugeridos; as notas continuam |
 | `editor.acceptSuggestionOnEnter` | Em `off`, `Enter` quebra a linha e só `Tab` escolhe |
 | `editor.suggestOnTriggerCharacters` | Desligada, a lista só aparece quando pedida |

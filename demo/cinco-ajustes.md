@@ -76,7 +76,7 @@ Depois de desfazer, o sumário não é escrito de novo sozinho.
 
 O que deve acontecer: o título novo entra no sumário, recuado sob o desta parte.
 
-4. Nas configurações do VS Code, desligue `markdownVisual.updateTableOfContents` e mude um título.
+4. Nas configurações do VS Code, desligue `ayvumd.updateTableOfContents` e mude um título.
 
 O que deve acontecer: o sumário fica como está, até você executar **Insert or Update Table of
 Contents** (**Inserir ou Atualizar Sumário**). Ligue a configuração de novo ao terminar.

@@ -25,7 +25,7 @@ export type AutoCloseMode = 'always' | 'languageDefined' | 'beforeWhitespace' | 
 export type AutoSurroundMode = 'languageDefined' | 'quotes' | 'brackets' | 'never';
 /** The key that adds a cursor with a click: `editor.multiCursorModifier`. A link opens with the other one. */
 export type CursorModifier = 'alt' | 'ctrlCmd';
-/** The paper "Export to PDF" makes its pages for: `markdownVisual.pdfPaperSize`. */
+/** The paper "Export to PDF" makes its pages for: `ayvumd.pdfPaperSize`. */
 export type PdfPaper = 'A4' | 'Letter';
 export const PDF_PAPERS: readonly PdfPaper[] = ['A4', 'Letter'];
 
@@ -53,7 +53,7 @@ export interface EditorConfig {
   slashCommands: boolean;
   /**
    * The tables of contents of the document follow its headings while they are typed:
-   * `markdownVisual.updateTableOfContents`. Off, only the command writes them again.
+   * `ayvumd.updateTableOfContents`. Off, only the command writes them again.
    */
   tocFollows: boolean;
   /** Formulas are read and drawn: `markdown.math.enabled`. Off, what is between dollars is text. */
@@ -108,16 +108,16 @@ export type HostCommandName = (typeof HOST_COMMANDS)[number];
  * know them by: how the document is open ("edit" or "read"), and the address of the link that
  * was clicked. VS Code hands them back to the command chosen from its menu.
  */
-export const CONTEXT_MODE = 'markdownVisual.mode';
-export const CONTEXT_LINK = 'markdownVisual.link';
+export const CONTEXT_MODE = 'ayvumd.mode';
+export const CONTEXT_LINK = 'ayvumd.link';
 /** Said of a right click on a diagram that is drawn: the number of the line its block starts on, counted from 1. */
-export const CONTEXT_DIAGRAM = 'markdownVisual.diagram';
+export const CONTEXT_DIAGRAM = 'ayvumd.diagram';
 /**
  * Whether formulas are read in the document (`markdown.math.enabled`): what writes one is
  * offered only where they are. The extension says it of the editor in front, for the menu of
  * its title and the palette, and the page says it of the document that was clicked.
  */
-export const CONTEXT_MATH = 'markdownVisual.math';
+export const CONTEXT_MATH = 'ayvumd.math';
 
 /** A file or a folder offered where the address of a link is being written. */
 export interface PathSuggestion {

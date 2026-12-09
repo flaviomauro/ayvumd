@@ -10,7 +10,7 @@ import { l10n } from './l10n';
 import { MAX_STRUCTURE_HEADINGS, type StructureNode } from './outline';
 import { itemOf, labelOf, listed, noteFor, StructureModel, type StructureHeadings, type StructureNote } from './structureModel';
 
-export const STRUCTURE_VIEW = 'markdownVisual.structure';
+export const STRUCTURE_VIEW = 'ayvumd.structure';
 
 /** Where the view takes what it shows from. */
 export interface StructureSource {
@@ -62,7 +62,7 @@ export class StructureView implements vscode.TreeDataProvider<StructureNode>, vs
     const item = new vscode.TreeItem(shown.label, shown.expandable ? vscode.TreeItemCollapsibleState.Expanded : vscode.TreeItemCollapsibleState.None);
     item.tooltip = l10n.t('line {0}', shown.line);
     // Plain values only: what a command is given travels as JSON. The title is never shown.
-    item.command = { command: 'markdownVisual.revealHeading', title: 'Go to Heading', arguments: shown.arguments };
+    item.command = { command: 'ayvumd.revealHeading', title: 'Go to Heading', arguments: shown.arguments };
     return item;
   }
 

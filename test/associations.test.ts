@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { MARKDOWN_PATTERNS, opensIn, withEditor, withoutEditor } from '../src/host/associations';
 
-const VISUAL = 'markdownVisual.editor';
+const VISUAL = 'ayvumd.editor';
 const all = Object.fromEntries(MARKDOWN_PATTERNS.map((pattern) => [pattern, VISUAL]));
 
 describe('the editor Markdown files open in', () => {
@@ -44,7 +44,7 @@ describe('the editor Markdown files open in', () => {
   });
 
   it('survives a setting that is not what it should be', () => {
-    for (const odd of [null, 'markdownVisual.editor', 7, true, ['*.md'], [['*.md', VISUAL]]]) {
+    for (const odd of [null, 'ayvumd.editor', 7, true, ['*.md'], [['*.md', VISUAL]]]) {
       assert.deepEqual(withEditor(odd, VISUAL), all, JSON.stringify(odd));
       assert.equal(withoutEditor(odd, VISUAL), undefined, JSON.stringify(odd));
       assert.equal(opensIn(odd, VISUAL), false, JSON.stringify(odd));
@@ -56,6 +56,6 @@ describe('the editor Markdown files open in', () => {
     const kept = withEditor(named, VISUAL);
     assert.equal(Object.getPrototypeOf(kept), Object.prototype);
     assert.deepEqual(Object.keys(kept).slice(0, 2), ['__proto__', 'constructor']);
-    assert.equal(opensIn(JSON.parse('{"__proto__": {"*.md": "markdownVisual.editor"}}'), VISUAL), false);
+    assert.equal(opensIn(JSON.parse('{"__proto__": {"*.md": "ayvumd.editor"}}'), VISUAL), false);
   });
 });

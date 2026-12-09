@@ -78,7 +78,7 @@ Primeira versão.
   do documento, com a opção de começar uma nota nova; e, depois de `/` no começo de uma linha, a
   lista do que pode ser inserido ali: títulos, listas, citação, bloco de código, tabela, diagrama,
   fórmula, alertas, nota de rodapé, link para documento, linha horizontal e front matter
-  (`markdownVisual.slashCommands`). A lista segue `editor.suggestOnTriggerCharacters` e
+  (`ayvumd.slashCommands`). A lista segue `editor.suggestOnTriggerCharacters` e
   `editor.acceptSuggestionOnEnter`, e `Ctrl+Espaço` a pede.
 - Sugestões ao digitar, mais duas listas: depois de `][`, num link ou numa imagem por referência, os
   rótulos a que o documento dá um endereço, cada um com o seu; e, depois da cerca que abre um bloco
@@ -101,7 +101,7 @@ Primeira versão.
   editor de Markdown do VS Code indicam (`markdown.copyFiles.*`, `markdown.editor.filePaste.*`) e
   entra no documento; um endereço colado sobre uma seleção vira link
   (`markdown.editor.pasteUrlAsFormattedLink.enabled`); texto formatado vira Markdown, com tabelas.
-  Comando para colar só o texto e configuração `markdownVisual.pasteAsMarkdown`.
+  Comando para colar só o texto e configuração `ayvumd.pasteAsMarkdown`.
 - Ir para um título do documento (`Ctrl/Cmd+Shift+O`).
 - Seções recolhidas pelos títulos: um triângulo na margem, ao lado de cada título que tem alguma
   coisa abaixo dele, recolhe a seção, e o título fica seguido de `…`. `Ctrl+Shift+[` e
@@ -143,12 +143,12 @@ Primeira versão.
   quebrada e uma tabela ocupa no máximo a largura da folha.
 - **Exportar para PDF…** (Paleta de Comandos e menu `…`): o PDF do documento, gerado por um
   navegador que já está no computador (Chrome, Edge, Chromium ou Brave, o primeiro encontrado, ou o
-  indicado em `markdownVisual.pdfBrowserPath`), sem janela, com um perfil próprio numa pasta
+  indicado em `ayvumd.pdfBrowserPath`), sem janela, com um perfil próprio numa pasta
   temporária que é apagada no fim, e sem acesso à rede. Nada é instalado. O PDF tem a aparência do
   tema claro, com as cores do código, os diagramas e as fórmulas, em A4 ou Carta
-  (`markdownVisual.pdfPaperSize`), com o número de cada folha no rodapé. Links para arquivos do
+  (`ayvumd.pdfPaperSize`), com o número de cada folha no rodapé. Links para arquivos do
   projeto viram texto, as seções que abrem e fecham vão abertas e as imagens da web só são buscadas
-  se `markdownVisual.allowRemoteImages` estiver ligada. Sem um desses navegadores, o comando avisa
+  se `ayvumd.allowRemoteImages` estiver ligada. Sem um desses navegadores, o comando avisa
   e oferece exportar para HTML. Também no modo leitura.
 - **Estrutura do Documento**: uma visão no Explorador, presente enquanto há um editor visual aberto,
   com os títulos do documento da frente em árvore. Um clique leva ao título, a seção que está no
@@ -186,7 +186,7 @@ Primeira versão.
   onde está escrita. Uma nota a que nada se refere e a segunda nota de um rótulo ficam onde estão.
 - Sumário que acompanha os títulos: pouco menos de um segundo depois da última tecla, os sumários do
   documento são escritos de novo, sem aviso e como um passo próprio do desfazer. A configuração
-  `markdownVisual.updateTableOfContents` desliga isso.
+  `ayvumd.updateTableOfContents` desliga isso.
 - Rolagem acompanhada: quando é o editor visual que conduz, o editor de texto passa a começar na
   linha exata, e não algumas linhas acima; o mesmo ao trocar de editor por **Abrir no Editor de
   Texto**. Dois editores visuais do mesmo arquivo, lado a lado, também se acompanham, e um que abre
