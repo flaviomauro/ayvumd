@@ -12,13 +12,13 @@ declare function acquireVsCodeApi(): VsCodeApi;
 declare global {
   interface Window {
     /** The connection to the host, when the loader of the page already obtained it. */
-    markdownVisualHost?: VsCodeApi;
+    ayvumdHost?: VsCodeApi;
   }
 }
 
 const MAX_REPORT_LENGTH = 500;
 
-const api = window.markdownVisualHost ?? acquireVsCodeApi();
+const api = window.ayvumdHost ?? acquireVsCodeApi();
 const post = (message: WebviewMessage): void => api.postMessage(message);
 const report = (message: string): void => post({ type: 'log', level: 'error', message: message.slice(0, MAX_REPORT_LENGTH) });
 

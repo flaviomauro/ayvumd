@@ -129,7 +129,7 @@ const common = {
  */
 const LANGUAGE_DATA = '@codemirror/language-data';
 const LANGUAGES_FILE = 'languages.js';
-const SHARED = 'markdownVisualShared';
+const SHARED = 'ayvumdShared';
 
 /** The package a file of `node_modules` belongs to, or what is imported by a name; null for the code of this project. */
 function packageOf(file) {

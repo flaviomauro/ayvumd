@@ -177,7 +177,7 @@ O que deve acontecer: o PDF abre no programa que o seu sistema usa para PDFs.
      não fica ao lado dos arquivos do projeto.
 
 6. A imagem do projeto abaixo está dentro do PDF. A imagem da web, depois dela, aparece só pelo
-   texto alternativo (**Imagem da web**), a menos que `markdownVisual.allowRemoteImages` esteja
+   texto alternativo (**Imagem da web**), a menos que `ayvumd.allowRemoteImages` esteja
    ligada.
 
    ![Faixa de exemplo](midia/faixa.png)
@@ -232,7 +232,7 @@ O que deve acontecer: nada é gerado e nenhum aviso aparece.
 
 Este passo é opcional, porque muda uma configuração sua.
 
-1. Nas configurações de usuário, em `markdownVisual.pdfBrowserPath`, escreva um caminho que não
+1. Nas configurações de usuário, em `ayvumd.pdfBrowserPath`, escreva um caminho que não
    existe, como `/nao/existe`.
 2. Exporte para PDF.
 

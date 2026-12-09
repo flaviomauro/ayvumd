@@ -41,12 +41,12 @@ O comando escreveu isto nas suas configurações de usuário (**Preferences: Ope
 
 ```json
 "workbench.editorAssociations": {
-  "*.md": "markdownVisual.editor",
-  "*.markdown": "markdownVisual.editor",
-  "*.mdown": "markdownVisual.editor",
-  "*.mkd": "markdownVisual.editor",
-  "*.mkdn": "markdownVisual.editor",
-  "*.mdwn": "markdownVisual.editor"
+  "*.md": "ayvumd.editor",
+  "*.markdown": "ayvumd.editor",
+  "*.mdown": "ayvumd.editor",
+  "*.mkd": "ayvumd.editor",
+  "*.mkdn": "ayvumd.editor",
+  "*.mdwn": "ayvumd.editor"
 }
 ```
 

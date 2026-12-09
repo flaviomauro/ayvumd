@@ -60,7 +60,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<unknow
   const provider = new MarkdownVisualEditorProvider(context, log);
   const structure = new StructureView(provider);
   const command =(name: string, handler: (...args: unknown[]) => unknown): vscode.Disposable =>
-    vscode.commands.registerCommand(`markdownVisual.${name}`, handler);
+    vscode.commands.registerCommand(`ayvumd.${name}`, handler);
 
   context.subscriptions.push(
     log,

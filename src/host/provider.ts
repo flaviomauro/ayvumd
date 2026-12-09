@@ -60,7 +60,7 @@ import { webviewStrings } from './strings';
 import { countWords, readingMinutes, WORDS_PER_MINUTE } from '../shared/words';
 import { MAX_OUTLINE_LENGTH, outlineOf, readsMath } from './workspaceFiles';
 
-export const VIEW_TYPE = 'markdownVisual.editor';
+export const VIEW_TYPE = 'ayvumd.editor';
 
 const VERIFY_DELAY_MS = 750;
 /** How long the problems other extensions report are gathered before they are sent to the page. */
@@ -395,7 +395,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
     private readonly context: vscode.ExtensionContext,
     private readonly log: vscode.LogOutputChannel,
   ) {
-    this.wordCount = vscode.window.createStatusBarItem('markdownVisual.wordCount', vscode.StatusBarAlignment.Right, 100);
+    this.wordCount = vscode.window.createStatusBarItem('ayvumd.wordCount', vscode.StatusBarAlignment.Right, 100);
     this.disposables.push(
       this.wordCount,
       this.structureChanged,
@@ -409,7 +409,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
       vscode.workspace.onDidChangeConfiguration((event) => {
         if (event.affectsConfiguration(ASSOCIATIONS)) this.updateDefaultContext();
         const followed = [
-          'markdownVisual',
+          'ayvumd',
           'markdown.preview',
           'markdown.editor',
           'markdown.suggest',
@@ -430,7 +430,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
       }),
     );
     // The menus offer to make this editor the default, or the text editor again: one of the two.
-    void vscode.commands.executeCommand('setContext', 'markdownVisual.started', true);
+    void vscode.commands.executeCommand('setContext', 'ayvumd.started', true);
     this.updateDefaultContext();
   }
 
@@ -611,7 +611,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
   }
 
   private updateDefaultContext(): void {
-    void vscode.commands.executeCommand('setContext', 'markdownVisual.isDefault', this.isDefaultEditor());
+    void vscode.commands.executeCommand('setContext', 'ayvumd.isDefault', this.isDefaultEditor());
   }
 
   /**
@@ -720,10 +720,10 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
     if (typeof standIn === 'string') return standIn;
     const settings = l10n.t('Open Settings');
     const openSettings = (choice: string | undefined): void => {
-      if (choice === settings) void vscode.commands.executeCommand('workbench.action.openSettings', 'markdownVisual.pdfBrowserPath');
+      if (choice === settings) void vscode.commands.executeCommand('workbench.action.openSettings', 'ayvumd.pdfBrowserPath');
     };
     // Only what the user set for themselves: a workspace does not say which program is run.
-    const named = vscode.workspace.getConfiguration('markdownVisual').inspect<unknown>('pdfBrowserPath')?.globalValue;
+    const named = vscode.workspace.getConfiguration('ayvumd').inspect<unknown>('pdfBrowserPath')?.globalValue;
     if (typeof named === 'string' && named.trim() !== '') {
       const program = browserProgram(process.platform, named);
       if (await isProgram(program)) return program;
@@ -944,7 +944,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
       case 'run':
         // What was chosen from the list "/" opens is a command of the editor that has the focus.
         if (editor === this.active && editor.editable && editor.mode === 'edit') {
-          void vscode.commands.executeCommand(`markdownVisual.${message.command}`);
+          void vscode.commands.executeCommand(`ayvumd.${message.command}`);
         }
         break;
       case 'selection': {
@@ -1242,7 +1242,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
 
   /** The view of the structure is offered in the side bar while a visual editor is open. */
   private updateEditorsContext(): void {
-    void vscode.commands.executeCommand('setContext', 'markdownVisual.hasEditors', this.editors.size > 0);
+    void vscode.commands.executeCommand('setContext', 'ayvumd.hasEditors', this.editors.size > 0);
   }
 
   /**
@@ -1290,7 +1290,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
   private menuContext(): Record<string, string | boolean> {
     return {
       [CONTEXT_MODE]: this.active?.mode ?? '',
-      'markdownVisual.canEdit': this.active?.editable ?? false,
+      'ayvumd.canEdit': this.active?.editable ?? false,
       [CONTEXT_MATH]: this.active ? readsMath(this.active.binding.document.uri) : false,
     };
   }
@@ -1808,13 +1808,13 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
   }
 
   private defaultMode(document: vscode.TextDocument): EditorMode {
-    const mode = vscode.workspace.getConfiguration('markdownVisual', document.uri).get<string>('defaultMode');
+    const mode = vscode.workspace.getConfiguration('ayvumd', document.uri).get<string>('defaultMode');
     return mode === 'read' ? 'read' : 'edit';
   }
 
   private configuration(document: vscode.TextDocument): EditorConfig {
     // These two are settings of the window, not of a file: they are read without a resource.
-    const own = vscode.workspace.getConfiguration('markdownVisual');
+    const own = vscode.workspace.getConfiguration('ayvumd');
     // Typography follows the settings of the built-in Markdown preview, so both look alike.
     const preview = vscode.workspace.getConfiguration('markdown.preview', document.uri);
     const number = (value: unknown, fallback: number, min: number, max: number): number =>

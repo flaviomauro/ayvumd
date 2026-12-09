@@ -25,7 +25,7 @@ const NONCE = /^[A-Za-z0-9+/_-]{16,}={0,2}$/;
  */
 export const LOADER = `(() => {
   const host = acquireVsCodeApi();
-  window.markdownVisualHost = host;
+  window.ayvumdHost = host;
   const { dist, attempt } = document.currentScript.dataset;
   const failed = () => host.postMessage({ type: 'loadFailed', attempt: Number(attempt) });
   const style = document.createElement('link');
