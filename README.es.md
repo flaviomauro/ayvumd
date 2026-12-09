@@ -96,4 +96,8 @@ Consulta [SECURITY.md](SECURITY.md) para conocer el modelo de seguridad completo
 - [Registro de cambios](CHANGELOG.md) — historial de versiones.
 - [Licencia](LICENSE) — Licencia MIT.
 
+## Apoya a AyvuMD
+
+AyvuMD es gratuito y de código abierto. Si te ahorra tiempo, considera apoyar su desarrollo a través de [GitHub Sponsors](https://github.com/sponsors/flaviomauro) o visitar la [página del proyecto](https://flaviomauro.github.io/ayvumd/).
+
 Incluye componentes de terceros de código abierto (CodeMirror, Lezer, Mermaid, PlantUML, KaTeX); los avisos completos están incluidos en `dist/THIRD_PARTY_NOTICES.txt`.

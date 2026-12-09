@@ -13,6 +13,9 @@
   "bugs": {
     "url": "https://github.com/flaviomauro/ayvumd/issues"
   },
+  "sponsor": {
+    "url": "https://github.com/sponsors/flaviomauro"
+  },
   "engines": {
     "vscode": "^1.100.0"
   },
