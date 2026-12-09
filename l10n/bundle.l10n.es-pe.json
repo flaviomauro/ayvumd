@@ -1,0 +1,12 @@
+{
+  "The visual editor did not start. Close this tab and open the file again. Details are in the Output panel, under Markdown Visual Editor.": "El editor visual no se inició. Cierra esta pestaña y vuelve a abrir el archivo. Los detalles están en el panel Salida, en Markdown Visual Editor.",
+  "Select the kind of diagram": "Selecciona el tipo de diagrama",
+  "Save the document first: a link to another document is written as the path from this one.": "Guarda primero el documento: el enlace a otro documento se escribe como la ruta a partir de este.",
+  "Select the document to link to": "Selecciona el documento de destino del enlace",
+  "Select the section to link to": "Selecciona la sección de destino del enlace",
+  "Only files of the workspace and web addresses can be dropped here. Copy the file into the workspace first, then drag it from the Explorer while holding Shift.": "Aquí solo se pueden soltar archivos del área de trabajo y direcciones web. Copia primero el archivo al área de trabajo y luego arrástralo desde el Explorador manteniendo presionada la tecla Mayús (Shift).",
+  "Select the heading level": "Selecciona el nivel del encabezado",
+  "Select the heading to go to": "Selecciona el encabezado de destino",
+  "Select the fix to apply": "Selecciona la corrección que deseas aplicar",
+  "Save the document first: a pasted file is saved next to it.": "Guarda primero el documento: un archivo pegado se guarda junto a él."
+}

@@ -1,0 +1,185 @@
+/*
+ * Stand-ins for the theme variables VS Code gives a webview, in a light and a dark flavour. As in
+ * VS Code, the class of the theme is on the body and the variables are on the root element, where
+ * the editor's own variables read them.
+ */
+:root:has(body.vscode-light) {
+  --vscode-editor-background: #ffffff;
+  --vscode-editor-foreground: #3b3b3b;
+  --vscode-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --vscode-editor-font-family: Menlo, Monaco, 'Courier New', monospace;
+  --vscode-descriptionForeground: #717171;
+  --vscode-textLink-foreground: #005fb8;
+  --vscode-textLink-activeForeground: #003e7a;
+  --vscode-textCodeBlock-background: #f2f2f2;
+  --vscode-textBlockQuote-border: #c8c8c8;
+  --vscode-editorWidget-background: #f8f8f8;
+  --vscode-editorWidget-border: #d0d0d0;
+  --vscode-editorCursor-foreground: #005fb8;
+  --vscode-editor-selectionBackground: #add6ff;
+  --vscode-editor-inactiveSelectionBackground: #e5ebf1;
+  --vscode-focusBorder: #005fb8;
+  --vscode-input-background: #ffffff;
+  --vscode-input-foreground: #3b3b3b;
+  --vscode-errorForeground: #c72e0f;
+  --vscode-menu-background: #ffffff;
+  --vscode-menu-foreground: #3b3b3b;
+  --vscode-menu-selectionBackground: #005fb8;
+  --vscode-menu-selectionForeground: #ffffff;
+  --vscode-button-secondaryBackground: #e5e5e5;
+  --vscode-button-secondaryForeground: #3b3b3b;
+  --vscode-badge-background: #cccccc;
+  --vscode-badge-foreground: #3b3b3b;
+  --vscode-editorSuggestWidget-background: #f8f8f8;
+  --vscode-editorSuggestWidget-border: #c8c8c8;
+  --vscode-editorSuggestWidget-foreground: #3b3b3b;
+  --vscode-editorSuggestWidget-selectedBackground: #e8e8e8;
+  --vscode-editorSuggestWidget-selectedForeground: #000000;
+  --vscode-editorSuggestWidget-highlightForeground: #0066bf;
+  --vscode-editorSuggestWidget-focusHighlightForeground: #0066bf;
+  --vscode-charts-blue: #1a85ff;
+  --vscode-charts-green: #388a34;
+  --vscode-charts-purple: #652d90;
+  --vscode-charts-yellow: #bf8803;
+  --vscode-charts-red: #e51400;
+  --vscode-editor-findMatchHighlightBackground: #ea5c0055;
+  --vscode-editor-findMatchBackground: #a8ac94;
+  --vscode-debugTokenExpression-string: #a31515;
+  --vscode-debugTokenExpression-number: #098658;
+  --vscode-debugTokenExpression-boolean: #0000ff;
+  --vscode-debugTokenExpression-name: #9b46b0;
+  --vscode-symbolIcon-keywordForeground: #0000ff;
+  --vscode-symbolIcon-classForeground: #267f99;
+  --vscode-symbolIcon-functionForeground: #795e26;
+  --vscode-symbolIcon-propertyForeground: #001080;
+}
+
+:root:has(body.vscode-dark) {
+  --vscode-editor-background: #1f1f1f;
+  --vscode-editor-foreground: #cccccc;
+  --vscode-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --vscode-editor-font-family: Menlo, Monaco, 'Courier New', monospace;
+  --vscode-descriptionForeground: #9d9d9d;
+  --vscode-textLink-foreground: #4daafc;
+  --vscode-textLink-activeForeground: #7cc0ff;
+  --vscode-textCodeBlock-background: #2b2b2b;
+  --vscode-textBlockQuote-border: #616161;
+  --vscode-editorWidget-background: #202020;
+  --vscode-editorWidget-border: #454545;
+  --vscode-editorCursor-foreground: #aeafad;
+  --vscode-editor-selectionBackground: #264f78;
+  --vscode-editor-inactiveSelectionBackground: #3a3d41;
+  --vscode-focusBorder: #0078d4;
+  --vscode-input-background: #313131;
+  --vscode-input-foreground: #cccccc;
+  --vscode-errorForeground: #f85149;
+  --vscode-menu-background: #1f1f1f;
+  --vscode-menu-foreground: #cccccc;
+  --vscode-menu-selectionBackground: #0078d4;
+  --vscode-menu-selectionForeground: #ffffff;
+  --vscode-button-secondaryBackground: #313131;
+  --vscode-button-secondaryForeground: #cccccc;
+  --vscode-badge-background: #616161;
+  --vscode-badge-foreground: #f8f8f8;
+  --vscode-editorSuggestWidget-background: #202020;
+  --vscode-editorSuggestWidget-border: #454545;
+  --vscode-editorSuggestWidget-foreground: #d4d4d4;
+  --vscode-editorSuggestWidget-selectedBackground: #04395e;
+  --vscode-editorSuggestWidget-selectedForeground: #ffffff;
+  --vscode-editorSuggestWidget-highlightForeground: #2aaaff;
+  --vscode-editorSuggestWidget-focusHighlightForeground: #2aaaff;
+  --vscode-charts-blue: #3794ff;
+  --vscode-charts-green: #89d185;
+  --vscode-charts-purple: #b180d7;
+  --vscode-charts-yellow: #cca700;
+  --vscode-charts-red: #f14c4c;
+  --vscode-editor-findMatchHighlightBackground: #ea5c0055;
+  --vscode-editor-findMatchBackground: #9e6a03;
+  --vscode-debugTokenExpression-string: #ce9178;
+  --vscode-debugTokenExpression-number: #b5cea8;
+  --vscode-debugTokenExpression-boolean: #4e94ce;
+  --vscode-debugTokenExpression-name: #c586c0;
+  --vscode-symbolIcon-keywordForeground: #569cd6;
+  --vscode-symbolIcon-classForeground: #4ec9b0;
+  --vscode-symbolIcon-functionForeground: #dcdcaa;
+  --vscode-symbolIcon-propertyForeground: #9cdcfe;
+}
+
+#bench {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+#toolbar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--vscode-editorWidget-border);
+  background: var(--vscode-editorWidget-background);
+  font-family: var(--vscode-font-family);
+  font-size: 12px;
+}
+
+#toolbar button {
+  padding: 3px 8px;
+  border: 1px solid var(--vscode-editorWidget-border);
+  border-radius: 3px;
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+  font: inherit;
+  cursor: pointer;
+}
+
+#status {
+  margin-left: auto;
+  color: var(--vscode-descriptionForeground);
+}
+
+#panes {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Inside the bench the editor is one pane, not the whole window. */
+#bench #editor {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+}
+
+aside {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 34%;
+  border-left: 1px solid var(--vscode-editorWidget-border);
+}
+
+#mirror {
+  flex: 1;
+  padding: 8px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground);
+  font-family: var(--vscode-editor-font-family);
+  font-size: 11px;
+  white-space: pre;
+}
+
+#log {
+  flex: none;
+  height: 120px;
+  padding: 6px 8px;
+  overflow: auto;
+  border-top: 1px solid var(--vscode-editorWidget-border);
+  color: var(--vscode-descriptionForeground);
+  font-family: var(--vscode-editor-font-family);
+  font-size: 11px;
+}

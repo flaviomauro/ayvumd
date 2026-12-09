@@ -1,0 +1,13 @@
+# What stays out of the package when it is built with the official tool (vsce).
+# `npm run package` uses its own list of what goes in (scripts/package.mjs), with the same result.
+**
+!package.json
+!package.nls.json
+!package.nls.*.json
+!README.md
+!CHANGELOG.md
+!LICENSE*
+!l10n/**
+!media/**
+!dist/**
+dist/**/*.map

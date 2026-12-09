@@ -1,0 +1,1540 @@
+/*
+ * Every colour comes from the variables VS Code publishes for the active theme, so the editor
+ * follows light, dark and high contrast themes without knowing about any of them.
+ */
+:root {
+  --mv-pad: 28px;
+  --mv-quote-step: 1.1em;
+  --mv-ch: 8px;
+  --mv-mono: var(--vscode-editor-font-family, ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace);
+  --mv-border: var(--vscode-contrastBorder, var(--vscode-editorWidget-border, var(--vscode-panel-border, rgba(128, 128, 128, 0.35))));
+  --mv-muted: var(--vscode-descriptionForeground);
+  --mv-surface: var(--vscode-textCodeBlock-background, rgba(128, 128, 128, 0.12));
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground);
+  font-family: var(--mv-font-family, var(--vscode-font-family));
+  font-size: var(--mv-font-size, 14px);
+  line-height: var(--mv-line-height, 1.6);
+}
+
+#editor {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.mv-ch-probe {
+  position: absolute;
+  visibility: hidden;
+  white-space: pre;
+  font-family: var(--mv-mono);
+  font-size: var(--mv-font-size, 14px);
+}
+
+.mv-notice {
+  flex: none;
+  padding: 6px var(--mv-pad);
+  border-bottom: 1px solid var(--vscode-inputValidation-infoBorder, var(--mv-border));
+  background: var(--vscode-inputValidation-infoBackground, var(--vscode-editorWidget-background));
+  font-size: 12px;
+}
+
+/* --- editor frame ---------------------------------------------------------------------------- */
+
+#editor .cm-editor {
+  flex: 1;
+  min-height: 0;
+  background: transparent;
+  color: inherit;
+}
+
+#editor .cm-editor.cm-focused {
+  outline: none;
+}
+
+#editor .cm-scroller {
+  overflow: auto;
+  justify-content: center;
+  font-family: inherit;
+  line-height: inherit;
+}
+
+#editor .cm-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--mv-content-width, none);
+  padding: 20px var(--mv-pad) 45vh;
+  caret-color: var(--vscode-editorCursor-foreground);
+}
+
+/*
+ * --mv-cols is the width, in monospace characters, of what precedes the text of a list item
+ * (indentation, marker, check box): wrapped lines hang under the text instead of under the marker.
+ * --mv-quote is the nesting depth of block quotes.
+ */
+#editor .cm-line {
+  --mv-cols: 0;
+  --mv-quote: 0;
+  padding: 0 0 0 calc(var(--mv-quote) * var(--mv-quote-step) + var(--mv-cols) * var(--mv-ch));
+  text-indent: calc(var(--mv-cols) * var(--mv-ch) * -1);
+}
+
+#editor .cm-cursor {
+  border-left-color: var(--vscode-editorCursor-foreground);
+}
+
+#editor .cm-selectionBackground {
+  background: var(--vscode-editor-inactiveSelectionBackground, rgba(128, 128, 128, 0.3));
+}
+
+#editor .cm-focused .cm-selectionBackground {
+  background: var(--vscode-editor-selectionBackground);
+}
+
+/* --- inline ---------------------------------------------------------------------------------- */
+
+.mv-syntax {
+  color: var(--mv-muted);
+}
+
+.mv-strong {
+  font-weight: 700;
+}
+
+.mv-em {
+  font-style: italic;
+}
+
+.mv-strike {
+  text-decoration: line-through;
+}
+
+.mv-code {
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  background: var(--mv-surface);
+  color: var(--vscode-textPreformat-foreground, inherit);
+  font-family: var(--mv-mono);
+  font-size: 0.9em;
+}
+
+.mv-link {
+  color: var(--vscode-textLink-foreground);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mv-reading .mv-link {
+  cursor: pointer;
+}
+
+.mv-reading .mv-link:hover {
+  color: var(--vscode-textLink-activeForeground);
+}
+
+/*
+ * What other extensions found in the document (a spelling mistake, a broken link): the wavy line
+ * VS Code draws in its text editor, in the colour the theme has for each severity.
+ */
+.mv-problem {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.mv-problem-error {
+  text-decoration-color: var(--vscode-editorError-foreground, currentColor);
+}
+
+.mv-problem-warning {
+  text-decoration-color: var(--vscode-editorWarning-foreground, currentColor);
+}
+
+.mv-problem-info {
+  text-decoration-color: var(--vscode-editorInfo-foreground, currentColor);
+}
+
+.mv-problem-hint {
+  text-decoration-style: dotted;
+  text-decoration-color: var(--vscode-editorHint-foreground, currentColor);
+}
+
+/* Someone who is only reading is not shown what is left to correct. */
+.mv-reading .mv-problem {
+  text-decoration-line: none;
+}
+
+/* A second cursor and the ones after it look like the first. */
+#editor .cm-cursor-secondary {
+  border-left-color: var(--vscode-editorCursor-foreground, currentColor);
+}
+
+.mv-html,
+#editor .cm-line.mv-htmlblock {
+  color: var(--mv-muted);
+  font-family: var(--mv-mono);
+  font-size: 0.9em;
+}
+
+.mv-image-wrap {
+  display: inline-block;
+  max-width: 100%;
+  text-indent: 0;
+  vertical-align: middle;
+}
+
+.mv-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.mv-image-missing {
+  padding: 1px 6px;
+  border: 1px dashed var(--mv-border);
+  border-radius: 3px;
+  color: var(--mv-muted);
+  font-size: 0.85em;
+}
+
+/* --- HTML written in the text ---------------------------------------------------------------- */
+
+/*
+ * The elements of HTML that change the look of text. In the text they are spans with these
+ * classes; in a table or in a block of HTML they are the elements themselves, with the same ones.
+ */
+.mv-u {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mv-mark {
+  border-radius: 2px;
+  background: var(--vscode-editor-findMatchHighlightBackground, rgba(234, 92, 0, 0.33));
+  color: inherit;
+}
+
+.mv-small {
+  font-size: 0.85em;
+}
+
+/* Lowered and raised, without making their line taller. */
+.mv-sub,
+.mv-sup {
+  position: relative;
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+.mv-sub {
+  bottom: -0.25em;
+}
+
+.mv-sup {
+  top: -0.5em;
+}
+
+/* A key of the keyboard, drawn as VS Code draws the keys of a shortcut. */
+.mv-kbd {
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--vscode-keybindingLabel-border, var(--mv-border));
+  border-bottom-color: var(--vscode-keybindingLabel-bottomBorder, var(--mv-border));
+  border-radius: 3px;
+  background: var(--vscode-keybindingLabel-background, var(--mv-surface));
+  color: var(--vscode-keybindingLabel-foreground, inherit);
+  font-family: var(--mv-mono);
+  font-size: 0.85em;
+}
+
+/* --- headings, quotes, rules ----------------------------------------------------------------- */
+
+#editor .cm-line.mv-heading {
+  padding-top: 0.5em;
+  padding-bottom: 0.15em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+#editor .cm-line.mv-h1 {
+  font-size: 1.9em;
+}
+
+#editor .cm-line.mv-h2 {
+  font-size: 1.55em;
+}
+
+#editor .cm-line.mv-h3 {
+  font-size: 1.3em;
+}
+
+#editor .cm-line.mv-h4 {
+  font-size: 1.12em;
+}
+
+#editor .cm-line.mv-h5 {
+  font-size: 1em;
+}
+
+#editor .cm-line.mv-h6 {
+  font-size: 0.92em;
+  color: var(--mv-muted);
+}
+
+#editor .cm-line.mv-setext-mark {
+  font-size: 0.5em;
+  color: var(--mv-muted);
+}
+
+/* --- folding by headings --------------------------------------------------------------------- */
+
+/*
+ * The marks that fold stand in a column of their own, laid over the left margin of the text: it
+ * takes no room, and only the marks answer to the mouse, so that a click in the margin still
+ * lands in the text.
+ */
+#editor .cm-gutters {
+  --mv-fold-column: 22px;
+  margin-right: calc(var(--mv-fold-column) * -1);
+  border: 0;
+  background: transparent;
+  color: var(--mv-muted);
+  pointer-events: none;
+}
+
+#editor .mv-fold-gutter {
+  width: var(--mv-fold-column);
+}
+
+#editor .mv-fold-gutter .cm-gutterElement {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0;
+}
+
+/*
+ * As tall as the first line of its heading and set where that line is, whatever the size of the
+ * heading: the sizes, the space above and the height of a line are those of the headings.
+ */
+.mv-fold-mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 1.3em;
+  margin-top: 0.5em;
+  border-radius: 3px;
+  opacity: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  transition: opacity 0.12s;
+}
+
+.mv-fold-h1 {
+  font-size: 1.9em;
+}
+
+.mv-fold-h2 {
+  font-size: 1.55em;
+}
+
+.mv-fold-h3 {
+  font-size: 1.3em;
+}
+
+.mv-fold-h4 {
+  font-size: 1.12em;
+}
+
+.mv-fold-h5 {
+  font-size: 1em;
+}
+
+.mv-fold-h6 {
+  font-size: 0.92em;
+}
+
+/* A triangle that points down while the section is in sight, and to the heading while it is folded. */
+.mv-fold-mark::before {
+  content: '';
+  border-style: solid;
+  border-width: 6px 4.5px 0;
+  border-color: currentcolor transparent transparent;
+}
+
+.mv-fold-mark.mv-folded::before {
+  transform: rotate(-90deg);
+}
+
+/* In sight while the mouse is over the editor, and always for what is folded. */
+#editor .cm-editor:hover .mv-fold-mark {
+  opacity: 0.55;
+}
+
+#editor .mv-fold-mark.mv-folded,
+#editor .cm-editor .mv-fold-mark:hover {
+  opacity: 1;
+}
+
+.mv-fold-mark:hover {
+  color: var(--vscode-editor-foreground);
+}
+
+/* What stands, after a folded heading, for the lines it hides: a click brings them back. */
+.mv-fold-placeholder {
+  display: inline-block;
+  margin-left: 0.5em;
+  padding: 0 0.4em;
+  border: 1px solid var(--mv-border);
+  border-radius: 3px;
+  color: var(--mv-muted);
+  font-size: var(--mv-font-size, 14px);
+  font-weight: 400;
+  line-height: 1.3;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mv-fold-placeholder:hover {
+  color: var(--vscode-editor-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mv-fold-mark {
+    transition: none;
+  }
+}
+
+/*
+ * A drawn block that is inside lists and quotes is set in as the lines around it are: by the
+ * columns of its list item, with the bars of its quotes on the left.
+ */
+#editor .mv-nested {
+  padding-left: calc(var(--mv-quote) * var(--mv-quote-step) + var(--mv-cols) * var(--mv-ch));
+}
+
+#editor .cm-line.mv-quote,
+#editor .mv-nested.mv-quote {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--mv-quote-color, var(--vscode-textBlockQuote-border, var(--mv-border))) 0 3px,
+    transparent 3px var(--mv-quote-step)
+  );
+  background-repeat: no-repeat;
+  background-size: calc(var(--mv-quote) * var(--mv-quote-step)) 100%;
+}
+
+/*
+ * An alert is a quote in the colour of its kind. The colours are the ones VS Code gives its
+ * charts: every theme has them, light, dark or high contrast.
+ */
+#editor .cm-line.mv-alert-note,
+#editor .mv-nested.mv-alert-note {
+  --mv-quote-color: var(--vscode-charts-blue);
+}
+
+#editor .cm-line.mv-alert-tip,
+#editor .mv-nested.mv-alert-tip {
+  --mv-quote-color: var(--vscode-charts-green);
+}
+
+#editor .cm-line.mv-alert-important,
+#editor .mv-nested.mv-alert-important {
+  --mv-quote-color: var(--vscode-charts-purple);
+}
+
+#editor .cm-line.mv-alert-warning,
+#editor .mv-nested.mv-alert-warning {
+  --mv-quote-color: var(--vscode-charts-yellow);
+}
+
+#editor .cm-line.mv-alert-caution,
+#editor .mv-nested.mv-alert-caution {
+  --mv-quote-color: var(--vscode-charts-red);
+}
+
+.mv-alert-title {
+  color: var(--mv-quote-color, inherit);
+  font-weight: 600;
+}
+
+/* --- footnotes ------------------------------------------------------------------------------- */
+
+/* The number where the text refers to a note: raised, without making its line taller. */
+.mv-footnote-ref {
+  padding: 0 1px;
+  color: var(--vscode-textLink-foreground);
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+/* The note itself, and the number in front of it. */
+#editor .cm-line.mv-footnote {
+  color: var(--mv-muted);
+  font-size: 0.9em;
+}
+
+.mv-footnote-label {
+  margin-right: 0.5em;
+  color: var(--vscode-textLink-foreground);
+}
+
+.mv-reading .mv-footnote-ref,
+.mv-reading .mv-footnote-label {
+  cursor: pointer;
+}
+
+.mv-reading .mv-footnote-ref:hover,
+.mv-reading .mv-footnote-label:hover {
+  color: var(--vscode-textLink-activeForeground);
+}
+
+/* The notes gathered at the end of a document that is read: below a line, each with its number in front. */
+/* A block the editor measures has no margin of its own: the gap above the line is inside it. */
+.mv-footnotes {
+  display: flow-root;
+  padding: 1.5em 0 0.5em;
+  color: var(--mv-muted);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+  text-indent: 0;
+  white-space: normal;
+  cursor: default;
+}
+
+.mv-footnotes::before {
+  content: '';
+  display: block;
+  margin-bottom: 0.75em;
+  border-top: 1px solid var(--mv-border);
+}
+
+.mv-footnotes-note {
+  display: flex;
+  align-items: baseline;
+  padding: 0.15em 0;
+  border-radius: 3px;
+}
+
+.mv-footnotes-note .mv-footnote-label {
+  flex: none;
+  min-width: 1.6em;
+}
+
+.mv-footnotes-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.mv-footnotes-text > :first-child {
+  margin-top: 0;
+}
+
+.mv-footnotes-text > :last-child {
+  margin-bottom: 0;
+}
+
+.mv-footnotes-text :is(p, div, ul, ol, pre) {
+  margin: 0 0 0.5em;
+}
+
+.mv-footnotes-text li > :is(ul, ol),
+.mv-footnotes-text li > p:last-child {
+  margin-bottom: 0;
+}
+
+.mv-footnotes-text :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0.5em 0 0.25em;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Where a click on a footnote led, lit for a moment: a line of text, the cell of a table or a note at the end. */
+#editor .cm-line.mv-flash,
+.mv-table .mv-flash,
+.mv-footnotes .mv-flash {
+  animation: mv-flash 1.5s ease-out;
+}
+
+@keyframes mv-flash {
+  from {
+    background-color: var(--vscode-editor-findMatchHighlightBackground, rgba(234, 92, 0, 0.33));
+  }
+
+  to {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #editor .cm-line.mv-flash,
+  .mv-table .mv-flash,
+  .mv-footnotes .mv-flash {
+    background-color: var(--vscode-editor-findMatchHighlightBackground, rgba(234, 92, 0, 0.33));
+    animation: none;
+  }
+}
+
+.mv-rule {
+  display: inline-block;
+  width: 100%;
+  border-top: 1px solid var(--mv-border);
+  text-indent: 0;
+  vertical-align: middle;
+}
+
+/* --- lists ----------------------------------------------------------------------------------- */
+
+.mv-li-prefix {
+  font-family: var(--mv-mono);
+  font-size: var(--mv-font-size, 14px);
+}
+
+.mv-li-mark {
+  color: var(--mv-muted);
+}
+
+.mv-bullet {
+  display: inline-block;
+  width: var(--mv-ch);
+  color: var(--mv-muted);
+  text-align: center;
+  text-indent: 0;
+}
+
+.mv-task {
+  display: inline-block;
+  width: calc(var(--mv-ch) * 3);
+  text-align: center;
+  text-indent: 0;
+}
+
+.mv-task input {
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--vscode-focusBorder);
+}
+
+/* --- code blocks and front matter ------------------------------------------------------------ */
+
+#editor .cm-line.mv-codeblock {
+  padding-right: 12px;
+  padding-left: calc(12px + var(--mv-quote) * var(--mv-quote-step) + var(--mv-cols) * var(--mv-ch));
+  background: var(--mv-surface);
+  font-family: var(--mv-mono);
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+#editor .cm-line.mv-code-first {
+  padding-top: 6px;
+  border-radius: 4px 4px 0 0;
+}
+
+#editor .cm-line.mv-code-last {
+  padding-bottom: 6px;
+  border-radius: 0 0 4px 4px;
+}
+
+#editor .cm-line.mv-code-first.mv-code-last {
+  border-radius: 4px;
+}
+
+#editor .cm-line.mv-fence {
+  color: var(--mv-muted);
+  font-size: 0.72em;
+}
+
+#editor .cm-line.mv-code-last.mv-fence {
+  padding-bottom: 2px;
+  font-size: 0.3em;
+}
+
+#editor .cm-line.mv-frontmatter {
+  padding-left: 12px;
+  background: var(--mv-surface);
+  color: var(--mv-muted);
+  font-family: var(--mv-mono);
+  font-size: 0.85em;
+}
+
+#editor .cm-line.mv-table-source {
+  font-family: var(--mv-mono);
+  font-size: 0.9em;
+  white-space: pre;
+}
+
+/* --- front matter ---------------------------------------------------------------------------- */
+
+/*
+ * Padding, never a margin: see the note on tables below. The block is as wide as its table, with
+ * room beside it for the button of the menu, and never narrower than the menu it opens.
+ */
+.mv-frontmatter-wrap {
+  position: relative;
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: min(100%, 252px);
+  max-width: 100%;
+  padding: 0.5em 30px 0.5em 0;
+  text-indent: 0;
+}
+
+.mv-frontmatter-blank {
+  min-width: 0;
+  padding: 0;
+}
+
+.mv-frontmatter-raw {
+  font-family: var(--mv-mono);
+  white-space: pre;
+}
+
+.mv-properties {
+  max-width: 100%;
+  border: 1px solid var(--mv-border);
+  border-collapse: collapse;
+  background: var(--mv-surface);
+  font-size: 0.9em;
+}
+
+.mv-properties th,
+.mv-properties td {
+  padding: 3px 10px;
+  border-bottom: 1px solid var(--mv-border);
+  outline: none;
+  text-align: left;
+  vertical-align: top;
+  cursor: text;
+}
+
+.mv-properties tr:last-child th,
+.mv-properties tr:last-child td {
+  border-bottom: 0;
+}
+
+.mv-property-key {
+  color: var(--mv-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mv-property-bullet {
+  font-weight: normal;
+}
+
+.mv-property-value {
+  min-width: 12em;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.mv-property-value input {
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--vscode-focusBorder);
+}
+
+.mv-property-raw code {
+  color: var(--mv-muted);
+  font-family: var(--mv-mono);
+  font-size: 0.92em;
+  white-space: pre-wrap;
+}
+
+.mv-chip {
+  display: inline-block;
+  margin: 1px 5px 1px 0;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground);
+  white-space: pre-wrap;
+}
+
+.mv-reading .mv-properties th,
+.mv-reading .mv-properties td {
+  cursor: default;
+}
+
+.mv-frontmatter-wrap.mv-selected .mv-properties {
+  outline: 2px solid var(--vscode-focusBorder);
+  background: var(--vscode-editor-selectionBackground);
+}
+
+.mv-properties-add {
+  padding: 2px 10px;
+  border: 1px dashed var(--mv-border);
+  border-radius: 3px;
+  background: none;
+  color: var(--mv-muted);
+  font: inherit;
+  font-size: 0.9em;
+  cursor: pointer;
+}
+
+.mv-properties-add:hover,
+.mv-properties-add:focus-visible {
+  border-color: var(--vscode-focusBorder);
+  outline: none;
+  color: inherit;
+}
+
+/* --- tables ---------------------------------------------------------------------------------- */
+
+/*
+ * The space above and below a drawn block (a table, a diagram, a video) is padding, never a
+ * margin: the editor measures these blocks to know where every line is, and a margin is not part
+ * of what it measures. With margins, a click below two such blocks landed one line too low.
+ */
+.mv-table-wrap {
+  position: relative;
+  padding: 0.5em 0;
+  text-indent: 0;
+}
+
+.mv-table-scroll {
+  overflow-x: auto;
+  padding: 2px;
+}
+
+.mv-table-raw {
+  font-family: var(--mv-mono);
+  white-space: pre;
+}
+
+.mv-table {
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+
+/*
+ * The lines of the editor break anywhere, and a cell that did the same let its column shrink until
+ * the words were cut in the middle. Here a word stays whole, as in the exported page: a table too
+ * wide for the text scrolls sideways in its box.
+ */
+.mv-table th,
+.mv-table td {
+  min-width: 2.5em;
+  padding: 4px 10px;
+  border: 1px solid var(--mv-border);
+  outline: none;
+  overflow-wrap: break-word;
+  word-break: normal;
+  text-align: left;
+  vertical-align: top;
+  cursor: text;
+}
+
+.mv-table th {
+  background: var(--vscode-editorWidget-background, var(--mv-surface));
+  font-weight: 600;
+}
+
+.mv-reading .mv-table th,
+.mv-reading .mv-table td {
+  cursor: default;
+}
+
+.mv-table .mv-cell-editing,
+.mv-properties .mv-cell-editing {
+  outline: 2px solid var(--vscode-focusBorder);
+  outline-offset: -2px;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  white-space: pre-wrap;
+}
+
+/*
+ * What is written in a cell may be much longer than what was drawn (the address of a link): while
+ * it is edited it breaks anywhere, in a column that keeps at least the width it had (`startEdit`).
+ */
+.mv-table .mv-cell-editing {
+  overflow-wrap: anywhere;
+}
+
+.mv-table-wrap.mv-selected .mv-table {
+  outline: 2px solid var(--vscode-focusBorder);
+  background: var(--vscode-editor-selectionBackground);
+}
+
+.mv-menu-button {
+  position: absolute;
+  top: calc(0.5em + 2px);
+  right: 2px;
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--mv-border);
+  border-radius: 3px;
+  background: var(--vscode-editorWidget-background);
+  color: var(--vscode-editorWidget-foreground, inherit);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.mv-table-wrap:hover .mv-menu-button,
+.mv-frontmatter-wrap:hover .mv-menu-button,
+.mv-block-active .mv-menu-button,
+.mv-menu-button:focus-visible {
+  opacity: 1;
+}
+
+.mv-menu {
+  position: absolute;
+  top: calc(0.5em + 26px);
+  right: 2px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  padding: 4px 0;
+  border: 1px solid var(--vscode-menu-border, var(--mv-border));
+  border-radius: 4px;
+  background: var(--vscode-menu-background, var(--vscode-editorWidget-background));
+  box-shadow: 0 2px 8px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.3));
+  color: var(--vscode-menu-foreground, inherit);
+  /* A long menu in a short window scrolls by itself instead of going past the end of the view. */
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.mv-menu-separator {
+  flex: none;
+  height: 1px;
+  margin: 4px 0;
+  background: var(--vscode-menu-separatorBackground, var(--mv-border));
+}
+
+.mv-menu-item {
+  padding: 4px 14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mv-menu-item:hover:not(:disabled),
+.mv-menu-item:focus-visible {
+  outline: none;
+  background: var(--vscode-menu-selectionBackground, var(--vscode-list-hoverBackground));
+  color: var(--vscode-menu-selectionForeground, inherit);
+}
+
+.mv-menu-item:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.mv-menu-button:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+}
+
+/* --- diagrams and videos --------------------------------------------------------------------- */
+
+.mv-diagram,
+.mv-video-block {
+  position: relative;
+  /* Half a line of space above and below (see the note on tables), then the frame and its inside. */
+  padding: calc(0.5em + 9px) 9px;
+  overflow-x: auto;
+  line-height: 1.2;
+  text-align: center;
+  text-indent: 0;
+  cursor: pointer;
+}
+
+/* The frame shown on hover and while the code is open: drawn inside the padding, around the drawing. */
+.mv-diagram::before,
+.mv-video-block::before {
+  content: '';
+  position: absolute;
+  inset: 0.5em 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.mv-diagram:hover::before,
+.mv-video-block:hover::before {
+  border-color: var(--mv-border);
+}
+
+.mv-diagram-live,
+.mv-video-live,
+.mv-reading .mv-diagram,
+.mv-reading .mv-video-block {
+  cursor: default;
+}
+
+.mv-diagram-live::before,
+.mv-video-live::before {
+  border: 1px dashed var(--mv-border);
+}
+
+.mv-reading .mv-diagram:hover::before,
+.mv-reading .mv-video-block:hover::before {
+  border-color: transparent;
+}
+
+.mv-diagram .mv-drawing {
+  max-width: 100%;
+  height: auto;
+}
+
+.mv-diagram-message,
+.mv-video-message {
+  color: var(--mv-muted);
+  font-family: var(--mv-mono);
+  font-size: 0.85em;
+  text-align: left;
+  white-space: pre-wrap;
+}
+
+.mv-diagram-error .mv-diagram-message {
+  color: var(--vscode-errorForeground);
+}
+
+/* A video is as wide as the text column at most, and never taller than most of the window. */
+.mv-video {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 2px;
+  vertical-align: top;
+  cursor: default;
+}
+
+.mv-diagram-error > .mv-drawing {
+  opacity: 0.45;
+}
+
+/* The buttons of a drawn diagram: over its corner, while the pointer is on it. */
+.mv-diagram-tools {
+  position: absolute;
+  top: calc(0.5em + 4px);
+  right: 4px;
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.mv-diagram:hover .mv-diagram-tools,
+.mv-diagram-tools:focus-within {
+  opacity: 1;
+}
+
+.mv-diagram-tool,
+.mv-zoom-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--mv-border);
+  border-radius: 4px;
+  background: var(--vscode-editorWidget-background, var(--vscode-editor-background));
+  color: var(--vscode-icon-foreground, var(--vscode-foreground));
+  cursor: pointer;
+}
+
+.mv-diagram-tool:hover,
+.mv-zoom-button:hover:not(:disabled) {
+  background: var(--vscode-toolbar-hoverBackground, var(--vscode-list-hoverBackground));
+}
+
+.mv-diagram-tool:focus-visible,
+.mv-zoom-button:focus-visible,
+.mv-zoom-stage:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+
+.mv-zoom-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* A diagram shown large: over the whole editor, with its buttons above the drawing. */
+.mv-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: var(--vscode-editor-background);
+  color: var(--vscode-foreground);
+}
+
+.mv-zoom-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 6px var(--mv-pad);
+  border-bottom: 1px solid var(--mv-border);
+}
+
+.mv-zoom-amount {
+  min-width: 5ch;
+  color: var(--mv-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* The drawing stays in the middle while it fits, and is moved about once it does not. */
+.mv-zoom-stage {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  cursor: grab;
+}
+
+.mv-zoom-held {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.mv-zoom-sheet {
+  margin: auto;
+  padding: 24px;
+  line-height: 1.2;
+}
+
+.mv-zoom-drawing {
+  display: block;
+  max-width: none;
+}
+
+/* --- formulas -------------------------------------------------------------------------------- */
+
+/*
+ * The look of a drawn formula comes with the library that draws it, in a style sheet of its own
+ * that is added to the page with the first formula. What is here is how formulas stand in the
+ * editor, and how one shows as text: until the library arrives, and for good when it is too long
+ * to be drawn.
+ */
+.mv-math-raw {
+  color: var(--mv-muted);
+  font-family: var(--mv-mono);
+  font-size: 0.9em;
+  white-space: pre-wrap;
+}
+
+/* "$$…$$" in the text: on a line of its own, in the middle of the column. */
+.mv-math-display {
+  display: block;
+  padding: 0.3em 0;
+  overflow-x: auto;
+  text-align: center;
+  text-indent: 0;
+}
+
+/* The library sets such a formula apart with margins; the room around it is given by the editor. */
+.mv-math .katex-display,
+.mv-math-block .katex-display {
+  margin: 0;
+}
+
+/* The drawing that stays next to the formula while it is being written. */
+.mv-math-live {
+  margin-left: 0.5em;
+  padding: 0 0.35em;
+  border: 1px dashed var(--mv-border);
+  border-radius: 3px;
+}
+
+.mv-math-live.mv-math-display {
+  margin-left: 0;
+}
+
+/* The text of a formula while it is being edited. */
+.mv-math-source,
+#editor .cm-line.mv-mathblock {
+  font-family: var(--mv-mono);
+  font-size: 0.9em;
+}
+
+/*
+ * What is wrong in a formula has the colour the theme gives to errors, whatever the library asks
+ * for: a formula that cannot be read, and a command the library does not know.
+ */
+.katex-error,
+.mv-math-unknown {
+  color: var(--vscode-editorError-foreground, var(--vscode-errorForeground)) !important;
+}
+
+/* A formula on lines of its own, drawn: framed on hover and while its text is open, as a diagram is. */
+.mv-math-block {
+  position: relative;
+  padding: calc(0.5em + 6px) 9px;
+  overflow-x: auto;
+  text-align: center;
+  text-indent: 0;
+  cursor: pointer;
+}
+
+.mv-math-block::before {
+  content: '';
+  position: absolute;
+  inset: 0.5em 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.mv-math-block:hover::before {
+  border-color: var(--mv-border);
+}
+
+.mv-math-block-live,
+.mv-reading .mv-math-block {
+  cursor: default;
+}
+
+.mv-math-block-live::before {
+  border: 1px dashed var(--mv-border);
+}
+
+.mv-reading .mv-math-block:hover::before {
+  border-color: transparent;
+}
+
+.mv-math-message {
+  color: var(--mv-muted);
+  font-family: var(--mv-mono);
+  font-size: 0.85em;
+}
+
+/* --- HTML on lines of its own, and sections that open and close ------------------------------ */
+
+/*
+ * A block of HTML, drawn. Inside it the text runs as HTML has it: a line break or a run of
+ * spaces counts as one space. Nothing in it has a margin (see the note on tables): what it holds
+ * is kept inside its own box, which is what the editor measures.
+ */
+.mv-html-block {
+  display: flow-root;
+  position: relative;
+  padding: 2px 0;
+  overflow-wrap: anywhere;
+  text-indent: 0;
+  white-space: normal;
+  cursor: pointer;
+}
+
+/* The frame shown on hover and while the code is open, as around a diagram. */
+.mv-html-block::before {
+  content: '';
+  position: absolute;
+  inset: 0 -6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.mv-html-block:hover::before {
+  border-color: var(--mv-border);
+}
+
+.mv-html-live,
+.mv-reading .mv-html-block {
+  cursor: default;
+}
+
+.mv-html-live::before {
+  border: 1px dashed var(--mv-border);
+}
+
+.mv-reading .mv-html-block:hover::before {
+  border-color: transparent;
+}
+
+.mv-html-block p,
+.mv-html-block div,
+.mv-html-block details {
+  margin: 0;
+}
+
+.mv-html-block summary {
+  cursor: pointer;
+}
+
+.mv-align-left {
+  text-align: left;
+}
+
+.mv-align-center {
+  text-align: center;
+}
+
+.mv-align-right {
+  text-align: right;
+}
+
+/*
+ * A table, a list and text kept as it is written ("<pre>"), of HTML: in a block and, the list,
+ * also in a cell of a table. None of them has a margin, as nothing has inside a drawn block.
+ */
+.mv-html-table-wrap {
+  overflow-x: auto;
+}
+
+/* A table that asks to stand in the middle; "safe" keeps its start in reach when it is wider than the text. */
+.mv-html-table-centered {
+  display: flex;
+  justify-content: safe center;
+}
+
+/* Set in the line as text is, so that it follows the side that what holds it is aligned to. */
+.mv-html-table {
+  display: inline-table;
+  border-collapse: collapse;
+  font-size: 0.95em;
+  vertical-align: top;
+}
+
+/* Words stay whole, as in a table of Markdown: too wide for the text, the table scrolls sideways. */
+.mv-html-table th,
+.mv-html-table td {
+  min-width: 2.5em;
+  padding: 4px 10px;
+  border: 1px solid var(--mv-border);
+  overflow-wrap: break-word;
+  word-break: normal;
+  vertical-align: top;
+}
+
+/* A heading cell is aligned as the others are, like the ones of a table of Markdown. */
+.mv-html-table th {
+  background: var(--vscode-editorWidget-background, var(--mv-surface));
+  font-weight: 600;
+  text-align: inherit;
+}
+
+.mv-html-table .mv-align-left {
+  text-align: left;
+}
+
+.mv-html-table .mv-align-center {
+  text-align: center;
+}
+
+.mv-html-table .mv-align-right {
+  text-align: right;
+}
+
+.mv-html-table caption {
+  padding: 2px 0 6px;
+  color: var(--mv-muted);
+  font-size: 0.92em;
+}
+
+.mv-html-list {
+  margin: 0;
+  padding-left: 1.7em;
+  text-align: left;
+}
+
+.mv-html-pre {
+  margin: 0;
+  padding: 6px 10px;
+  overflow-x: auto;
+  border-radius: 4px;
+  background: var(--mv-surface);
+  font-family: var(--mv-mono);
+  font-size: 0.9em;
+  white-space: pre;
+}
+
+/* A heading of HTML, in a block or as the summary of a section, with the sizes of the headings of Markdown. */
+.mv-html-block :is(h1, h2, h3, h4, h5, h6),
+.mv-details-summary :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.mv-html-block :is(h1, h2, h3, h4, h5, h6) {
+  padding: 0.5em 0 0.15em;
+}
+
+:is(.mv-html-block, .mv-details-summary) h1 {
+  font-size: 1.9em;
+}
+
+:is(.mv-html-block, .mv-details-summary) h2 {
+  font-size: 1.55em;
+}
+
+:is(.mv-html-block, .mv-details-summary) h3 {
+  font-size: 1.3em;
+}
+
+:is(.mv-html-block, .mv-details-summary) h4 {
+  font-size: 1.12em;
+}
+
+:is(.mv-html-block, .mv-details-summary) h5 {
+  font-size: 1em;
+}
+
+:is(.mv-html-block, .mv-details-summary) h6 {
+  color: var(--mv-muted);
+  font-size: 0.92em;
+}
+
+/* The first lines of a section that opens and closes: a mark, and the summary after it. */
+.mv-details {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35em;
+  text-indent: 0;
+  white-space: normal;
+}
+
+/* The mark is as tall as a line of text, so that it stays next to the first line of a long summary. */
+.mv-details-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.2em;
+  height: calc(1em * var(--mv-line-height, 1.6));
+  border-radius: 3px;
+  color: var(--mv-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* A triangle that points to the summary while the section is closed, and down while it is open. */
+.mv-details-toggle::before {
+  content: '';
+  border-style: solid;
+  border-width: 0.3em 0 0.3em 0.45em;
+  border-color: transparent transparent transparent currentcolor;
+}
+
+.mv-details-open > .mv-details-toggle::before {
+  transform: rotate(90deg);
+}
+
+.mv-details-toggle:hover {
+  color: inherit;
+}
+
+.mv-details-summary {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mv-reading .mv-details {
+  cursor: pointer;
+}
+
+/* --- search panel ---------------------------------------------------------------------------- */
+
+#editor .cm-panels {
+  border-bottom: 1px solid var(--mv-border);
+  background: var(--vscode-editorWidget-background);
+  color: var(--vscode-editorWidget-foreground, inherit);
+  font-family: var(--vscode-font-family);
+  font-size: 13px;
+}
+
+#editor .cm-textfield {
+  border: 1px solid var(--vscode-input-border, var(--mv-border));
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+}
+
+#editor .cm-button {
+  border: 1px solid var(--vscode-button-border, transparent);
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+}
+
+#editor .cm-searchMatch {
+  background: var(--vscode-editor-findMatchHighlightBackground);
+}
+
+#editor .cm-searchMatch-selected {
+  background: var(--vscode-editor-findMatchBackground);
+}
+
+/* --- suggestions ----------------------------------------------------------------------------- */
+
+/* The list of suggestions, with the colours of the one VS Code shows in its own editors. */
+#editor .cm-tooltip.cm-tooltip-autocomplete {
+  overflow: hidden;
+  border: 1px solid var(--vscode-editorSuggestWidget-border, var(--mv-border));
+  border-radius: 3px;
+  background: var(--vscode-editorSuggestWidget-background, var(--vscode-editorWidget-background, var(--vscode-editor-background)));
+  box-shadow: 0 2px 8px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.3));
+  color: var(--vscode-editorSuggestWidget-foreground, var(--vscode-editorWidget-foreground, inherit));
+}
+
+#editor .cm-tooltip.cm-tooltip-autocomplete > ul {
+  min-width: 220px;
+  max-height: 16em;
+  font-family: var(--vscode-font-family, sans-serif);
+  font-size: 13px;
+}
+
+#editor .cm-tooltip.cm-tooltip-autocomplete > ul > li {
+  padding: 3px 10px;
+  line-height: 1.5;
+}
+
+#editor .cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected] {
+  outline: 1px solid var(--vscode-contrastActiveBorder, transparent);
+  outline-offset: -1px;
+  background: var(--vscode-editorSuggestWidget-selectedBackground, var(--vscode-list-activeSelectionBackground, var(--mv-surface)));
+  color: var(--vscode-editorSuggestWidget-selectedForeground, var(--vscode-list-activeSelectionForeground, inherit));
+}
+
+/* The letters that were typed, in the name of each suggestion. */
+#editor .cm-completionMatchedText {
+  color: var(--vscode-editorSuggestWidget-highlightForeground, var(--vscode-textLink-foreground));
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#editor li[aria-selected] .cm-completionMatchedText {
+  color: var(--vscode-editorSuggestWidget-focusHighlightForeground, var(--vscode-editorSuggestWidget-highlightForeground, inherit));
+}
+
+/* What goes with the name: the heading of a section, how a note begins, the Markdown that is written. */
+#editor .cm-completionDetail {
+  margin-left: 1.5em;
+  font-style: normal;
+  opacity: 0.7;
+}

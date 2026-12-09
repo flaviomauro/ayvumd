@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- The same policy as in VS Code, with this server standing in for the extension's own folder. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; media-src 'self'; font-src data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markdown Visual Editor: bench</title>
+<link rel="stylesheet" href="/dist/webview.css">
+<link rel="stylesheet" href="/harness.css">
+</head>
+<body class="vscode-light">
+<div id="bench">
+  <div id="toolbar">
+    <button type="button" data-action="bold">Bold</button>
+    <button type="button" data-action="table">Insert table</button>
+    <button type="button" data-action="frontmatter">Insert front matter</button>
+    <button type="button" data-action="toc">Table of contents</button>
+    <button type="button" data-action="formula">Insert formula</button>
+    <button type="button" data-action="diagram">Insert diagram</button>
+    <button type="button" data-action="link">Link to document</button>
+    <button type="button" data-action="section">Go to section</button>
+    <button type="button" data-action="fold">Fold all</button>
+    <button type="button" data-action="unfold">Unfold all</button>
+    <button type="button" data-action="mode">Edit / read</button>
+    <button type="button" data-action="agent">Change made elsewhere</button>
+    <button type="button" data-action="readonly">Read-only document</button>
+    <button type="button" data-action="save">Save</button>
+    <button type="button" data-action="theme">Light / dark</button>
+    <span id="status"></span>
+  </div>
+  <div id="panes">
+    <div id="editor"></div>
+    <aside>
+      <textarea id="mirror" readonly aria-label="Document text"></textarea>
+      <div id="log" aria-label="Messages"></div>
+    </aside>
+  </div>
+</div>
+<script type="module" src="/harness.js"></script>
+<script type="module" src="/dist/webview.js"></script>
+</body>
+</html>
