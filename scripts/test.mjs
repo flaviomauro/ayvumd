@@ -21,7 +21,7 @@ import { Coverage, executableLines, printReport } from './lib/coverage.mjs';
 import { anchorSourceMaps } from './lib/sourcemaps.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const out = path.join(root, 'node_modules', '.cache', 'markdown-visual', 'test');
+const out = path.join(root, 'node_modules', '.cache', 'ayvumd', 'test');
 const args = process.argv.slice(2);
 const coverage = args.includes('--coverage');
 const words = args.filter((arg) => !arg.startsWith('--'));

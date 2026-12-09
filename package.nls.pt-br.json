@@ -1,9 +1,9 @@
 {
   "displayName": "AyvuMD — Visual Markdown",
   "description": "Edite e leia Markdown de forma visual: a formatação aparece enquanto você digita, as tabelas são editadas célula a célula e os diagramas Mermaid e PlantUML são desenhados no lugar. O arquivo continua sendo Markdown puro.",
-  "customEditor.displayName": "Editor Visual de Markdown",
+  "customEditor.displayName": "AyvuMD — Visual Markdown",
   "capabilities.untrusted": "Em uma área de trabalho não confiável, imagens remotas nunca são carregadas.",
-  "command.category": "Markdown Visual",
+  "command.category": "AyvuMD",
   "command.openVisualEditor": "Abrir no Editor Visual",
   "command.openTextEditor": "Abrir no Editor de Texto",
   "command.enterReadingMode": "Mudar para o Modo Leitura",

@@ -190,7 +190,7 @@ export async function printToPdf(
 ): Promise<PdfOutcome> {
   let folder: string;
   try {
-    folder = await fs.mkdtemp(path.join(options.tmp ?? os.tmpdir(), 'markdown-visual-pdf-'));
+    folder = await fs.mkdtemp(path.join(options.tmp ?? os.tmpdir(), 'ayvumd-pdf-'));
   } catch (error) {
     return { ok: false, reason: 'failed', detail: `no folder for the work: ${error instanceof Error ? error.message : String(error)}` };
   }

@@ -42,6 +42,12 @@ export interface ExportOptions extends WriterContext {
    * of its own.
    */
   pdf?: { paper: PdfPaper; remoteImages: boolean };
+  /**
+   * Whether the page may load the pictures and videos of the web (https only, as in the editor).
+   * Follows the setting that turns remote images on; left out, they are allowed. Not used by a PDF,
+   * which has its own `pdf.remoteImages`.
+   */
+  remoteImages?: boolean;
 }
 
 /** A drawing as the address of a picture that holds it, with its size when known (0 otherwise). */
@@ -163,7 +169,7 @@ class ExportWriter extends HtmlWriter {
     if (DATA_IMAGE.test(written)) src = isOneWord(written) ? written : null;
     // Of the addresses that say what they are, only those of the web are pictures to show. What
     // makes a PDF fetches them only where the editor would, and only as the editor would.
-    else if (SCHEME.test(written)) src = (pdf ? pdf.remoteImages && /^https:/i.test(written) : /^https?:/i.test(written)) ? webAddress(node.src) : null;
+    else if (SCHEME.test(written)) src = /^https:/i.test(written) && (pdf ? pdf.remoteImages : this.options.remoteImages ?? true) ? webAddress(node.src) : null;
     // A picture of the project: inside the page when it was read; by its path otherwise, which a PDF cannot follow.
     else src = localAddress(node.src) === null ? null : (this.resources.image(destination(node.src)) ?? (pdf ? null : localAddress(node.src)));
     return src ? this.imageElement(src, node) : this.imageText(node);
@@ -294,7 +300,9 @@ class ExportWriter extends HtmlWriter {
     const video = parseVideo(text);
     if (!video) return null;
     const web = webAddress(video.source);
-    const src = web ? (/^https?:/i.test(web) ? web : null) : localAddress(video.source);
+    // On a page of its own a video of the web plays only over https and only where remote media are on.
+    const remote = this.options.pdf ? /^https?:/i.test(web ?? '') : /^https:/i.test(web ?? '') && (this.options.remoteImages ?? true);
+    const src = web ? (remote ? web : null) : localAddress(video.source);
     if (!src) return null;
     if (this.options.pdf) {
       // Paper plays nothing: a video of the web is a link to it, and one of the project its name.
@@ -418,7 +426,14 @@ function pdfStyle(paper: PdfPaper): string {
  * beside it and the ones of the web), use the style sheets written in it and the fonts written
  * in them. Nothing else: no script, no frame, no form, no file of fonts and no connection.
  */
-export const EXPORT_POLICY = "default-src 'none'; img-src data: https: http: file:; media-src https: http: file:; style-src 'unsafe-inline'; font-src data:";
+export function exportPolicy(remoteImages: boolean): string {
+  // Never plain `http:`: a page that reaches out unencrypted can be read and altered on the way.
+  const web = remoteImages ? ' https:' : '';
+  return `default-src 'none'; img-src data:${web} file:; media-src${web} file:; style-src 'unsafe-inline'; font-src data:`;
+}
+
+/** The policy of a page that may load the pictures and videos of the web. */
+export const EXPORT_POLICY = exportPolicy(true);
 
 /**
  * What the browser that makes a PDF is told the page may do: show the pictures it holds and,
@@ -442,7 +457,7 @@ function page(options: ExportOptions, body: string, formulas = ''): string {
 <html${options.language === '' ? '' : ` lang="${escapeAttribute(options.language)}"`}>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="${escapeAttribute(options.pdf ? pdfPolicy(options.pdf.remoteImages) : EXPORT_POLICY)}">
+<meta http-equiv="Content-Security-Policy" content="${escapeAttribute(options.pdf ? pdfPolicy(options.pdf.remoteImages) : exportPolicy(options.remoteImages ?? true))}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeText(options.title)}</title>
 <style>

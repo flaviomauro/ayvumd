@@ -3,7 +3,7 @@
   "description": "Modifiez et lisez du Markdown de façon visuelle\u00a0: la mise en forme s'affiche pendant la saisie, les tableaux se modifient cellule par cellule et les diagrammes Mermaid et PlantUML sont dessinés sur place. Le fichier reste du Markdown brut.",
   "customEditor.displayName": "Éditeur visuel Markdown",
   "capabilities.untrusted": "Dans un espace de travail non approuvé, les images distantes ne sont jamais chargées.",
-  "command.category": "Markdown Visual",
+  "command.category": "AyvuMD",
   "command.openVisualEditor": "Ouvrir dans l'éditeur visuel",
   "command.openTextEditor": "Ouvrir dans l'éditeur de texte",
   "command.enterReadingMode": "Passer en mode lecture",

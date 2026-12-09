@@ -3,7 +3,7 @@
 //   npm run build && npm run harness      then open http://127.0.0.1:5179/
 //
 // The server listens on the loopback address only and serves nothing but the bench, the built
-// editor (`dist/`), one generated picture and one short video. MARKDOWN_VISUAL_DIST names another
+// editor (`dist/`), one generated picture and one short video. AYVUMD_DIST names another
 // folder the editor was built into (see scripts/build.mjs).
 import * as esbuild from 'esbuild';
 import fs from 'node:fs';
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { solidPng } from './lib/png.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const out = path.join(root, 'node_modules', '.cache', 'markdown-visual', 'harness');
+const out = path.join(root, 'node_modules', '.cache', 'ayvumd', 'harness');
 const port = Number(process.env.PORT ?? 5179);
 
 fs.mkdirSync(out, { recursive: true });
@@ -43,7 +43,7 @@ const fixed = new Map([
   ['/harness.js', path.join(out, 'harness.js')],
   ['/files/clip.mp4', path.join(root, 'test', 'fixtures', 'clip.mp4')],
 ]);
-const dist = fs.realpathSync(path.resolve(root, process.env.MARKDOWN_VISUAL_DIST ?? 'dist'));
+const dist = fs.realpathSync(path.resolve(root, process.env.AYVUMD_DIST ?? 'dist'));
 const picture = solidPng(96, 48, [38, 127, 153]);
 
 const server = http.createServer((request, response) => {

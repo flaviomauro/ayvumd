@@ -860,7 +860,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
       if (action.command) await vscode.commands.executeCommand(action.command.command, ...(action.command.arguments ?? []));
     } catch (error) {
       this.log.error(`A fix could not be applied: ${error instanceof Error ? error.message : String(error)}`);
-      void vscode.window.showWarningMessage(l10n.t('The fix could not be applied. Details are in the Output panel, under Markdown Visual Editor.'));
+      void vscode.window.showWarningMessage(l10n.t('The fix could not be applied. Details are in the Output panel, under AyvuMD.'));
     }
   }
 
@@ -1218,7 +1218,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
     this.log.error(`The editor view of ${uri.toString(true)} did not start after being loaded ${MAX_RELOADS + 1} times.`);
     const openAsText = l10n.t('Open in Text Editor');
     const said = vscode.window.showErrorMessage(
-      l10n.t('The visual editor did not start. Close this tab and open the file again. Details are in the Output panel, under Markdown Visual Editor.'),
+      l10n.t('The visual editor did not start. Close this tab and open the file again. Details are in the Output panel, under AyvuMD.'),
       openAsText,
     );
     void said.then((choice) => {
@@ -1265,7 +1265,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
     // What the page counted may be a moment ahead of the document.
     const selected = Math.min(editor.selectedWords, words);
     const total = l10n.t('Words: {0}', number.format(words));
-    this.wordCount.name = l10n.t('Markdown Visual: Word Count');
+    this.wordCount.name = l10n.t('AyvuMD: Word Count');
     this.wordCount.text =
       selected > 0
         ? l10n.t('Words: {0} of {1}', number.format(selected), number.format(words))
@@ -1463,7 +1463,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
     if (refused > 0) {
       void vscode.window.showWarningMessage(
         l10n.t(
-          'Part of what was pasted was not saved. Only pictures, videos and sound are saved, up to {0} MB in one paste. Details are in the Output panel, under Markdown Visual Editor.',
+          'Part of what was pasted was not saved. Only pictures, videos and sound are saved, up to {0} MB in one paste. Details are in the Output panel, under AyvuMD.',
           Math.round(MAX_PASTED_BYTES / (1024 * 1024)),
         ),
       );
@@ -1601,7 +1601,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
       await vscode.workspace.fs.writeFile(target, new TextEncoder().encode(html));
     } catch (error) {
       this.log.error(`The export to ${target.toString(true)} could not be saved: ${error instanceof Error ? error.message : String(error)}`);
-      void vscode.window.showErrorMessage(l10n.t('The document could not be exported. Details are in the Output panel, under Markdown Visual Editor.'));
+      void vscode.window.showErrorMessage(l10n.t('The document could not be exported. Details are in the Output panel, under AyvuMD.'));
       return;
     }
     this.log.info(`${document.uri.toString(true)} was exported to ${target.toString(true)}.`);
@@ -1651,7 +1651,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
       const said = vscode.window.showErrorMessage(
         outcome.reason === 'timeout'
           ? l10n.t('The PDF took too long to be made, and the export was given up.')
-          : l10n.t('The PDF could not be made. Details are in the Output panel, under Markdown Visual Editor.'),
+          : l10n.t('The PDF could not be made. Details are in the Output panel, under AyvuMD.'),
         asHtml,
       );
       void said.then((choice) => {
@@ -1664,7 +1664,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
     } catch (error) {
       this.pdfProblem = 'not saved';
       this.log.error(`The PDF could not be saved to ${target.toString(true)}: ${error instanceof Error ? error.message : String(error)}`);
-      void vscode.window.showErrorMessage(l10n.t('The document could not be exported. Details are in the Output panel, under Markdown Visual Editor.'));
+      void vscode.window.showErrorMessage(l10n.t('The document could not be exported. Details are in the Output panel, under AyvuMD.'));
       return;
     }
     this.log.info(`${document.uri.toString(true)} was exported to ${target.toString(true)}.`);
@@ -1710,7 +1710,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
         await vscode.workspace.fs.writeFile(target, format === 'png' && png ? png : new TextEncoder().encode(message.svg));
       } catch (error) {
         this.log.error(`The picture ${target.toString(true)} could not be saved: ${error instanceof Error ? error.message : String(error)}`);
-        void vscode.window.showErrorMessage(l10n.t('The picture could not be saved. Details are in the Output panel, under Markdown Visual Editor.'));
+        void vscode.window.showErrorMessage(l10n.t('The picture could not be saved. Details are in the Output panel, under AyvuMD.'));
         return;
       }
       this.log.info(`A diagram of ${document.uri.toString(true)} was saved to ${target.toString(true)}.`);
@@ -1773,7 +1773,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
             distUri: failing ? `${dist}/unavailable` : dist,
             allowRemoteImages: config.allowRemoteImages,
             language: l10n.language,
-            title: 'Markdown Visual Editor',
+            title: 'AyvuMD',
             nonce: randomBytes(18).toString('base64'),
             attempt: editor.attempt,
           });

@@ -52,12 +52,24 @@
         "viewType": "markdownVisual.editor",
         "displayName": "%customEditor.displayName%",
         "selector": [
-          { "filenamePattern": "*.md" },
-          { "filenamePattern": "*.markdown" },
-          { "filenamePattern": "*.mdown" },
-          { "filenamePattern": "*.mkd" },
-          { "filenamePattern": "*.mkdn" },
-          { "filenamePattern": "*.mdwn" }
+          {
+            "filenamePattern": "*.md"
+          },
+          {
+            "filenamePattern": "*.markdown"
+          },
+          {
+            "filenamePattern": "*.mdown"
+          },
+          {
+            "filenamePattern": "*.mkd"
+          },
+          {
+            "filenamePattern": "*.mkdn"
+          },
+          {
+            "filenamePattern": "*.mdwn"
+          }
         ],
         "priority": "option"
       }
@@ -74,171 +86,734 @@
       ]
     },
     "commands": [
-      { "command": "markdownVisual.openVisualEditor", "title": "%command.openVisualEditor%", "category": "%command.category%", "icon": "$(markdown)" },
-      { "command": "markdownVisual.openTextEditor", "title": "%command.openTextEditor%", "category": "%command.category%", "icon": "$(go-to-file)" },
-      { "command": "markdownVisual.enterReadingMode", "title": "%command.enterReadingMode%", "category": "%command.category%", "icon": "$(book)" },
-      { "command": "markdownVisual.enterEditMode", "title": "%command.enterEditMode%", "category": "%command.category%", "icon": "$(edit)" },
-      { "command": "markdownVisual.insertDiagram", "title": "%command.insertDiagram%", "category": "%command.category%", "icon": "$(type-hierarchy)" },
-      { "command": "markdownVisual.insertTable", "title": "%command.insertTable%", "category": "%command.category%", "icon": "$(table)" },
-      { "command": "markdownVisual.toggleBold", "title": "%command.toggleBold%", "category": "%command.category%" },
-      { "command": "markdownVisual.toggleItalic", "title": "%command.toggleItalic%", "category": "%command.category%" },
-      { "command": "markdownVisual.toggleStrikethrough", "title": "%command.toggleStrikethrough%", "category": "%command.category%" },
-      { "command": "markdownVisual.toggleInlineCode", "title": "%command.toggleInlineCode%", "category": "%command.category%" },
-      { "command": "markdownVisual.insertLink", "title": "%command.insertLink%", "category": "%command.category%" },
-      { "command": "markdownVisual.insertDocumentLink", "title": "%command.insertDocumentLink%", "category": "%command.category%", "icon": "$(link)" },
-      { "command": "markdownVisual.toggleTheme", "title": "%command.toggleTheme%", "category": "%command.category%", "icon": "$(color-mode)" },
-      { "command": "markdownVisual.setHeading", "title": "%command.setHeading%", "category": "%command.category%" },
-      { "command": "markdownVisual.toggleBulletList", "title": "%command.toggleBulletList%", "category": "%command.category%" },
-      { "command": "markdownVisual.toggleNumberedList", "title": "%command.toggleNumberedList%", "category": "%command.category%" },
-      { "command": "markdownVisual.toggleTaskList", "title": "%command.toggleTaskList%", "category": "%command.category%" },
-      { "command": "markdownVisual.toggleBlockquote", "title": "%command.toggleBlockquote%", "category": "%command.category%" },
-      { "command": "markdownVisual.insertCodeBlock", "title": "%command.insertCodeBlock%", "category": "%command.category%" },
-      { "command": "markdownVisual.insertMath", "title": "%command.insertMath%", "category": "%command.category%" },
-      { "command": "markdownVisual.insertFrontMatter", "title": "%command.insertFrontMatter%", "category": "%command.category%" },
-      { "command": "markdownVisual.tableOfContents", "title": "%command.tableOfContents%", "category": "%command.category%" },
-      { "command": "markdownVisual.goToHeading", "title": "%command.goToHeading%", "category": "%command.category%", "icon": "$(list-tree)" },
-      { "command": "markdownVisual.showStructure", "title": "%command.showStructure%", "category": "%command.category%", "icon": "$(list-tree)" },
-      { "command": "markdownVisual.quickFix", "title": "%command.quickFix%", "category": "%command.category%", "icon": "$(lightbulb)" },
-      { "command": "markdownVisual.pasteAsPlainText", "title": "%command.pasteAsPlainText%", "category": "%command.category%" },
-      { "command": "markdownVisual.openLink", "title": "%command.openLink%", "category": "%command.category%" },
-      { "command": "markdownVisual.copyLinkAddress", "title": "%command.copyLinkAddress%", "category": "%command.category%" },
-      { "command": "markdownVisual.copyAsFormattedText", "title": "%command.copyAsFormattedText%", "category": "%command.category%" },
-      { "command": "markdownVisual.goToFootnote", "title": "%command.goToFootnote%", "category": "%command.category%" },
-      { "command": "markdownVisual.exportHtml", "title": "%command.exportHtml%", "category": "%command.category%" },
-      { "command": "markdownVisual.exportPdf", "title": "%command.exportPdf%", "category": "%command.category%" },
-      { "command": "markdownVisual.enlargeDiagram", "title": "%command.enlargeDiagram%", "category": "%command.category%" },
-      { "command": "markdownVisual.saveDiagram", "title": "%command.saveDiagram%", "category": "%command.category%" },
-      { "command": "markdownVisual.foldAll", "title": "%command.foldAll%", "category": "%command.category%" },
-      { "command": "markdownVisual.unfoldAll", "title": "%command.unfoldAll%", "category": "%command.category%" },
-      { "command": "markdownVisual.setAsDefaultEditor", "title": "%command.setAsDefaultEditor%", "category": "%command.category%" },
-      { "command": "markdownVisual.unsetAsDefaultEditor", "title": "%command.unsetAsDefaultEditor%", "category": "%command.category%" }
+      {
+        "command": "markdownVisual.openVisualEditor",
+        "title": "%command.openVisualEditor%",
+        "category": "%command.category%",
+        "icon": "$(markdown)"
+      },
+      {
+        "command": "markdownVisual.openTextEditor",
+        "title": "%command.openTextEditor%",
+        "category": "%command.category%",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "markdownVisual.enterReadingMode",
+        "title": "%command.enterReadingMode%",
+        "category": "%command.category%",
+        "icon": "$(book)"
+      },
+      {
+        "command": "markdownVisual.enterEditMode",
+        "title": "%command.enterEditMode%",
+        "category": "%command.category%",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "markdownVisual.insertDiagram",
+        "title": "%command.insertDiagram%",
+        "category": "%command.category%",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "markdownVisual.insertTable",
+        "title": "%command.insertTable%",
+        "category": "%command.category%",
+        "icon": "$(table)"
+      },
+      {
+        "command": "markdownVisual.toggleBold",
+        "title": "%command.toggleBold%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.toggleItalic",
+        "title": "%command.toggleItalic%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.toggleStrikethrough",
+        "title": "%command.toggleStrikethrough%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.toggleInlineCode",
+        "title": "%command.toggleInlineCode%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.insertLink",
+        "title": "%command.insertLink%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.insertDocumentLink",
+        "title": "%command.insertDocumentLink%",
+        "category": "%command.category%",
+        "icon": "$(link)"
+      },
+      {
+        "command": "markdownVisual.toggleTheme",
+        "title": "%command.toggleTheme%",
+        "category": "%command.category%",
+        "icon": "$(color-mode)"
+      },
+      {
+        "command": "markdownVisual.setHeading",
+        "title": "%command.setHeading%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.toggleBulletList",
+        "title": "%command.toggleBulletList%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.toggleNumberedList",
+        "title": "%command.toggleNumberedList%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.toggleTaskList",
+        "title": "%command.toggleTaskList%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.toggleBlockquote",
+        "title": "%command.toggleBlockquote%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.insertCodeBlock",
+        "title": "%command.insertCodeBlock%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.insertMath",
+        "title": "%command.insertMath%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.insertFrontMatter",
+        "title": "%command.insertFrontMatter%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.tableOfContents",
+        "title": "%command.tableOfContents%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.goToHeading",
+        "title": "%command.goToHeading%",
+        "category": "%command.category%",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "markdownVisual.showStructure",
+        "title": "%command.showStructure%",
+        "category": "%command.category%",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "markdownVisual.quickFix",
+        "title": "%command.quickFix%",
+        "category": "%command.category%",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "markdownVisual.pasteAsPlainText",
+        "title": "%command.pasteAsPlainText%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.openLink",
+        "title": "%command.openLink%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.copyLinkAddress",
+        "title": "%command.copyLinkAddress%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.copyAsFormattedText",
+        "title": "%command.copyAsFormattedText%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.goToFootnote",
+        "title": "%command.goToFootnote%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.exportHtml",
+        "title": "%command.exportHtml%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.exportPdf",
+        "title": "%command.exportPdf%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.enlargeDiagram",
+        "title": "%command.enlargeDiagram%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.saveDiagram",
+        "title": "%command.saveDiagram%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.foldAll",
+        "title": "%command.foldAll%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.unfoldAll",
+        "title": "%command.unfoldAll%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.setAsDefaultEditor",
+        "title": "%command.setAsDefaultEditor%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "markdownVisual.unsetAsDefaultEditor",
+        "title": "%command.unsetAsDefaultEditor%",
+        "category": "%command.category%"
+      }
     ],
     "submenus": [
-      { "id": "markdownVisual.formatMenu", "label": "%menu.format%" },
-      { "id": "markdownVisual.insertMenu", "label": "%menu.insert%" }
+      {
+        "id": "markdownVisual.formatMenu",
+        "label": "%menu.format%"
+      },
+      {
+        "id": "markdownVisual.insertMenu",
+        "label": "%menu.insert%"
+      }
     ],
     "menus": {
       "editor/title": [
-        { "command": "markdownVisual.openVisualEditor", "when": "resourceLangId == markdown && activeCustomEditorId != 'markdownVisual.editor' && !isInDiffEditor", "group": "navigation@90" },
-        { "command": "markdownVisual.insertTable", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "navigation@91" },
-        { "command": "markdownVisual.insertDiagram", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "navigation@92" },
-        { "command": "markdownVisual.enterReadingMode", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "navigation@93" },
-        { "command": "markdownVisual.enterEditMode", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'read' && markdownVisual.canEdit", "group": "navigation@93" },
-        { "command": "markdownVisual.openTextEditor", "when": "activeCustomEditorId == 'markdownVisual.editor'", "group": "navigation@94" },
-        { "command": "markdownVisual.toggleTheme", "when": "activeCustomEditorId == 'markdownVisual.editor'", "group": "navigation@95" },
-        { "command": "markdownVisual.toggleBold", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "1_inline@1" },
-        { "command": "markdownVisual.toggleItalic", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "1_inline@2" },
-        { "command": "markdownVisual.toggleStrikethrough", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "1_inline@3" },
-        { "command": "markdownVisual.toggleInlineCode", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "1_inline@4" },
-        { "command": "markdownVisual.insertLink", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "1_inline@5" },
-        { "command": "markdownVisual.insertDocumentLink", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "1_inline@6" },
-        { "command": "markdownVisual.setHeading", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "2_block@1" },
-        { "command": "markdownVisual.toggleBulletList", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "2_block@2" },
-        { "command": "markdownVisual.toggleNumberedList", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "2_block@3" },
-        { "command": "markdownVisual.toggleTaskList", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "2_block@4" },
-        { "command": "markdownVisual.toggleBlockquote", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "2_block@5" },
-        { "command": "markdownVisual.insertCodeBlock", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "2_block@6" },
-        { "command": "markdownVisual.insertMath", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit' && markdownVisual.math", "group": "2_block@7" },
-        { "command": "markdownVisual.insertFrontMatter", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "2_block@8" },
-        { "command": "markdownVisual.tableOfContents", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "2_block@9" },
-        { "command": "markdownVisual.goToHeading", "when": "activeCustomEditorId == 'markdownVisual.editor'", "group": "3_tools@1" },
-        { "command": "markdownVisual.showStructure", "when": "activeCustomEditorId == 'markdownVisual.editor'", "group": "3_tools@1.5" },
-        { "command": "markdownVisual.quickFix", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "3_tools@2" },
-        { "command": "markdownVisual.copyAsFormattedText", "when": "activeCustomEditorId == 'markdownVisual.editor'", "group": "3_tools@3" },
-        { "command": "markdownVisual.pasteAsPlainText", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'", "group": "3_tools@4" },
-        { "command": "markdownVisual.foldAll", "when": "activeCustomEditorId == 'markdownVisual.editor'", "group": "3_tools@5" },
-        { "command": "markdownVisual.unfoldAll", "when": "activeCustomEditorId == 'markdownVisual.editor'", "group": "3_tools@6" },
-        { "command": "markdownVisual.exportHtml", "when": "activeCustomEditorId == 'markdownVisual.editor'", "group": "3_tools@7" },
-        { "command": "markdownVisual.exportPdf", "when": "activeCustomEditorId == 'markdownVisual.editor'", "group": "3_tools@7.5" },
-        { "command": "markdownVisual.setAsDefaultEditor", "when": "activeCustomEditorId == 'markdownVisual.editor' && !markdownVisual.isDefault", "group": "4_default@1" },
-        { "command": "markdownVisual.unsetAsDefaultEditor", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.isDefault", "group": "4_default@1" }
+        {
+          "command": "markdownVisual.openVisualEditor",
+          "when": "resourceLangId == markdown && activeCustomEditorId != 'markdownVisual.editor' && !isInDiffEditor",
+          "group": "navigation@90"
+        },
+        {
+          "command": "markdownVisual.insertTable",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "navigation@91"
+        },
+        {
+          "command": "markdownVisual.insertDiagram",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "navigation@92"
+        },
+        {
+          "command": "markdownVisual.enterReadingMode",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "navigation@93"
+        },
+        {
+          "command": "markdownVisual.enterEditMode",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'read' && markdownVisual.canEdit",
+          "group": "navigation@93"
+        },
+        {
+          "command": "markdownVisual.openTextEditor",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'",
+          "group": "navigation@94"
+        },
+        {
+          "command": "markdownVisual.toggleTheme",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'",
+          "group": "navigation@95"
+        },
+        {
+          "command": "markdownVisual.toggleBold",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "1_inline@1"
+        },
+        {
+          "command": "markdownVisual.toggleItalic",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "1_inline@2"
+        },
+        {
+          "command": "markdownVisual.toggleStrikethrough",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "1_inline@3"
+        },
+        {
+          "command": "markdownVisual.toggleInlineCode",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "1_inline@4"
+        },
+        {
+          "command": "markdownVisual.insertLink",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "1_inline@5"
+        },
+        {
+          "command": "markdownVisual.insertDocumentLink",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "1_inline@6"
+        },
+        {
+          "command": "markdownVisual.setHeading",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "2_block@1"
+        },
+        {
+          "command": "markdownVisual.toggleBulletList",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "2_block@2"
+        },
+        {
+          "command": "markdownVisual.toggleNumberedList",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "2_block@3"
+        },
+        {
+          "command": "markdownVisual.toggleTaskList",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "2_block@4"
+        },
+        {
+          "command": "markdownVisual.toggleBlockquote",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "2_block@5"
+        },
+        {
+          "command": "markdownVisual.insertCodeBlock",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "2_block@6"
+        },
+        {
+          "command": "markdownVisual.insertMath",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit' && markdownVisual.math",
+          "group": "2_block@7"
+        },
+        {
+          "command": "markdownVisual.insertFrontMatter",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "2_block@8"
+        },
+        {
+          "command": "markdownVisual.tableOfContents",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "2_block@9"
+        },
+        {
+          "command": "markdownVisual.goToHeading",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'",
+          "group": "3_tools@1"
+        },
+        {
+          "command": "markdownVisual.showStructure",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'",
+          "group": "3_tools@1.5"
+        },
+        {
+          "command": "markdownVisual.quickFix",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "3_tools@2"
+        },
+        {
+          "command": "markdownVisual.copyAsFormattedText",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'",
+          "group": "3_tools@3"
+        },
+        {
+          "command": "markdownVisual.pasteAsPlainText",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'",
+          "group": "3_tools@4"
+        },
+        {
+          "command": "markdownVisual.foldAll",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'",
+          "group": "3_tools@5"
+        },
+        {
+          "command": "markdownVisual.unfoldAll",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'",
+          "group": "3_tools@6"
+        },
+        {
+          "command": "markdownVisual.exportHtml",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'",
+          "group": "3_tools@7"
+        },
+        {
+          "command": "markdownVisual.exportPdf",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'",
+          "group": "3_tools@7.5"
+        },
+        {
+          "command": "markdownVisual.setAsDefaultEditor",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && !markdownVisual.isDefault",
+          "group": "4_default@1"
+        },
+        {
+          "command": "markdownVisual.unsetAsDefaultEditor",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.isDefault",
+          "group": "4_default@1"
+        }
       ],
       "explorer/context": [
-        { "command": "markdownVisual.openVisualEditor", "when": "resourceLangId == markdown", "group": "navigation@90" }
+        {
+          "command": "markdownVisual.openVisualEditor",
+          "when": "resourceLangId == markdown",
+          "group": "navigation@90"
+        }
       ],
       "webview/context": [
-        { "command": "markdownVisual.openLink", "when": "webviewId == 'markdownVisual.editor' && markdownVisual.link", "group": "1_link@1" },
-        { "command": "markdownVisual.copyLinkAddress", "when": "webviewId == 'markdownVisual.editor' && markdownVisual.link", "group": "1_link@2" },
-        { "command": "markdownVisual.enlargeDiagram", "when": "webviewId == 'markdownVisual.editor' && markdownVisual.diagram", "group": "1_diagram@1" },
-        { "command": "markdownVisual.saveDiagram", "when": "webviewId == 'markdownVisual.editor' && markdownVisual.diagram", "group": "1_diagram@2" },
-        { "submenu": "markdownVisual.formatMenu", "when": "webviewId == 'markdownVisual.editor' && markdownVisual.mode == 'edit' && webviewSection == 'text'", "group": "2_edit@1" },
-        { "submenu": "markdownVisual.insertMenu", "when": "webviewId == 'markdownVisual.editor' && markdownVisual.mode == 'edit' && webviewSection == 'text'", "group": "2_edit@2" },
-        { "command": "markdownVisual.copyAsFormattedText", "when": "webviewId == 'markdownVisual.editor' && webviewSection == 'text'", "group": "5_cutcopypaste@2.5" },
-        { "command": "markdownVisual.pasteAsPlainText", "when": "webviewId == 'markdownVisual.editor' && markdownVisual.mode == 'edit' && webviewSection == 'text'", "group": "5_cutcopypaste@4" },
-        { "command": "markdownVisual.goToHeading", "when": "webviewId == 'markdownVisual.editor'", "group": "7_view@1" },
-        { "command": "markdownVisual.showStructure", "when": "webviewId == 'markdownVisual.editor'", "group": "7_view@1.5" },
-        { "command": "markdownVisual.foldAll", "when": "webviewId == 'markdownVisual.editor'", "group": "7_view@2" },
-        { "command": "markdownVisual.unfoldAll", "when": "webviewId == 'markdownVisual.editor'", "group": "7_view@3" },
-        { "command": "markdownVisual.openTextEditor", "when": "webviewId == 'markdownVisual.editor'", "group": "8_editor@1" }
+        {
+          "command": "markdownVisual.openLink",
+          "when": "webviewId == 'markdownVisual.editor' && markdownVisual.link",
+          "group": "1_link@1"
+        },
+        {
+          "command": "markdownVisual.copyLinkAddress",
+          "when": "webviewId == 'markdownVisual.editor' && markdownVisual.link",
+          "group": "1_link@2"
+        },
+        {
+          "command": "markdownVisual.enlargeDiagram",
+          "when": "webviewId == 'markdownVisual.editor' && markdownVisual.diagram",
+          "group": "1_diagram@1"
+        },
+        {
+          "command": "markdownVisual.saveDiagram",
+          "when": "webviewId == 'markdownVisual.editor' && markdownVisual.diagram",
+          "group": "1_diagram@2"
+        },
+        {
+          "submenu": "markdownVisual.formatMenu",
+          "when": "webviewId == 'markdownVisual.editor' && markdownVisual.mode == 'edit' && webviewSection == 'text'",
+          "group": "2_edit@1"
+        },
+        {
+          "submenu": "markdownVisual.insertMenu",
+          "when": "webviewId == 'markdownVisual.editor' && markdownVisual.mode == 'edit' && webviewSection == 'text'",
+          "group": "2_edit@2"
+        },
+        {
+          "command": "markdownVisual.copyAsFormattedText",
+          "when": "webviewId == 'markdownVisual.editor' && webviewSection == 'text'",
+          "group": "5_cutcopypaste@2.5"
+        },
+        {
+          "command": "markdownVisual.pasteAsPlainText",
+          "when": "webviewId == 'markdownVisual.editor' && markdownVisual.mode == 'edit' && webviewSection == 'text'",
+          "group": "5_cutcopypaste@4"
+        },
+        {
+          "command": "markdownVisual.goToHeading",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "7_view@1"
+        },
+        {
+          "command": "markdownVisual.showStructure",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "7_view@1.5"
+        },
+        {
+          "command": "markdownVisual.foldAll",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "7_view@2"
+        },
+        {
+          "command": "markdownVisual.unfoldAll",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "7_view@3"
+        },
+        {
+          "command": "markdownVisual.openTextEditor",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "8_editor@1"
+        }
       ],
       "markdownVisual.formatMenu": [
-        { "command": "markdownVisual.toggleBold", "when": "webviewId == 'markdownVisual.editor'", "group": "1_inline@1" },
-        { "command": "markdownVisual.toggleItalic", "when": "webviewId == 'markdownVisual.editor'", "group": "1_inline@2" },
-        { "command": "markdownVisual.toggleStrikethrough", "when": "webviewId == 'markdownVisual.editor'", "group": "1_inline@3" },
-        { "command": "markdownVisual.toggleInlineCode", "when": "webviewId == 'markdownVisual.editor'", "group": "1_inline@4" },
-        { "command": "markdownVisual.insertLink", "when": "webviewId == 'markdownVisual.editor'", "group": "1_inline@5" },
-        { "command": "markdownVisual.setHeading", "when": "webviewId == 'markdownVisual.editor'", "group": "2_block@1" },
-        { "command": "markdownVisual.toggleBulletList", "when": "webviewId == 'markdownVisual.editor'", "group": "2_block@2" },
-        { "command": "markdownVisual.toggleNumberedList", "when": "webviewId == 'markdownVisual.editor'", "group": "2_block@3" },
-        { "command": "markdownVisual.toggleTaskList", "when": "webviewId == 'markdownVisual.editor'", "group": "2_block@4" },
-        { "command": "markdownVisual.toggleBlockquote", "when": "webviewId == 'markdownVisual.editor'", "group": "2_block@5" }
+        {
+          "command": "markdownVisual.toggleBold",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "1_inline@1"
+        },
+        {
+          "command": "markdownVisual.toggleItalic",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "1_inline@2"
+        },
+        {
+          "command": "markdownVisual.toggleStrikethrough",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "1_inline@3"
+        },
+        {
+          "command": "markdownVisual.toggleInlineCode",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "1_inline@4"
+        },
+        {
+          "command": "markdownVisual.insertLink",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "1_inline@5"
+        },
+        {
+          "command": "markdownVisual.setHeading",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "2_block@1"
+        },
+        {
+          "command": "markdownVisual.toggleBulletList",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "2_block@2"
+        },
+        {
+          "command": "markdownVisual.toggleNumberedList",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "2_block@3"
+        },
+        {
+          "command": "markdownVisual.toggleTaskList",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "2_block@4"
+        },
+        {
+          "command": "markdownVisual.toggleBlockquote",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "2_block@5"
+        }
       ],
       "markdownVisual.insertMenu": [
-        { "command": "markdownVisual.insertTable", "when": "webviewId == 'markdownVisual.editor'", "group": "1_block@1" },
-        { "command": "markdownVisual.insertDiagram", "when": "webviewId == 'markdownVisual.editor'", "group": "1_block@2" },
-        { "command": "markdownVisual.insertCodeBlock", "when": "webviewId == 'markdownVisual.editor'", "group": "1_block@3" },
-        { "command": "markdownVisual.insertMath", "when": "webviewId == 'markdownVisual.editor' && markdownVisual.math", "group": "1_block@4" },
-        { "command": "markdownVisual.insertDocumentLink", "when": "webviewId == 'markdownVisual.editor'", "group": "2_link@1" },
-        { "command": "markdownVisual.tableOfContents", "when": "webviewId == 'markdownVisual.editor'", "group": "3_document@1" },
-        { "command": "markdownVisual.insertFrontMatter", "when": "webviewId == 'markdownVisual.editor'", "group": "3_document@2" }
+        {
+          "command": "markdownVisual.insertTable",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "1_block@1"
+        },
+        {
+          "command": "markdownVisual.insertDiagram",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "1_block@2"
+        },
+        {
+          "command": "markdownVisual.insertCodeBlock",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "1_block@3"
+        },
+        {
+          "command": "markdownVisual.insertMath",
+          "when": "webviewId == 'markdownVisual.editor' && markdownVisual.math",
+          "group": "1_block@4"
+        },
+        {
+          "command": "markdownVisual.insertDocumentLink",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "2_link@1"
+        },
+        {
+          "command": "markdownVisual.tableOfContents",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "3_document@1"
+        },
+        {
+          "command": "markdownVisual.insertFrontMatter",
+          "when": "webviewId == 'markdownVisual.editor'",
+          "group": "3_document@2"
+        }
       ],
       "commandPalette": [
-        { "command": "markdownVisual.openVisualEditor", "when": "resourceLangId == markdown && activeCustomEditorId != 'markdownVisual.editor'" },
-        { "command": "markdownVisual.openTextEditor", "when": "activeCustomEditorId == 'markdownVisual.editor'" },
-        { "command": "markdownVisual.enterReadingMode", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.enterEditMode", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'read' && markdownVisual.canEdit" },
-        { "command": "markdownVisual.insertDiagram", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.insertTable", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.toggleBold", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.toggleItalic", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.toggleStrikethrough", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.toggleInlineCode", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.insertLink", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.insertDocumentLink", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.toggleTheme", "when": "activeCustomEditorId == 'markdownVisual.editor'" },
-        { "command": "markdownVisual.setHeading", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.toggleBulletList", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.toggleNumberedList", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.toggleTaskList", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.toggleBlockquote", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.insertCodeBlock", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.insertMath", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit' && markdownVisual.math" },
-        { "command": "markdownVisual.insertFrontMatter", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.tableOfContents", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.goToHeading", "when": "activeCustomEditorId == 'markdownVisual.editor'" },
-        { "command": "markdownVisual.showStructure", "when": "activeCustomEditorId == 'markdownVisual.editor'" },
-        { "command": "markdownVisual.goToFootnote", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.quickFix", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.pasteAsPlainText", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-        { "command": "markdownVisual.openLink", "when": "false" },
-        { "command": "markdownVisual.copyLinkAddress", "when": "false" },
-        { "command": "markdownVisual.copyAsFormattedText", "when": "activeCustomEditorId == 'markdownVisual.editor'" },
-        { "command": "markdownVisual.exportHtml", "when": "activeCustomEditorId == 'markdownVisual.editor'" },
-        { "command": "markdownVisual.exportPdf", "when": "activeCustomEditorId == 'markdownVisual.editor'" },
-        { "command": "markdownVisual.enlargeDiagram", "when": "activeCustomEditorId == 'markdownVisual.editor'" },
-        { "command": "markdownVisual.saveDiagram", "when": "activeCustomEditorId == 'markdownVisual.editor'" },
-        { "command": "markdownVisual.foldAll", "when": "activeCustomEditorId == 'markdownVisual.editor'" },
-        { "command": "markdownVisual.unfoldAll", "when": "activeCustomEditorId == 'markdownVisual.editor'" },
-        { "command": "markdownVisual.setAsDefaultEditor", "when": "!markdownVisual.isDefault" },
-        { "command": "markdownVisual.unsetAsDefaultEditor", "when": "markdownVisual.isDefault || !markdownVisual.started" }
+        {
+          "command": "markdownVisual.openVisualEditor",
+          "when": "resourceLangId == markdown && activeCustomEditorId != 'markdownVisual.editor'"
+        },
+        {
+          "command": "markdownVisual.openTextEditor",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'"
+        },
+        {
+          "command": "markdownVisual.enterReadingMode",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.enterEditMode",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'read' && markdownVisual.canEdit"
+        },
+        {
+          "command": "markdownVisual.insertDiagram",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.insertTable",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.toggleBold",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.toggleItalic",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.toggleStrikethrough",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.toggleInlineCode",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.insertLink",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.insertDocumentLink",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.toggleTheme",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'"
+        },
+        {
+          "command": "markdownVisual.setHeading",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.toggleBulletList",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.toggleNumberedList",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.toggleTaskList",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.toggleBlockquote",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.insertCodeBlock",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.insertMath",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit' && markdownVisual.math"
+        },
+        {
+          "command": "markdownVisual.insertFrontMatter",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.tableOfContents",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.goToHeading",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'"
+        },
+        {
+          "command": "markdownVisual.showStructure",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'"
+        },
+        {
+          "command": "markdownVisual.goToFootnote",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.quickFix",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.pasteAsPlainText",
+          "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+        },
+        {
+          "command": "markdownVisual.openLink",
+          "when": "false"
+        },
+        {
+          "command": "markdownVisual.copyLinkAddress",
+          "when": "false"
+        },
+        {
+          "command": "markdownVisual.copyAsFormattedText",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'"
+        },
+        {
+          "command": "markdownVisual.exportHtml",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'"
+        },
+        {
+          "command": "markdownVisual.exportPdf",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'"
+        },
+        {
+          "command": "markdownVisual.enlargeDiagram",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'"
+        },
+        {
+          "command": "markdownVisual.saveDiagram",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'"
+        },
+        {
+          "command": "markdownVisual.foldAll",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'"
+        },
+        {
+          "command": "markdownVisual.unfoldAll",
+          "when": "activeCustomEditorId == 'markdownVisual.editor'"
+        },
+        {
+          "command": "markdownVisual.setAsDefaultEditor",
+          "when": "!markdownVisual.isDefault"
+        },
+        {
+          "command": "markdownVisual.unsetAsDefaultEditor",
+          "when": "markdownVisual.isDefault || !markdownVisual.started"
+        }
       ]
     },
     "keybindings": [
-      { "command": "markdownVisual.goToHeading", "key": "ctrl+shift+o", "mac": "cmd+shift+o", "when": "activeCustomEditorId == 'markdownVisual.editor'" },
-      { "command": "markdownVisual.goToFootnote", "key": "f12", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-      { "command": "markdownVisual.quickFix", "key": "ctrl+.", "mac": "cmd+.", "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'" },
-      { "command": "markdownVisual.foldAll", "key": "ctrl+k ctrl+0", "mac": "cmd+k cmd+0", "when": "activeCustomEditorId == 'markdownVisual.editor' && !terminalFocus" },
-      { "command": "markdownVisual.unfoldAll", "key": "ctrl+k ctrl+j", "mac": "cmd+k cmd+j", "when": "activeCustomEditorId == 'markdownVisual.editor' && !terminalFocus" }
+      {
+        "command": "markdownVisual.goToHeading",
+        "key": "ctrl+shift+o",
+        "mac": "cmd+shift+o",
+        "when": "activeCustomEditorId == 'markdownVisual.editor'"
+      },
+      {
+        "command": "markdownVisual.goToFootnote",
+        "key": "f12",
+        "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+      },
+      {
+        "command": "markdownVisual.quickFix",
+        "key": "ctrl+.",
+        "mac": "cmd+.",
+        "when": "activeCustomEditorId == 'markdownVisual.editor' && markdownVisual.mode == 'edit'"
+      },
+      {
+        "command": "markdownVisual.foldAll",
+        "key": "ctrl+k ctrl+0",
+        "mac": "cmd+k cmd+0",
+        "when": "activeCustomEditorId == 'markdownVisual.editor' && !terminalFocus"
+      },
+      {
+        "command": "markdownVisual.unfoldAll",
+        "key": "ctrl+k ctrl+j",
+        "mac": "cmd+k cmd+j",
+        "when": "activeCustomEditorId == 'markdownVisual.editor' && !terminalFocus"
+      }
     ],
     "configuration": {
       "title": "%configuration.title%",
@@ -340,6 +915,7 @@
     "esbuild": "0.28.2",
     "katex": "0.18.10",
     "mermaid": "12.2.0",
+    "ovsx": "1.4.0",
     "typescript": "7.0.2"
   }
 }

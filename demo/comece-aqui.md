@@ -117,6 +117,6 @@ Uma imagem mais larga que o texto é ajustada à largura do documento:
 | Inserir tabela e diagrama | Botões da barra de título do editor |
 | Modo leitura | Botão do livro, na mesma barra |
 | Tema claro e escuro | Botão do círculo meio preenchido, na mesma barra |
-| Formatação, título, listas, link para documento | Menu `…` da barra de título, ou Paleta de Comandos em **Markdown Visual** |
+| Formatação, título, listas, link para documento | Menu `…` da barra de título, ou Paleta de Comandos em **AyvuMD** |
 | Localizar e substituir | `Cmd+F` |
 | Editor de texto comum | Botão de abrir no editor de texto; os dois podem ficar lado a lado, e a troca mantém o lugar |

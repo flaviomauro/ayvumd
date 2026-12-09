@@ -4644,7 +4644,7 @@ const tests: [string, () => Promise<void>][] = [
       assert.ok(page.startsWith('<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n'), page.slice(0, 120));
       assert.ok(
         page.includes(
-          `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https: http: file:; media-src https: http: file:; style-src 'unsafe-inline'; font-src data:">`,
+          `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; media-src file:; style-src 'unsafe-inline'; font-src data:">`,
         ),
       );
       assert.ok(page.includes('<title>Exported notes</title>'));
@@ -4822,7 +4822,7 @@ const tests: [string, () => Promise<void>][] = [
         const valueOf = (flag: string): string => args.find((arg) => arg.startsWith(flag))!.slice(flag.length);
         const folder = path.dirname(valueOf('--print-to-pdf='));
         // All it was handed is in one folder, made for this among the temporary files, and gone now.
-        assert.match(path.basename(folder), /^markdown-visual-pdf-/);
+        assert.match(path.basename(folder), /^ayvumd-pdf-/);
         assert.equal(path.dirname(valueOf('--user-data-dir=')), folder);
         assert.equal(fileURLToPath(args[args.length - 1]!), path.join(folder, 'page.html'));
         assert.equal(folder.startsWith(vscode.workspace.workspaceFolders![0]!.uri.fsPath), false, 'the work is not done in the project');
@@ -4913,7 +4913,7 @@ const tests: [string, () => Promise<void>][] = [
       const document = documentOf(uri);
       const before = normalized(document);
       await until(async () => (await probe(uri, 'snapshot')).diagrams === 2 && (await probe(uri, 'snapshot')).formulas === 2, 'the diagrams and the formulas are drawn', 60_000);
-      const temporary = (): string[] => fs.readdirSync(os.tmpdir()).filter((name) => name.startsWith('markdown-visual-pdf-'));
+      const temporary = (): string[] => fs.readdirSync(os.tmpdir()).filter((name) => name.startsWith('ayvumd-pdf-'));
       const there = temporary();
 
       const target = fileUri('exported by the browser.pdf');
@@ -4930,7 +4930,7 @@ const tests: [string, () => Promise<void>][] = [
         assert.ok(pdf.includes('/Title (Exported notes)'), 'the PDF has the title of the document');
         assert.ok(pdf.includes('/URI (https://example.com/)'), 'the link to the web is a link of the PDF');
         // It says nothing of where it was made: neither the folder of the work nor the file of the page.
-        assert.equal(/markdown-visual-pdf-|page\.html|file:\/\//.test(pdf), false, 'the PDF names no file of the computer');
+        assert.equal(/ayvumd-pdf-|page\.html|file:\/\//.test(pdf), false, 'the PDF names no file of the computer');
         assert.equal(pdf.includes(vscode.workspace.workspaceFolders![0]!.uri.fsPath), false);
         notes.push(`Export to PDF: ${path.basename(path.dirname(path.dirname(path.dirname(browser)))) || browser} made a PDF of ${Math.round(pdf.length / 1024)} KB.`);
 

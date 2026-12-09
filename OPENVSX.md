@@ -40,8 +40,8 @@ Guia para empacotar e publicar esta extensão no [Open VSX Registry](https://ope
 O workflow [.github/workflows/publish-openvsx.yml](.github/workflows/publish-openvsx.yml) publica automaticamente no Open VSX quando uma tag `v*` (ex.: `v0.1.0`) é enviada para o repositório, ou quando acionado manualmente (`workflow_dispatch`).
 
 Para ativá-lo:
-1. No repositório `https://github.com/flaviomauro/ayvumd`, acesse **Settings → Secrets and variables → Actions**.
-2. Crie o secret `OVSX_PAT` com o seu Access Token do Open VSX.
+1. No repositório `https://github.com/flaviomauro/ayvumd`, acesse **Settings → Environments** e crie o environment `openvsx`, com você como **Required reviewer** (a publicação só roda depois da sua aprovação).
+2. Nesse environment, em **Environment secrets**, crie o secret `OVSX_PAT` com o seu Access Token do Open VSX.
 3. Faça bump da `version` no `package.json`, crie a tag e envie:
    ```bash
    git tag v0.1.0

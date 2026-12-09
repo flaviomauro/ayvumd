@@ -135,7 +135,7 @@ describe('what is taken for a PDF', () => {
 
 // The rest runs a program that stands in for the browser: a script of the shell, where there is one.
 const posix = process.platform !== 'win32';
-const work = fs.mkdtempSync(path.join(os.tmpdir(), 'markdown-visual-test-'));
+const work = fs.mkdtempSync(path.join(os.tmpdir(), 'ayvumd-test-'));
 after(() => fs.rmSync(work, { recursive: true, force: true }));
 
 /** A program that stands in for the browser: it notes what it was started with, and then does `then`. */
@@ -184,7 +184,7 @@ describe('a PDF made by a browser', { skip: posix ? false : 'the stand-in for th
     const folderOf = (flag: string): string => path.dirname(args.find((arg) => arg.startsWith(flag))!.slice(flag.length));
     const folder = folderOf('--print-to-pdf=');
     assert.equal(path.dirname(folder), tmp);
-    assert.match(path.basename(folder), /^markdown-visual-pdf-/);
+    assert.match(path.basename(folder), /^ayvumd-pdf-/);
     assert.equal(folderOf('--user-data-dir='), folder);
     assert.equal(args[args.length - 1], pathToFileURL(path.join(folder, 'page.html')).href);
     assert.ok(args.includes('--host-resolver-rules=MAP * ~NOTFOUND'));

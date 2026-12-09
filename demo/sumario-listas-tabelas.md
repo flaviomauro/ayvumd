@@ -12,7 +12,7 @@ O sumário deste documento vai entrar abaixo desta linha.
 ## Sumário
 
 O comando **Insert or Update Table of Contents** (**Inserir ou Atualizar Sumário**) está na Paleta
-de Comandos (`Cmd+Shift+P`, em **Markdown Visual**) e no menu `…` da barra do editor.
+de Comandos (`Cmd+Shift+P`, em **AyvuMD**) e no menu `…` da barra do editor.
 
 1. Clique na linha «O sumário deste documento vai entrar abaixo desta linha», lá em cima, e execute
    o comando.

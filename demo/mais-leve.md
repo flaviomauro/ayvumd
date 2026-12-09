@@ -48,7 +48,7 @@ isto fica sem cor
 
 ## 2. As cores também vão para a página exportada
 
-1. Rode **Markdown Visual: Exportar para HTML…** e escolha onde salvar.
+1. Rode **AyvuMD: Exportar para HTML…** e escolha onde salvar.
 2. Abra a página salva num navegador.
 
 O que deve acontecer: os quatro blocos de código acima têm cor na página, como no editor.

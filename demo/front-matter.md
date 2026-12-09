@@ -122,7 +122,7 @@ abrem e a caixa de `draft` fica travada. Clique no botão de novo para voltar a 
 
 1. Abra `diagramas.md`, que não tem front matter, no editor visual.
 2. No menu `…` da barra de título, escolha **Insert Front Matter** (**Inserir Front Matter**). O
-   mesmo comando está na Paleta de Comandos, em **Markdown Visual**.
+   mesmo comando está na Paleta de Comandos, em **AyvuMD**.
 
 O bloco é criado no começo do arquivo, com uma propriedade cujo nome já está selecionado. Digite o
 nome, `Tab`, o valor, `Enter`.

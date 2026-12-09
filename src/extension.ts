@@ -54,7 +54,7 @@ function activeResource(): vscode.Uri | undefined {
 }
 
 export async function activate(context: vscode.ExtensionContext): Promise<unknown> {
-  const log = vscode.window.createOutputChannel('Markdown Visual Editor', { log: true });
+  const log = vscode.window.createOutputChannel('AyvuMD', { log: true });
   // Before anything is shown: every text below is asked in the language VS Code is shown in.
   await loadTexts(vscode.Uri.joinPath(context.extensionUri, 'l10n'), log);
   const provider = new MarkdownVisualEditorProvider(context, log);

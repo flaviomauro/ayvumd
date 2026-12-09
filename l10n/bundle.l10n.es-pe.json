@@ -1,5 +1,5 @@
 {
-  "The visual editor did not start. Close this tab and open the file again. Details are in the Output panel, under Markdown Visual Editor.": "El editor visual no se inició. Cierra esta pestaña y vuelve a abrir el archivo. Los detalles están en el panel Salida, en Markdown Visual Editor.",
+  "The visual editor did not start. Close this tab and open the file again. Details are in the Output panel, under AyvuMD.": "El editor visual no se inició. Cierra esta pestaña y vuelve a abrir el archivo. Los detalles están en el panel Salida, en AyvuMD.",
   "Select the kind of diagram": "Selecciona el tipo de diagrama",
   "Save the document first: a link to another document is written as the path from this one.": "Guarda primero el documento: el enlace a otro documento se escribe como la ruta a partir de este.",
   "Select the document to link to": "Selecciona el documento de destino del enlace",

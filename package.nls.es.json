@@ -3,7 +3,7 @@
   "description": "Edición y lectura visual de Markdown: el formato se muestra mientras se escribe, las tablas se editan celda por celda y los diagramas Mermaid y PlantUML se dibujan en su lugar. El archivo sigue siendo Markdown puro.",
   "customEditor.displayName": "Editor visual de Markdown",
   "capabilities.untrusted": "En un área de trabajo que no es de confianza, nunca se cargan imágenes remotas.",
-  "command.category": "Markdown Visual",
+  "command.category": "AyvuMD",
   "command.openVisualEditor": "Abrir en el editor visual",
   "command.openTextEditor": "Abrir en el editor de texto",
   "command.enterReadingMode": "Cambiar al modo de lectura",

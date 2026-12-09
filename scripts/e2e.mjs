@@ -34,7 +34,7 @@
 // window with the mouse or the keyboard reaches the editors being tested, and can fail a test: on
 // a Mac that has a second display the window is put there, out of the way (see `runVSCode`).
 //
-// Set VSCODE_EXECUTABLE when VS Code is not in its usual place. MARKDOWN_VISUAL_DIST names another
+// Set VSCODE_EXECUTABLE when VS Code is not in its usual place. AYVUMD_DIST names another
 // folder the extension was built into (see scripts/build.mjs): the working copy is then tested
 // with that build, and `dist` is neither read nor written.
 import * as esbuild from 'esbuild';
@@ -51,7 +51,7 @@ import { solidPng } from './lib/png.mjs';
 import { unzip } from './lib/zip.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dist = path.resolve(root, process.env.MARKDOWN_VISUAL_DIST ?? 'dist');
+const dist = path.resolve(root, process.env.AYVUMD_DIST ?? 'dist');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const useVsix = process.argv.includes('--vsix');
 const install = process.argv.includes('--install');
@@ -217,7 +217,7 @@ function runVSCode(args, env, display = null, port = null) {
 
 try {
   // The suite, bundled next to the other build caches.
-  const suite = path.join(root, 'node_modules', '.cache', 'markdown-visual', 'e2e', 'suite.js');
+  const suite = path.join(root, 'node_modules', '.cache', 'ayvumd', 'e2e', 'suite.js');
   await esbuild.build({
     absWorkingDir: root,
     entryPoints: ['test/e2e/suite.ts'],

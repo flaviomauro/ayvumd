@@ -1,7 +1,7 @@
 {
   "Video not found, or in a format that cannot be played here": "Video no encontrado o en un formato que no se puede reproducir acá",
   "Pie chart": "Gráfico de torta",
-  "The visual editor did not start. Close this tab and open the file again. Details are in the Output panel, under Markdown Visual Editor.": "El editor visual no se inició. Cerrá esta pestaña y volvé a abrir el archivo. Los detalles están en el panel Salida, en Markdown Visual Editor.",
+  "The visual editor did not start. Close this tab and open the file again. Details are in the Output panel, under AyvuMD.": "El editor visual no se inició. Cerrá esta pestaña y volvé a abrir el archivo. Los detalles están en el panel Salida, en AyvuMD.",
   "Select the kind of diagram": "Seleccioná el tipo de diagrama",
   "Save the document first: a link to another document is written as the path from this one.": "Guardá primero el documento: el enlace a otro documento se escribe como la ruta a partir de este.",
   "Select the document to link to": "Seleccioná el documento de destino del enlace",

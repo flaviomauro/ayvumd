@@ -16,7 +16,7 @@ aliases:
 updated: &date 2024-01-01
 ---
 
-# Markdown Visual Editor
+# AyvuMD
 
 A paragraph with **bold**, *italic*, ~~struck~~ and \`inline code\`, a note[^why], a [link](https://example.com/page),
 a bare address https://example.org and an escaped \\* star. Links by reference: [the guide][guide],

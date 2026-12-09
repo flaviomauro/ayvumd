@@ -4,6 +4,7 @@ import { stopwatch } from './support/clock';
 import { CODE_KINDS } from '../src/webview/codeKinds';
 import {
   EXPORT_POLICY,
+  exportPolicy,
   exportHtml,
   exportNeeds,
   headingTitle,
@@ -171,11 +172,25 @@ describe('a document exported to HTML', () => {
 
   it('tells the browser that nothing in it may run or reach out, but its pictures', () => {
     const policy: string = EXPORT_POLICY;
-    assert.equal(policy, "default-src 'none'; img-src data: https: http: file:; media-src https: http: file:; style-src 'unsafe-inline'; font-src data:");
+    assert.equal(policy, "default-src 'none'; img-src data: https: file:; media-src https: file:; style-src 'unsafe-inline'; font-src data:");
+    // Without remote images on, the page reaches no address of the web; and never over plain http.
+    assert.equal(exportPolicy(false), "default-src 'none'; img-src data: file:; media-src file:; style-src 'unsafe-inline'; font-src data:");
+    assert.equal(/http:/.test(exportPolicy(true)) || /http:/.test(exportPolicy(false)), false);
     // Nothing is named that would let a script, a frame, a form or a connection in; a font is one written in the page.
     for (const name of ['script-src', 'connect-src', 'frame-src', 'object-src', 'form-action', 'unsafe-eval', 'font-src data: http', 'font-src http']) {
       assert.equal(policy.includes(name), false, name);
     }
+  });
+
+  it('loads pictures and videos of the web only over https, and only where remote images are on', () => {
+    const markdown = '![w](https://example.com/w.png) ![p](http://example.com/p.png)\n\n<video src="https://example.com/v.mp4"></video>\n\n<video src="http://example.com/v.mp4"></video>';
+    const on = body(markdown, NOTHING, { remoteImages: true });
+    assert.ok(on.includes('<img src="https://example.com/w.png"'), on);
+    assert.ok(on.includes('<video controls src="https://example.com/v.mp4">'), on);
+    assert.equal(/<(?:img|video)[^>]* src="http:/.test(on), false, 'plain http');
+    const off = body(markdown, NOTHING, { remoteImages: false });
+    assert.equal(/<(?:img|video)[^>]* src="https?:/.test(off), false, off);
+    assert.ok(page(markdown, NOTHING, { remoteImages: false }).includes(`content="${exportPolicy(false)}"`));
   });
 
   it('escapes the name of the page, whatever the document calls itself', () => {

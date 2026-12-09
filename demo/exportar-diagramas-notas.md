@@ -12,7 +12,7 @@ inglês e, entre parênteses, como ficam com o VS Code em português.
 
 ## 1. Exportar para HTML
 
-1. Abra a Paleta de Comandos (`Cmd+Shift+P`) e execute **Markdown Visual: Export to HTML…**
+1. Abra a Paleta de Comandos (`Cmd+Shift+P`) e execute **AyvuMD: Export to HTML…**
    (**Exportar para HTML…**). O mesmo comando está no menu `…` da barra do editor.
 
 O que deve acontecer: o VS Code pergunta onde salvar, já com o nome `exportar-diagramas-notas.html`,
@@ -153,7 +153,7 @@ branco, cores claras e o dobro do tamanho do desenho.
 O que deve acontecer: é gravado um SVG, que um navegador abre e amplia sem perder a nitidez.
 
 6. Clique no primeiro diagrama, para abrir o código dele, e execute pela Paleta de Comandos
-   **Markdown Visual: Enlarge Diagram** (**Ampliar Diagrama**).
+   **AyvuMD: Enlarge Diagram** (**Ampliar Diagrama**).
 
 O que deve acontecer: é ampliado o diagrama em cujo código o cursor está. Com o cursor num
 parágrafo, o mesmo comando avisa, no alto do editor, **There is no diagram at the cursor.** (**Não

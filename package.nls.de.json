@@ -3,7 +3,7 @@
   "description": "Markdown visuell bearbeiten und lesen: Die Formatierung wird beim Tippen dargestellt, Tabellen werden Zelle für Zelle bearbeitet und Mermaid- und PlantUML-Diagramme werden an Ort und Stelle gezeichnet. Die Datei bleibt reines Markdown.",
   "customEditor.displayName": "Visueller Markdown-Editor",
   "capabilities.untrusted": "In einem nicht vertrauenswürdigen Arbeitsbereich werden externe Bilder nie geladen.",
-  "command.category": "Markdown Visual",
+  "command.category": "AyvuMD",
   "command.openVisualEditor": "Im visuellen Editor öffnen",
   "command.openTextEditor": "Im Text-Editor öffnen",
   "command.enterReadingMode": "In den Lesemodus wechseln",

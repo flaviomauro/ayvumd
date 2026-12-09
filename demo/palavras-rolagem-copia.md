@@ -101,7 +101,7 @@ deste arquivo; o link para outro documento chega só como texto. Colado no progr
 chega o Markdown, como está escrito aqui.
 
 2. Clique no texto, sem selecionar nada, abra a Paleta de Comandos (`Cmd+Shift+P`) e execute
-   **Markdown Visual: Copy as Formatted Text**.
+   **AyvuMD: Copy as Formatted Text**.
 
 O que deve acontecer: colado no programa de texto formatado, chega o documento inteiro, sem o
 front matter: os títulos como títulos, as listas como listas, as tarefas abaixo com ☐ e ☑, a

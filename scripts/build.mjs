@@ -4,7 +4,7 @@
 //   node scripts/build.mjs --production  minified, without source maps, with the third-party notices
 //   node scripts/build.mjs --watch       rebuilds on change
 //
-// MARKDOWN_VISUAL_DIST names another folder to build into, for trying a change in the bench (see
+// AYVUMD_DIST names another folder to build into, for trying a change in the bench (see
 // scripts/harness.mjs) without touching `dist`: a VS Code window that has the extension loaded
 // from this folder reads `dist` again for every editor it opens.
 //
@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { anchoredSourceMaps } from './lib/sourcemaps.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dist = path.resolve(root, process.env.MARKDOWN_VISUAL_DIST ?? 'dist');
+const dist = path.resolve(root, process.env.AYVUMD_DIST ?? 'dist');
 const production = process.argv.includes('--production');
 const watch = process.argv.includes('--watch');
 

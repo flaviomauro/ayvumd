@@ -1322,7 +1322,7 @@ export class Editor {
       fallbackTitle: name.trim() || (this.strings['editor.label'] ?? 'Markdown'),
       images: (addresses) => this.askImages(addresses),
       // What makes the PDF fetches the pictures of the web only where this editor shows them.
-      ...(pdf ? { pdf: { paper: this.config.pdfPaper, remoteImages: this.config.allowRemoteImages } } : {}),
+      ...(pdf ? { pdf: { paper: this.config.pdfPaper, remoteImages: this.config.allowRemoteImages } } : { remoteImages: this.config.allowRemoteImages }),
     });
   }
 

@@ -3,7 +3,7 @@
   "description": "Visual Markdown editing and preview for your workflow.",
   "customEditor.displayName": "AyvuMD — Visual Markdown",
   "capabilities.untrusted": "In an untrusted workspace, remote images are never loaded.",
-  "command.category": "Markdown Visual",
+  "command.category": "AyvuMD",
   "command.openVisualEditor": "Open in Visual Editor",
   "command.openTextEditor": "Open in Text Editor",
   "command.enterReadingMode": "Switch to Reading Mode",

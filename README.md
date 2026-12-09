@@ -107,7 +107,7 @@ Abra um arquivo `.md` e use uma destas formas:
   Markdown, um `M` com uma seta para baixo. O botão da página com a lupa, que fica perto dele, é
   **Abrir Prévia ao Lado**, do próprio VS Code: mostra a prévia do VS Code, e não este editor;
 - o menu de contexto do arquivo no Explorador, **Abrir no Editor Visual**;
-- a Paleta de Comandos, **Markdown Visual: Abrir no Editor Visual**;
+- a Paleta de Comandos, **AyvuMD: Abrir no Editor Visual**;
 - **Abrir Com…** → **Editor Visual de Markdown**.
 
 O botão **Abrir no Editor de Texto** leva de volta ao editor comum. Os dois podem ficar lado a lado
@@ -122,7 +122,7 @@ editor ao ponto em que estava.
 ### Editor padrão dos arquivos Markdown
 
 Instalada, a extensão só se oferece: os arquivos Markdown continuam abrindo no editor de texto. Para
-que abram direto no editor visual, execute **Markdown Visual: Abrir Arquivos Markdown no Editor
+que abram direto no editor visual, execute **AyvuMD: Abrir Arquivos Markdown no Editor
 Visual por Padrão**, na Paleta de Comandos ou no menu `…` da barra do editor visual. **Abrir
 Arquivos Markdown no Editor de Texto por Padrão** desfaz.
 
@@ -736,7 +736,7 @@ instala nada. Ela procura, nesta ordem, o **Google Chrome**, o **Microsoft Edge*
   acesso à rede.
 - **Se der errado.** Um navegador que não gera o PDF em 90 segundos é encerrado. Nesse caso, ou se
   ele terminar sem gerar o PDF, uma mensagem avisa e oferece **Exportar para HTML**; o motivo fica
-  no painel **Saída**, em **Markdown Visual Editor**.
+  no painel **Saída**, em **AyvuMD**.
 
 ### Ir para um título
 
@@ -1140,7 +1140,7 @@ O clique com o botão direito abre o menu de contexto do VS Code, com **Recortar
 
 Os demais comandos (tachado, código, link, link para documento, título, listas, citação, bloco de
 código, inserir tabela, inserir diagrama, inserir fórmula, inserir front matter, inserir ou atualizar sumário, copiar
-como texto formatado, exportar para HTML, exportar para PDF, mostrar a estrutura do documento, colar como texto simples e os dois de editor padrão) estão na Paleta de Comandos, em **Markdown Visual**, e no menu `…` da barra do editor.
+como texto formatado, exportar para HTML, exportar para PDF, mostrar a estrutura do documento, colar como texto simples e os dois de editor padrão) estão na Paleta de Comandos, em **AyvuMD**, e no menu `…` da barra do editor.
 **Ampliar Diagrama** e **Salvar Diagrama como Imagem…** estão na Paleta e no menu do botão direito sobre um diagrama.
 Os de formatar e de inserir estão também no [menu do botão direito](#menu-do-botão-direito).
 
@@ -1211,7 +1211,7 @@ no México e no Peru; *seleccione* no restante), palavras como *gráfico de tort
 **Para escolher o país à mão**, rode **Preferences: Configure Runtime Arguments**, defina
 `"locale": "es-co"` (ou `es-ar`, `es-cl`, `es-es`, `es-mx`, `es-pe`, `es-uy`) e reinicie o VS Code.
 Ele continua em espanhol e a extensão passa a usar o país indicado. O painel
-**Saída → Markdown Visual Editor** registra o idioma escolhido e as pistas que levaram a ele.
+**Saída → AyvuMD** registra o idioma escolhido e as pistas que levaram a ele.
 
 ### O que não muda com o país
 
@@ -1225,7 +1225,7 @@ Ele continua em espanhol e a extensão passa a usar o país indicado. O painel
 ## Privacidade e segurança
 
 - A extensão não faz nenhuma conexão de rede e não coleta dados de uso. Problemas são escritos só no
-  painel **Saída → Markdown Visual Editor**, na sua máquina.
+  painel **Saída → AyvuMD**, na sua máquina.
 - A extensão só inicia outro programa num caso: o navegador que gera o PDF, quando você executa
   **Exportar para PDF…** (os detalhes estão mais abaixo). Fora disso, nenhum programa é iniciado.
 - Imagens da internet não são carregadas, a menos que você ligue `markdownVisual.allowRemoteImages`.
@@ -1590,24 +1590,24 @@ npm run test:coverage   # os mesmos testes, com a cobertura de cada arquivo de s
 npm run build           # gera dist/ (desenvolvimento, com mapas de código)
 npm run harness         # bancada: o editor num navegador comum, em http://127.0.0.1:5179/
 npm run e2e             # testes dentro do VS Code instalado na máquina
-npm run package         # gera dist/ de produção e markdown-visual-editor-<versão>.vsix nesta pasta
+npm run package         # gera dist/ de produção e ayvumd-<versão>.vsix nesta pasta
 ```
 
 Para experimentar a extensão a partir do código, abra esta pasta no VS Code e use
 **Executar e Depurar → Run Extension** (`F5`).
 
-`MARKDOWN_VISUAL_DIST` aponta o build, a bancada e os testes dentro do VS Code para outra pasta de
+`AYVUMD_DIST` aponta o build, a bancada e os testes dentro do VS Code para outra pasta de
 saída, sem tocar em `dist/`. Serve para trabalhar enquanto uma janela do VS Code está carregada a
 partir de `dist/`:
 
 ```sh
-MARKDOWN_VISUAL_DIST=/caminho/para/dist-dev npm run build
-MARKDOWN_VISUAL_DIST=/caminho/para/dist-dev npm run harness
-MARKDOWN_VISUAL_DIST=/caminho/para/dist-dev npm run e2e
+AYVUMD_DIST=/caminho/para/dist-dev npm run build
+AYVUMD_DIST=/caminho/para/dist-dev npm run harness
+AYVUMD_DIST=/caminho/para/dist-dev npm run e2e
 ```
 
 Para instalar o pacote: **Extensões → … → Instalar do VSIX…**, ou
-`code --install-extension markdown-visual-editor-<versão>.vsix`. Onde o VS Code é gerenciado por uma
+`code --install-extension ayvumd-<versão>.vsix`. Onde o VS Code é gerenciado por uma
 organização que restringe as extensões permitidas (`extensions.allowed`), ele recusa o pacote até que
 a extensão entre na lista.
 
@@ -1899,9 +1899,8 @@ Se o projeto fica numa pasta sincronizada (iCloud, Google Drive, OneDrive), deix
 
 ### Antes de publicar
 
-`publisher` em `package.json` é um nome provisório (`local`), suficiente para instalar pelo arquivo
-`.vsix`. Para publicar numa loja de extensões, troque-o pelo seu identificador de publicador e defina
-a licença do projeto.
+O `publisher` em `package.json` é `flaviomauro` e a licença é MIT (arquivo `LICENSE`). O passo a passo
+para publicar no Open VSX está em [OPENVSX.md](OPENVSX.md).
 
 ## Componentes de terceiros
 

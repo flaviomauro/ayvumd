@@ -6,7 +6,7 @@
   "Remote video not loaded": "Vídeo remoto no cargado",
   "Video not found, or in a format that cannot be played here": "Vídeo no encontrado o en un formato que no se puede reproducir aquí",
   "The link could not be opened: {0}": "No se ha podido abrir el enlace: {0}",
-  "The visual editor did not start. Close this tab and open the file again. Details are in the Output panel, under Markdown Visual Editor.": "El editor visual no se ha iniciado. Cierra esta pestaña y vuelve a abrir el archivo. Los detalles están en el panel Salida, en Markdown Visual Editor.",
+  "The visual editor did not start. Close this tab and open the file again. Details are in the Output panel, under AyvuMD.": "El editor visual no se ha iniciado. Cierra esta pestaña y vuelve a abrir el archivo. Los detalles están en el panel Salida, en AyvuMD.",
   "Select the kind of diagram": "Selecciona el tipo de diagrama",
   "Save the document first: a link to another document is written as the path from this one.": "Guarda primero el documento: el enlace a otro documento se escribe como la ruta a partir de este.",
   "No Markdown document was found in the workspace.": "No se ha encontrado ningún documento Markdown en el área de trabajo.",
@@ -16,7 +16,7 @@
   "Select the heading level": "Selecciona el nivel del encabezado",
   "Select the heading to go to": "Selecciona el encabezado de destino",
   "Select the fix to apply": "Selecciona la corrección que deseas aplicar",
-  "The fix could not be applied. Details are in the Output panel, under Markdown Visual Editor.": "No se ha podido aplicar la corrección. Los detalles están en el panel Salida, en Markdown Visual Editor.",
+  "The fix could not be applied. Details are in the Output panel, under AyvuMD.": "No se ha podido aplicar la corrección. Los detalles están en el panel Salida, en AyvuMD.",
   "Save the document first: a pasted file is saved next to it.": "Guarda primero el documento: un archivo pegado se guarda junto a él.",
-  "Part of what was pasted was not saved. Only pictures, videos and sound are saved, up to {0} MB in one paste. Details are in the Output panel, under Markdown Visual Editor.": "Parte de lo que se ha pegado no se ha guardado. Solo se guardan imágenes, vídeos y audio, hasta {0} MB por pegado. Los detalles están en el panel Salida, en Markdown Visual Editor."
+  "Part of what was pasted was not saved. Only pictures, videos and sound are saved, up to {0} MB in one paste. Details are in the Output panel, under AyvuMD.": "Parte de lo que se ha pegado no se ha guardado. Solo se guardan imágenes, vídeos y audio, hasta {0} MB por pegado. Los detalles están en el panel Salida, en AyvuMD."
 }

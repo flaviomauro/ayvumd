@@ -33,7 +33,7 @@ sai do lugar.
    instalada, a extensão só se oferece.
 2. Volte a este documento. No menu `…` da barra de título, escolha **Open Markdown Files in the
    Visual Editor by Default** (**Abrir Arquivos Markdown no Editor Visual por Padrão**). O mesmo
-   comando está na Paleta de Comandos, em **Markdown Visual**.
+   comando está na Paleta de Comandos, em **AyvuMD**.
 3. Feche `diagramas.md` e clique nele de novo no Explorador: agora abre no editor visual.
 
 O comando escreveu isto nas suas configurações de usuário (**Preferences: Open User Settings
