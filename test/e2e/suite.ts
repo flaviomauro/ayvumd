@@ -394,6 +394,14 @@ const tests: [string, () => Promise<void>][] = [
     'opens a Markdown file and draws headings, table, diagram, image and code',
     async () => {
       const uri = await open('sample.md');
+      await until(
+        async () => {
+          const shot = await probe(uri, 'settle');
+          return shot.headings >= 2 && shot.tables === 1 && shot.diagrams === 1;
+        },
+        'sample.md finishes initial render',
+        30_000,
+      );
       const snapshot = await probe(uri, 'settle');
       assert.equal(snapshot.text, normalized(documentOf(uri)));
       assert.equal(snapshot.mode, 'edit');
@@ -4646,6 +4654,7 @@ const tests: [string, () => Promise<void>][] = [
         page.includes(
           `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; media-src file:; style-src 'unsafe-inline'; font-src data:">`,
         ),
+        page.slice(0, 400),
       );
       assert.ok(page.includes('<title>Exported notes</title>'));
       assert.equal(/<script|<link|<iframe|<object|<embed|<form|\son[a-z]+=/i.test(page), false, 'nothing in the page runs, loads or sends');

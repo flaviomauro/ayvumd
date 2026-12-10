@@ -107,6 +107,10 @@ describe('an export put together', () => {
     const own = await buildExport(job('[file](other.md)'));
     assert.equal(own.includes('@page'), false);
     assert.ok(own.includes('<a href="other.md">file</a>'));
+    // Remote images disabled on a standalone HTML page: CSP and output omit https:.
+    const offline = await buildExport(job('![w](https://example.com/w.png)', { remoteImages: false }));
+    assert.ok(offline.includes('img-src data: file:; media-src file:;'), offline);
+    assert.equal(offline.includes('https://example.com/w.png'), false, offline);
   });
 
   it('fails when the pictures cannot be asked for, for who exports to say so', async () => {
