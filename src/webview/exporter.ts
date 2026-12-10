@@ -29,6 +29,8 @@ export interface ExportJob {
   images(addresses: string[]): Promise<readonly (string | null)[]>;
   /** For a page made to be turned into a PDF (see `ExportOptions.pdf`); left out for a page of its own. */
   pdf?: ExportOptions['pdf'];
+  /** Whether the exported HTML page may load remote https: pictures and videos. */
+  remoteImages?: ExportOptions['remoteImages'];
 }
 
 /** The title the front matter gives the document, when it has a plain one. */
@@ -49,6 +51,7 @@ export async function buildExport(job: ExportJob): Promise<string> {
     language: job.language,
     texts: job.texts,
     ...(job.pdf ? { pdf: job.pdf } : {}),
+    ...(job.remoteImages !== undefined ? { remoteImages: job.remoteImages } : {}),
   };
   const needs = exportNeeds(markdown, options);
 

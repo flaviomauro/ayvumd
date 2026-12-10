@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1
+
+- Identificadores internos (`ayvumd.*`), comandos, configurações e `viewType` (`ayvumd.editor`) unificados para a nova marca **AyvuMD**.
+- Documentação multilíngue: `README.md` em inglês e versões traduzidas em `pt-br`, `es`, `de`, `fr` e `it`, além de `CONTRIBUTING.md` e `docs/LIMITATIONS.md`.
+- Segurança: HTML exportado passa a respeitar `ayvumd.allowRemoteImages` (também no `buildExport`) e nunca carrega `http:`; adicionado `SECURITY.md`, CI em Node.js 26 LTS e Dependabot.
+- Atualizações de dependências (`mermaid`, `katex`, `@codemirror/commands`, `@codemirror/lang-markdown`, `@codemirror/search`, `@lezer/common`, `@plantuml/core`).
+- Adicionado suporte a `sponsor` no manifesto e links para GitHub Sponsors.
+
 ## 0.1.0
 
 Primeira versão.
