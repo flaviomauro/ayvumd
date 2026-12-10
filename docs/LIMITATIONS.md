@@ -11,7 +11,7 @@
   list `type`/`value` attributes are ignored. A cell placed directly in a table without `<tr>`, or a
   list nested directly inside another without `<li>`, keeps the block as raw text. Very large tables
   exceeding HTML block limits (20,000 characters or 2,000 tags) are not rendered.
-- HTML: anything outside the [allowed list](#html) renders as written, including `<span>`,
+- HTML: anything outside the [allowed list](../README.md#visual-editing--live-preview) renders as written, including `<span>`,
   `<center>`, `<font>`, `<hr>`, `<blockquote>`, `<dl>`, `<picture>`, and HTML comments (`<!-- -->`).
   Markdown inside HTML blocks is not parsed, matching GitHub. A `<div align="center">` wrapping
   Markdown paragraphs separated by blank lines shows both tags as raw text and does not center the
@@ -23,7 +23,7 @@
   not the file. Up/Down arrow keys step right over a section summary (Left/Right arrow keys enter
   it). The toggle triangle is not keyboard-focusable—use the fold/unfold shortcuts instead. On
   non-US keyboard layouts where brackets sit on different keys, those shortcuts were only verified
-  via simulation (see [Tests](#tests)).
+  via simulation (see [Tests](../CONTRIBUTING.md#tests)).
 - Folding sections: only headings fold (lists, block quotes, and code blocks do not), and HTML
   headings (`<h2>`) do not fold. Gutter triangles only appear on mouse hover and are not
   keyboard-focusable—use keyboard shortcuts. A folded section does not automatically grow when new
@@ -38,11 +38,11 @@
   runs it and inserts raw `$$` delimiters as plain text. Footnote numbers are not treated as links in
   the context menu. Which items show up is governed by VS Code based on manifest `when` clauses and
   webview click context: both sides are tested, though the native OS context menu itself is not
-  opened by automated tests (see [Tests](#tests)).
+  opened by automated tests (see [Tests](../CONTRIBUTING.md#tests)).
 - Copy as formatted text: formulas, diagrams, and videos copy as source text/markup rather than
   rendered visuals; workspace images are not embedded; syntax-highlighting colors and Markdown image
   dimensions are omitted. Exact paste fidelity depends on the target application. Automated tests do
-  not write to the real OS clipboard or verify pasting into external apps (see [Tests](#tests)).
+  not write to the real OS clipboard or verify pasting into external apps (see [Tests](../CONTRIBUTING.md#tests)).
   Content copied via the `…` menu or Command Palette and pasted into a *different* visual editor
   instance is parsed as standard rich HTML from outside: reference links become inline links.
 - Enlarged and saved diagrams: the hover buttons are pointer-only; via keyboard, use the Command
@@ -51,7 +51,7 @@
   standard fonts rather than your editor theme; Mermaid labels export as SVG text and may wrap at
   different points than in the editor. Diagrams wider or taller than 8,192 pixels, or too large for
   the browser canvas, export at a lower PNG scale factor or as SVG only. The save dialog is not
-  exercised by automated tests (see [Tests](#tests)).
+  exercised by automated tests (see [Tests](../CONTRIBUTING.md#tests)).
 - Deeply nested text:
   - Block nesting (block quotes in block quotes, lists in lists) stops at 100 levels; any deeper
     marker stays plain text. A list counts as two levels (list + item), giving 50 nested lists or
@@ -89,7 +89,7 @@
   raw code. Mermaid labels render as SVG text rather than HTML and may wrap differently than in the
   editor. Formulas add ~0.4 MB for KaTeX styles and fonts; in apps that strip `<style>` tags (such
   as some email clients), formulas render as unstyled symbol sequences. Save dialogs and opening in a
-  browser are not exercised by automated tests (see [Tests](#tests)).
+  browser are not exercised by automated tests (see [Tests](../CONTRIBUTING.md#tests)).
 - Export to PDF: requires a Chromium-based browser (Chrome, Edge, Chromium, Brave) on the machine
   where the extension runs; Safari and Firefox are not supported. In remote windows (SSH, WSL,
   containers), that means the remote host, which typically lacks a browser. Verified on macOS with
@@ -168,7 +168,7 @@
 - Suggestions while typing: right after a list item marker, `/` does not offer tables, diagrams, or
   formulas, and commands inserting those blocks place them below the list instead of inside it; to
   place them inside an item, use an indented continuation line (see
-  [Suggestions while typing](#suggestions-while-typing)). Table of contents always inserts at column
+  [Smart suggestions](../README.md#productivity--navigation)). Table of contents always inserts at column
   0 outside lists and quotes. Language suggestions appear only with the cursor at the end of the
   first word after the fence and list highlighted languages—unrecognized names aren't listed but can
   still be typed. For filenames with spaces, type the beginning of the name and pick from the list:
@@ -195,7 +195,7 @@
   parser re-scanning already-parsed blocks (~3 ms at 20,000 lines, hitting its 20 ms per-edit budget
   at the end of 100,000 lines). Everything the extension computes per edit (tracking tables,
   diagrams, sections, and tree depth for the 2,000-level guard) takes under 1 ms at the end of a
-  20,000-line document (see [Keeping it lightweight](#keeping-it-lightweight)). Right after jumping
+  20,000-line document (see [Keeping it lightweight](../CONTRIBUTING.md#keeping-it-lightweight)). Right after jumping
   far down a document that size, the first few keystrokes take ~22 ms each until the parser catches
   up to that offset.
 - Code blocks: syntax colors arrive shortly after the text the first time a page displays a block
