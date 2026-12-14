@@ -504,6 +504,25 @@ function staleLines(doc: Text, old: Row, row: Row, changes: ChangeDesc): Stale[]
   return inside === written ? ranges : null;
 }
 
+function sameNest(a: Nest | undefined, b: Nest | undefined): boolean {
+  if (a === b) return true;
+  return a !== undefined && b !== undefined && a.quote === b.quote && a.columns === b.columns && a.alert === b.alert;
+}
+
+function sameBlock(a: Block, b: Block): boolean {
+  if (a === b) return true;
+  return (
+    a.kind === b.kind &&
+    a.from === b.from &&
+    a.to === b.to &&
+    a.text === b.text &&
+    a.open === b.open &&
+    a.end === b.end &&
+    scopes.get(a) === scopes.get(b) &&
+    sameNest(a.nest, b.nest)
+  );
+}
+
 /** A block that stands `by` characters further into the document than it did. */
 function moved(block: Block, by: number): Block {
   if (by === 0) return block;
@@ -539,14 +558,25 @@ export function scanBlocks(state: EditorState, previous?: { scan: Scan; changes:
   for (const range of stale) {
     // What was found before these lines stands as far from the ones read before them as it did.
     for (; next < scan.found.length && scan.found[next]!.to < range.from - shift; next++) found.push(moved(scan.found[next]!, shift));
-    for (const block of collect(state, range.from, range.to)) found.push(block);
+    let match = next;
+    for (const block of collect(state, range.from, range.to)) {
+      if (shift === 0) {
+        while (match < scan.found.length && scan.found[match]!.from < block.from) match += 1;
+        if (match < scan.found.length && sameBlock(block, scan.found[match]!)) {
+          found.push(scan.found[match]!);
+          match += 1;
+          continue;
+        }
+      }
+      found.push(block);
+    }
     shift += range.grown;
     // What was found on these lines, as they were, is what was just read again, or is gone.
     while (next < scan.found.length && scan.found[next]!.from <= range.to - shift) next += 1;
   }
   for (; next < scan.found.length; next++) found.push(moved(scan.found[next]!, shift));
   // Nothing new and nothing moved: the list is the one of before, and so is what is drawn.
-  if (found.length === scan.found.length && found.every((block, index) => block === scan.found[index])) return { ...scan, tree, row };
+  if (found.length === scan.found.length && found.every((block, index) => sameBlock(block, scan.found[index]!))) return { ...scan, tree, row };
   return { tree, row, math, found, blocks: pairSections(found) };
 }
 
@@ -771,8 +801,8 @@ function update(value: BlockState, transaction: Transaction): BlockState {
   const { blocks } = scan;
 
   let sourceAt = value.sourceAt < 0 ? -1 : transaction.changes.mapPos(value.sourceAt);
-  // The links drawn inside tables depend on the definitions of the document.
-  let refresh = references(state) !== references(transaction.startState);
+  // The links and footnotes drawn inside tables depend on the definitions of the document.
+  let refresh = references(state) !== references(transaction.startState) || footnotes(state) !== footnotes(transaction.startState);
   let chosen = transaction.docChanged ? followed(value.chosen, blocks, transaction) : value.chosen;
   // The cursor is never inside what is hidden: text typed there would not be seen.
   const shown = [state.selection.main.head];
