@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Atualizado `@lezer/markdown` para `1.8.3`.
+- Melhorado o reuso incremental de blocos e a atualização de notas de rodapé em tabelas no [blocks.ts](src/webview/livePreview/blocks.ts).
+
 ## 0.1.1
 
 - Identificadores internos (`ayvumd.*`), comandos, configurações e `viewType` (`ayvumd.editor`) unificados para a nova marca **AyvuMD**.
