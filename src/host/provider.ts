@@ -112,8 +112,9 @@ class DocumentBinding {
   constructor(
     readonly document: vscode.TextDocument,
     private readonly sendProblems: (binding: DocumentBinding) => void,
+    onWarn?: (message: string) => void,
   ) {
-    this.session = new Session(new TextDocumentPort(document));
+    this.session = new Session(new TextDocumentPort(document), onWarn);
   }
 
   /** The words of the document as it now is: counted again only once it has changed. */
@@ -450,7 +451,11 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
     const key = document.uri.toString();
     let binding = this.bindings.get(key);
     if (!binding) {
-      binding = new DocumentBinding(document, (which) => this.sendProblems(which));
+      binding = new DocumentBinding(
+        document,
+        (which) => this.sendProblems(which),
+        (message) => this.log.warn(message),
+      );
       this.bindings.set(key, binding);
     }
     const owner = binding;
