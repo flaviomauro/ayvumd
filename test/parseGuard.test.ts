@@ -191,9 +191,10 @@ describe('how deep a tree is', () => {
   it('is counted for each tree a change leaves, from the trees it kept', () => {
     const doc = ['---', 'title: x', '---', '', '# One', '', '> a quote', '> > with *one **more** inside*', '', '- a', '  - b', '', `${FENCE}js`, nested(40), FENCE, '', 'End.', ''].join('\n');
     let state = stateOf(doc);
-    // The Markdown stands in the place of a node of the tree of the whole document: one level more.
-    const check = (what: string): void => assert.equal(levelsOf(syntaxTree(state)) - 2, depthWithMounts(syntaxTree(state)), what);
-    check('as it was opened');
+    // A mounted sub-tree (like YAML in FrontmatterContent) adds one level where its host node sits.
+    const check = (what: string, mounted = 0): void =>
+      assert.equal(levelsOf(syntaxTree(state)) - 1 - mounted, depthWithMounts(syntaxTree(state)), what);
+    check('as it was opened', 1);
     const before = levelsOf(syntaxTree(state));
     state = changed(state, { changes: { from: doc.indexOf('End.'), insert: `${'>'.repeat(70)} deeper\n\n` } });
     check('with quotes added');
@@ -203,7 +204,7 @@ describe('how deep a tree is', () => {
     assert.ok(levelsOf(syntaxTree(state)) > 90);
     state = changed(state, { changes: { from: 0, to: state.doc.length, insert: '# Only this\n' } });
     check('with all of it replaced');
-    assert.equal(levelsOf(syntaxTree(state)), 5);
+    assert.equal(levelsOf(syntaxTree(state)), 3);
   });
 
   it('is counted the same change after change, and document after document, whatever was counted before', () => {

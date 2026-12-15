@@ -87,7 +87,7 @@ export class DiagramWidget extends WidgetType {
   toDOM(view: EditorView): HTMLElement {
     const wrap = document.createElement('div');
     wrap.className = `mv-diagram mv-${this.kind}${this.live ? ' mv-diagram-live' : ''}`;
-    wrap.setAttribute('role', 'img');
+    wrap.setAttribute('role', 'region');
     wrap.setAttribute('aria-label', text(view, 'diagram.label'));
     wrap.dataset.kind = this.kind;
     wrap.dataset.locked = String(this.locked);
@@ -159,6 +159,13 @@ export class DiagramWidget extends WidgetType {
       const drawing = result.ok ? drawingOf(kind, result.svg) : null;
       wrap.dataset.state = drawing ? 'ready' : 'error';
       if (drawing) {
+        const label = text(view, 'diagram.label');
+        if (drawing instanceof HTMLImageElement) {
+          drawing.alt = label;
+        } else {
+          drawing.setAttribute('role', 'img');
+          drawing.setAttribute('aria-label', label);
+        }
         wrap.classList.remove('mv-diagram-error');
         wrap.replaceChildren(drawing, tools(view));
         // A picture takes its place once decoded; the height is measured again then.
