@@ -184,17 +184,25 @@ export function drawMath(target: HTMLElement, tex: string, display: boolean, { s
     return;
   }
   showText(target, tex, 'pending');
-  void load().then((lib) => {
-    if (requests.get(target) !== request) return;
-    if (lib) {
-      showDrawing(target, lib, tex, display);
-    } else {
+  void load()
+    .then((lib) => {
+      if (requests.get(target) !== request) return;
+      if (lib) {
+        showDrawing(target, lib, tex, display);
+      } else {
+        target.dataset.state = 'raw';
+        if (!failureReported) report?.('The library that draws formulas could not be loaded.');
+        failureReported = true;
+      }
+      settle?.();
+    })
+    .catch(() => {
+      if (requests.get(target) !== request) return;
       target.dataset.state = 'raw';
       if (!failureReported) report?.('The library that draws formulas could not be loaded.');
       failureReported = true;
-    }
-    settle?.();
-  });
+      settle?.();
+    });
 }
 
 /**

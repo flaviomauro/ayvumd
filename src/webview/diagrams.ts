@@ -179,8 +179,8 @@ export function renderDiagram(kind: DiagramKind, code: string, look: DiagramLook
   return job;
 }
 
-/** Follows the colour theme of VS Code, which it announces through classes on the body. */
-export function watchTheme(onChange: () => void): void {
+/** Follows the colour theme of VS Code, which it announces through classes on the body. Returns a stop function. */
+export function watchTheme(onChange: () => void, onError?: (message: string) => void): () => void {
   dark = isDark();
   const observer = new MutationObserver(() => {
     const next = isDark();
@@ -188,14 +188,36 @@ export function watchTheme(onChange: () => void): void {
     dark = next;
     generation += 1;
     cache.clear();
-    if (mermaid) void mermaid.then((library) => library.initialize(mermaidConfiguration())).catch(() => undefined);
+    if (mermaid) {
+      void mermaid
+        .then((library) => library.initialize(mermaidConfiguration()))
+        .catch((error: unknown) => onError?.(`Mermaid theme update failed: ${error instanceof Error ? error.message : String(error)}`));
+    }
     onChange();
   });
   observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  return () => observer.disconnect();
 }
 
-const FORBIDDEN_ELEMENTS = new Set(['script', 'iframe', 'object', 'embed', 'link', 'meta', 'base', 'form']);
+const FORBIDDEN_ELEMENTS = new Set([
+  'script',
+  'iframe',
+  'object',
+  'embed',
+  'link',
+  'meta',
+  'base',
+  'form',
+  'style',
+  'use',
+  'animate',
+  'set',
+  'animatetransform',
+  'animatemotion',
+  'mpath',
+]);
 const URL_ATTRIBUTES = new Set(['href', 'xlink:href', 'src', 'action', 'formaction']);
+const SAFE_SVG_URL = /^(?:#|https?:|mailto:)/i;
 
 /**
  * Turns the SVG text into an element. The text is parsed into an inert document (nothing in it
@@ -224,8 +246,9 @@ function inertSvg(svg: string): SVGSVGElement | null {
     for (const attribute of [...element.attributes]) {
       const name = attribute.name.toLowerCase();
       if (name.startsWith('on')) element.removeAttribute(attribute.name);
-      else if (URL_ATTRIBUTES.has(name) && /^\s*(javascript|vbscript|data:text\/html)/i.test(attribute.value)) {
-        element.removeAttribute(attribute.name);
+      else if (URL_ATTRIBUTES.has(name)) {
+        const cleaned = attribute.value.replace(/[\x00-\x20]+/g, '');
+        if (!SAFE_SVG_URL.test(cleaned)) element.removeAttribute(attribute.name);
       }
     }
   }

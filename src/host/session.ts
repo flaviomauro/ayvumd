@@ -53,7 +53,10 @@ export class Session {
   private readonly flushWaiters = new Map<number, () => void>();
   private flushSequence = 0;
 
-  constructor(private readonly document: DocumentPort) {}
+  constructor(
+    private readonly document: DocumentPort,
+    private readonly onWarn?: (message: string) => void,
+  ) {}
 
   get revision(): number {
     return this.rev;
@@ -118,6 +121,7 @@ export class Session {
           const id = ++this.flushSequence;
           const timer = setTimeout(() => {
             this.flushWaiters.delete(id);
+            this.onWarn?.(`Timed out waiting for editor panel flush after ${timeoutMs} ms.`);
             resolve();
           }, timeoutMs);
           this.flushWaiters.set(id, () => {
@@ -174,7 +178,8 @@ export class Session {
     let applied = false;
     try {
       applied = await this.document.apply(message.changes);
-    } catch {
+    } catch (error) {
+      this.onWarn?.(`Document apply failed: ${error instanceof Error ? error.message : String(error)}`);
       applied = false;
     } finally {
       this.observed = null;

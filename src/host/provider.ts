@@ -332,7 +332,7 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
   private readonly disposables: vscode.Disposable[] = [];
   private readonly testWaiters = new Map<number, (reply: TestReply) => void>();
   private testSequence = 0;
-  private readonly selectionWaiters = new Map<number, (place: Place) => void>();
+  private readonly selectionWaiters = new Map<number, (place: Place | undefined) => void>();
   private selectionSequence = 0;
   /** Only ever set by the integration tests: how many of the next page loads are made to fail, and how. */
   private failLoads = 0;
@@ -438,6 +438,8 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
     clearTimeout(this.wordCountTimer);
     for (const look of this.looks) clearTimeout(look);
     this.looks.clear();
+    for (const waiter of this.selectionWaiters.values()) waiter(undefined);
+    this.selectionWaiters.clear();
     for (const disposable of this.disposables.splice(0)) disposable.dispose();
     for (const editor of this.editors) clearTimeout(editor.startTimer);
     for (const binding of this.bindings.values()) binding.dispose();
@@ -916,30 +918,30 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
         session.flushed(message.id);
         break;
       case 'history':
-        void this.history(editor, message.action);
+        this.run(this.history(editor, message.action), 'history');
         break;
       case 'openLink':
-        void this.openLink(editor, message.href);
+        this.run(this.openLink(editor, message.href), 'openLink');
         break;
       case 'drop':
-        void this.drop(editor, message);
+        this.run(this.drop(editor, message), 'drop');
         break;
       case 'pasteFiles':
-        void this.pasteFiles(editor, message);
+        this.run(this.pasteFiles(editor, message), 'pasteFiles');
         break;
       case 'suggest':
-        void this.suggest(editor, message);
+        this.run(this.suggest(editor, message), 'suggest');
         break;
       case 'readImages':
-        void this.readImages(editor, message);
+        this.run(this.readImages(editor, message), 'readImages');
         break;
       case 'export':
         // Taken only for what was asked for: a page of its own is not made into a PDF, nor the other way.
         if (message.pdf !== (editor.exportAs === 'pdf')) break;
-        void (message.pdf ? this.savePdf(editor, message.html) : this.saveExport(editor, message.html));
+        this.run(message.pdf ? this.savePdf(editor, message.html) : this.saveExport(editor, message.html), 'export');
         break;
       case 'picture':
-        void this.savePicture(editor, message);
+        this.run(this.savePicture(editor, message), 'savePicture');
         break;
       case 'run':
         // What was chosen from the list "/" opens is a command of the editor that has the focus.
@@ -1358,10 +1360,17 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
       }
       if (target.kind === 'anchor') return;
       void vscode.window.showWarningMessage(l10n.t('This kind of link is not opened: {0}', href.slice(0, 200)));
-    } catch {
+    } catch (error) {
       this.pendingReveal = undefined;
+      this.log.warn(`Could not open link "${href.slice(0, 200)}": ${error instanceof Error ? error.message : String(error)}`);
       void vscode.window.showWarningMessage(l10n.t('The link could not be opened: {0}', href.slice(0, 200)));
     }
+  }
+
+  private run(task: Promise<unknown>, context: string): void {
+    void task.catch((error: unknown) => {
+      this.log.error(`Unhandled error in ${context}: ${error instanceof Error ? error.message : String(error)}`);
+    });
   }
 
   /**
@@ -1637,10 +1646,14 @@ export class MarkdownVisualEditorProvider implements vscode.CustomTextEditorProv
     const network = this.configuration(document).allowRemoteImages;
     const outcome = await vscode.window.withProgress(
       { location: vscode.ProgressLocation.Notification, title: l10n.t('Exporting to PDF…'), cancellable: true },
-      (_progress, token) => {
+      async (_progress, token) => {
         const stop = new AbortController();
-        token.onCancellationRequested(() => stop.abort());
-        return printToPdf(browser, html, { network, signal: stop.signal });
+        const listener = token.onCancellationRequested(() => stop.abort());
+        try {
+          return await printToPdf(browser, html, { network, signal: stop.signal });
+        } finally {
+          listener.dispose();
+        }
       },
     );
     if (!outcome.ok) {

@@ -385,7 +385,7 @@ export function resolveDestination(destination: string, context: CopyContext): s
     if (groups.escape) return '$';
     const value = variables.get(groups.name ?? '');
     if (value === undefined) return match;
-    if (groups.pattern && groups.replacement && context.transforms) {
+    if (groups.pattern && groups.replacement !== undefined && context.transforms) {
       try {
         return value.replace(new RegExp(unescapeSlashes(groups.pattern)), unescapeSlashes(groups.replacement));
       } catch {

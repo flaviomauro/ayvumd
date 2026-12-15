@@ -38,8 +38,6 @@ function tools(view: EditorView): HTMLElement {
     control.dataset.diagramAction = action;
     control.title = label;
     control.setAttribute('aria-label', label);
-    // For the pointer: from the keyboard the same is asked by command, of the diagram the cursor is in.
-    control.tabIndex = -1;
     // The press is the button's: the code of the diagram is not opened and the cursor stays where it is.
     control.addEventListener('mousedown', (event) => {
       event.preventDefault();

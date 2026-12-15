@@ -248,6 +248,7 @@ describe('destination of a pasted file', () => {
       resolveDestination('${documentWorkspaceFolder}/img/${documentBaseName}-${unixTime}.${fileExtName}', context()),
       `/home/me/project/img/intro-${NOW.getTime()}.png`,
     );
+    assert.equal(resolveDestination('${fileName/image//}', context()), '/home/me/project/docs/guide/.png');
   });
 
   it('gives a document outside a workspace its own folder as the workspace', () => {

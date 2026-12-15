@@ -16,6 +16,7 @@ export class BlockMenu {
   private closeOnOutside: ((event: MouseEvent) => void) | null = null;
   /** What had the focus in the block when the menu opened. */
   private opener: HTMLElement | null = null;
+  private toggleButton: HTMLElement | null = null;
 
   constructor(
     /** The element of the block: the menu is drawn over it and closes on a click anywhere else. */
@@ -40,8 +41,17 @@ export class BlockMenu {
     button.title = this.label;
     button.setAttribute('aria-label', this.label);
     button.setAttribute('aria-haspopup', 'menu');
+    button.setAttribute('aria-expanded', 'false');
     button.addEventListener('mousedown', (event) => event.preventDefault());
-    button.addEventListener('click', () => (this.list ? this.close() : this.open()));
+    button.addEventListener('click', (event) => {
+      if (this.list) {
+        this.close();
+      } else {
+        this.open();
+        if (event.detail === 0) this.focusItem(1);
+      }
+    });
+    this.toggleButton = button;
     return button;
   }
 
@@ -74,6 +84,7 @@ export class BlockMenu {
     }
     this.wrap.append(list);
     this.list = list;
+    this.toggleButton?.setAttribute('aria-expanded', 'true');
     this.closeOnOutside = (event: MouseEvent): void => {
       if (event.target instanceof Node && !this.wrap.contains(event.target)) this.close();
     };
@@ -84,6 +95,7 @@ export class BlockMenu {
     const { list } = this;
     if (!list) return;
     this.list = null;
+    this.toggleButton?.setAttribute('aria-expanded', 'false');
     // An entry that has the focus goes away with the menu. The focus is given back first: left to
     // itself it would leave the block, which writes the cell being edited and closes it.
     if (list.contains(document.activeElement)) this.opener?.focus();

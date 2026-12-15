@@ -82,6 +82,10 @@ export class FrontMatterWidget extends WidgetType {
   override ignoreEvent(): boolean {
     return true;
   }
+
+  override destroy(dom: HTMLElement): void {
+    controllers.get(dom)?.destroy();
+  }
 }
 
 /** The controller of the front matter drawn at this document position, if it is on screen. */
@@ -98,6 +102,10 @@ export class FrontMatterController {
   private editing: (CellRef & { cell: HTMLElement; original: string; box: HTMLInputElement | null }) | null = null;
   /** The cell the focus is in or was last in; none once the focus has left the table. */
   private current: CellRef | null = null;
+
+  destroy(): void {
+    this.menu?.close();
+  }
   /** Position of the front matter when this drawing was replaced by a newer one. */
   private replacedAt = -1;
   private readonly env: Environment;
