@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.5
+## 0.2.0
 
 - **Observabilidade e robustez no host:** tratamento centralizado de erros em handlers assíncronos do `provider.ts`, registro de timeouts e falhas em `session.ts`, `openLink` e comandos (`extension.ts`), descarte explícito de listeners e timers em `savePdf` e `dispose`.
 - **Segurança e sistema de arquivos:** endurecido o sanitizador SVG (`inertSvg` em `diagrams.ts`) contra bypass por caracteres de controle e elementos animados/estilizados; detecção de symlinks quebrados via `lstat` em `pastedFiles.ts`; corrigida substituição vazia (`${var/padrao//}`) em `copyFiles.ts`.
