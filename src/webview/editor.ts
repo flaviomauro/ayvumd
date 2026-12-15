@@ -1249,7 +1249,6 @@ export class Editor {
       return;
     }
     const size = diagramSize(kind, result.svg);
-    this.stopThemeWatch();
     this.zoom?.close();
     this.zoom = openDiagramZoom(this.parent, {
       drawing,
