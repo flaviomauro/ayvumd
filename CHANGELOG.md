@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.5
+
+- **Observabilidade e robustez no host:** tratamento centralizado de erros em handlers assíncronos do `provider.ts`, registro de timeouts e falhas em `session.ts`, `openLink` e comandos (`extension.ts`), descarte explícito de listeners e timers em `savePdf` e `dispose`.
+- **Segurança e sistema de arquivos:** endurecido o sanitizador SVG (`inertSvg` em `diagrams.ts`) contra bypass por caracteres de controle e elementos animados/estilizados; detecção de symlinks quebrados via `lstat` em `pastedFiles.ts`; corrigida substituição vazia (`${var/padrao//}`) em `copyFiles.ts`.
+- **Frontend e acessibilidade:** desconexão do `MutationObserver` de tema em `Editor.destroy()`, fechamento de `BlockMenu` ao desmontar widgets de tabela e front matter, atributo `aria-expanded` e foco inicial por teclado em `BlockMenu`, botões inline de diagrama acessíveis por teclado e tratamento de rejeição em `math.ts`.
+- **Especificação:** adicionado `maximum: 10000` em `ayvumd.contentWidth` no manifesto e atualizados exemplos de versão em `OPENVSX.md`.
+
 ## 0.1.2
 
 - Atualizado `@lezer/markdown` para `1.8.3`.

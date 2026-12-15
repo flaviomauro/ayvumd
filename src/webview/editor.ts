@@ -210,6 +210,7 @@ export class Editor {
   private waitingProblems: ProblemsMessage | null = null;
   /** True when bytes sent to the extension arrive as bytes; otherwise files go as text. */
   private readonly binary: boolean;
+  private readonly stopThemeWatch: () => void;
   private flushTimer: ReturnType<typeof setTimeout> | undefined;
   private stateTimer: ReturnType<typeof setTimeout> | undefined;
   private noticeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -328,9 +329,12 @@ export class Editor {
     document.addEventListener('drop', this.onDropped, true);
     document.addEventListener('contextmenu', this.onContextMenu, true);
     this.view.dom.addEventListener('click', this.onDiagramTool);
-    watchTheme(() => {
-      if (!this.destroyed) this.view.dispatch({ effects: refreshBlocks.of(null) });
-    });
+    this.stopThemeWatch = watchTheme(
+      () => {
+        if (!this.destroyed) this.view.dispatch({ effects: refreshBlocks.of(null) });
+      },
+      (message) => this.host.post({ type: 'log', level: 'warn', message }),
+    );
     if (!init.editable) this.notice(this.strings['notice.readOnly'] ?? '');
   }
 
@@ -353,6 +357,7 @@ export class Editor {
     document.removeEventListener('drop', this.onDropped, true);
     document.removeEventListener('contextmenu', this.onContextMenu, true);
     this.view.dom.removeEventListener('click', this.onDiagramTool);
+    this.stopThemeWatch();
     this.zoom?.close();
     this.view.destroy();
     this.parent.replaceChildren();
@@ -1244,6 +1249,7 @@ export class Editor {
       return;
     }
     const size = diagramSize(kind, result.svg);
+    this.stopThemeWatch();
     this.zoom?.close();
     this.zoom = openDiagramZoom(this.parent, {
       drawing,

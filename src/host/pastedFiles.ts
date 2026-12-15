@@ -1,6 +1,8 @@
 // Saves the files pasted into a document: pictures, videos and sound that were on the clipboard.
 // Where they go and how they are named follows the settings of VS Code's own Markdown editor
 // (`markdown.copyFiles.*`), read here through the VS Code API; the rules are in ./copyFiles.
+// No dependency on Node except `lstat` for `file:` symlinks when checking untrusted destinations.
+import { lstat } from 'node:fs/promises';
 import * as vscode from 'vscode';
 import {
   destinationFor,
@@ -97,7 +99,8 @@ export class PastedFileSaver {
       if (overwrite) return candidate;
       try {
         await vscode.workspace.fs.stat(candidate);
-      } catch {
+      } catch (error) {
+        if (error instanceof vscode.FileSystemError && error.code !== 'FileNotFound') return undefined;
         return candidate;
       }
     }
@@ -121,8 +124,17 @@ export class PastedFileSaver {
     if (!root) return Promise.resolve(false);
     const within = root;
     return reachedSafely(within.path, target.path, async (path) => {
+      const candidate = within.with({ path });
+      if (candidate.scheme === 'file') {
+        try {
+          const stat = await lstat(candidate.fsPath);
+          return stat.isSymbolicLink() ? 'link' : 'other';
+        } catch {
+          return 'none';
+        }
+      }
       try {
-        const stat = await vscode.workspace.fs.stat(within.with({ path }));
+        const stat = await vscode.workspace.fs.stat(candidate);
         return stat.type & vscode.FileType.SymbolicLink ? 'link' : 'other';
       } catch {
         return 'none';

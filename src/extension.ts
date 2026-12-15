@@ -59,8 +59,22 @@ export async function activate(context: vscode.ExtensionContext): Promise<unknow
   await loadTexts(vscode.Uri.joinPath(context.extensionUri, 'l10n'), log);
   const provider = new MarkdownVisualEditorProvider(context, log);
   const structure = new StructureView(provider);
-  const command =(name: string, handler: (...args: unknown[]) => unknown): vscode.Disposable =>
-    vscode.commands.registerCommand(`ayvumd.${name}`, handler);
+  const command = (name: string, handler: (...args: unknown[]) => unknown): vscode.Disposable =>
+    vscode.commands.registerCommand(`ayvumd.${name}`, (...args: unknown[]) => {
+      try {
+        const result = handler(...args);
+        if (result instanceof Promise) {
+          return result.catch((error: unknown) => {
+            log.error(`Command ayvumd.${name} failed: ${error instanceof Error ? error.message : String(error)}`);
+            throw error;
+          });
+        }
+        return result;
+      } catch (error) {
+        log.error(`Command ayvumd.${name} failed: ${error instanceof Error ? error.message : String(error)}`);
+        throw error;
+      }
+    });
 
   context.subscriptions.push(
     log,

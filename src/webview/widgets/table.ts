@@ -138,6 +138,10 @@ export class TableWidget extends WidgetType {
   override ignoreEvent(): boolean {
     return true;
   }
+
+  override destroy(dom: HTMLElement): void {
+    controllers.get(dom)?.destroy();
+  }
 }
 
 /** The controller of the table drawn at this document position, if it is on screen. */
@@ -152,6 +156,10 @@ export function tableControllerAt(view: EditorView, position: number): TableCont
 export class TableController {
   private editing: (CellRef & { cell: HTMLElement; original: string }) | null = null;
   private current: CellRef = { row: HEADER, column: 0 };
+
+  destroy(): void {
+    this.menu?.close();
+  }
   /** The menu of the table; none when the table cannot be changed. */
   private readonly menu: BlockMenu | null = null;
   /** Position of the table when this drawing was replaced by a newer one. */
