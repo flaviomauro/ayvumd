@@ -3,10 +3,13 @@
 // front matter block at the top.
 // Fenced code blocks are highlighted in their own language, loaded only when a block uses it.
 import { commonmarkLanguage, markdown } from '@codemirror/lang-markdown';
-import { yamlFrontmatter } from '@codemirror/lang-yaml';
+import { yamlLanguage } from '@codemirror/lang-yaml';
 import { HighlightStyle, Language, LanguageDescription, LanguageSupport } from '@codemirror/language';
 import { languages } from '@codemirror/language-data';
 import type { Extension } from '@codemirror/state';
+import { parseMixed } from '@lezer/common';
+import { styleTags, tags } from '@lezer/highlight';
+import type { BlockContext, Line, MarkdownConfig } from '@lezer/markdown';
 import { bounded, guarded } from '../shared/parseGuard';
 import { markdownSyntax } from '../shared/syntax';
 import { CODE_KINDS, type CodeKind } from './codeKinds';
@@ -92,11 +95,55 @@ function codeLanguage(info: string): Language | LanguageDescription | null {
   return safe;
 }
 
+/**
+ * YAML front matter at the top of a document ("---" on the first line, closed by another "---").
+ * Parsed as a Markdown block extension instead of wrapping the whole body in `yamlFrontmatter`'s
+ * outer LRParser, so typing in the middle or end of a long document never re-scans the body.
+ */
+const frontmatterSyntax: MarkdownConfig = {
+  defineNodes: [{ name: 'Frontmatter', block: true }, 'DashLine', 'FrontmatterContent'],
+  props: [styleTags({ DashLine: tags.meta })],
+  parseBlock: [
+    {
+      name: 'Frontmatter',
+      before: 'HorizontalRule',
+      parse(cx: BlockContext, line: Line): boolean {
+        if (cx.lineStart !== 0 || line.text !== '---') return false;
+        // A lone "---" with no following line is a thematic break, not front matter.
+        if (!cx.nextLine()) return false;
+        const opening = cx.elt('DashLine', 0, 3);
+        let closeFrom = -1;
+        do {
+          if (line.text === '---') {
+            closeFrom = cx.lineStart;
+            break;
+          }
+        } while (cx.nextLine());
+        if (closeFrom >= 0) {
+          const children = [opening];
+          if (closeFrom > 4) children.push(cx.elt('FrontmatterContent', 4, closeFrom - 1));
+          children.push(cx.elt('DashLine', closeFrom, closeFrom + 3));
+          const end = closeFrom + 3;
+          cx.nextLine();
+          cx.addElement(cx.elt('Frontmatter', 0, end, children));
+        } else {
+          const end = cx.prevLineEnd();
+          const children = [opening];
+          if (end > 4) children.push(cx.elt('FrontmatterContent', 4, end));
+          cx.addElement(cx.elt('Frontmatter', 0, end, children));
+        }
+        return true;
+      },
+    },
+  ],
+  wrap: parseMixed((node) => (node.name === 'FrontmatterContent' ? { parser: yamlLanguage.parser } : null)),
+};
+
 /** The Markdown of the editor; `math` adds the formulas written between dollars. */
 function markdownSupport(math: boolean): LanguageSupport {
   return markdown({
     base: commonmarkLanguage,
-    extensions: markdownSyntax(math),
+    extensions: [markdownSyntax(math), frontmatterSyntax],
     codeLanguages: codeLanguage,
     completeHTMLTags: false,
     // What a paste becomes is decided in one place (see paste.ts), by the settings of VS Code.
@@ -110,7 +157,7 @@ function markdownSupport(math: boolean): LanguageSupport {
  * with no structure (see parseGuard.ts).
  */
 function documentSupport(math: boolean): LanguageSupport {
-  const whole = yamlFrontmatter({ content: markdownSupport(math) });
+  const whole = markdownSupport(math);
   const read = whole.language;
   return new LanguageSupport(new Language(read.data, bounded(read.parser), [], read.name), whole.support);
 }

@@ -278,6 +278,7 @@ export class TableController {
   private render(): HTMLTableElement {
     const table = document.createElement('table');
     table.className = 'mv-table';
+    table.setAttribute('aria-label', text(this.view, 'suggest.table'));
     const head = table.createTHead().insertRow();
     for (let column = 0; column < this.table.columns; column++) {
       const cell = document.createElement('th');

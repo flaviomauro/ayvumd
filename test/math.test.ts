@@ -32,7 +32,7 @@ function formulas(doc: string, state = stateOf(doc)): string[] {
 function blocks(doc: string): string[] {
   const names: string[] = [];
   const tree = syntaxTree(stateOf(doc));
-  for (let node = tree.topNode.firstChild?.firstChild ?? null; node; node = node.nextSibling) names.push(node.name);
+  for (let node = tree.topNode.firstChild; node; node = node.nextSibling) names.push(node.name);
   return names;
 }
 
@@ -181,7 +181,7 @@ describe('formulas in the Markdown of the editor', () => {
     const doc = '$$ is a mark, *really*, and $x$ is a formula.';
     const names: string[] = [];
     syntaxTree(stateOf(doc)).iterate({ enter: (node) => void names.push(node.name) });
-    assert.deepEqual(names, ['Document', 'Document', 'Paragraph', 'Emphasis', 'EmphasisMark', 'EmphasisMark', 'InlineMath', 'MathMark', 'MathMark']);
+    assert.deepEqual(names, ['Document', 'Paragraph', 'Emphasis', 'EmphasisMark', 'EmphasisMark', 'InlineMath', 'MathMark', 'MathMark']);
   });
 
   it('ends an unclosed "$$" where the quote or the list item it is in ends', () => {
