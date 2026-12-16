@@ -914,7 +914,7 @@
     "@lezer/highlight": "1.2.5",
     "@lezer/markdown": "1.8.3",
     "@plantuml/core": "1.2026.10",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@types/vscode": "1.100.0",
     "esbuild": "0.28.2",
     "katex": "0.19.1",
