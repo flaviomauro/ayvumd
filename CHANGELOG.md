@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- **Segurança:** atualizada a dependência transitiva `es-toolkit` (`1.52.0` → `1.54.0`, via `mermaid`) corrigindo a vulnerabilidade de severidade alta (`GHSA-mc5p-3gj7-h877`).
+- **Dependências:** atualizados `@types/node` (`26.6.11` → `26.6.12`), `ovsx` (`1.4.0` → `1.5.0`) e `typescript` (`7.0.2` → `7.1.2`).
+
 ## 0.2.0
 
 - **Observabilidade e robustez no host:** tratamento centralizado de erros em handlers assíncronos do `provider.ts`, registro de timeouts e falhas em `session.ts`, `openLink` e comandos (`extension.ts`), descarte explícito de listeners e timers em `savePdf` e `dispose`.

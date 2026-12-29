@@ -2,7 +2,7 @@
   "name": "ayvumd",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "flaviomauro",
   "license": "MIT",
   "homepage": "https://flaviomauro.github.io/ayvumd/",
@@ -914,12 +914,12 @@
     "@lezer/highlight": "1.2.5",
     "@lezer/markdown": "1.8.3",
     "@plantuml/core": "1.2026.10",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@types/vscode": "1.100.0",
     "esbuild": "0.28.2",
     "katex": "0.19.1",
     "mermaid": "12.4.1",
-    "ovsx": "1.4.0",
-    "typescript": "7.0.2"
+    "ovsx": "1.5.0",
+    "typescript": "7.1.2"
   }
 }
